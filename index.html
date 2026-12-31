@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSCA Prep Hub — Practice Questions, Flashcards & Daily Quiz</title>
-  <meta name="description" content="Free CSCA exam prep platform with Math, Physics, Chemistry, and STEM practice questions, past papers, daily questions, and flashcards in English and Chinese." />
+  <title>CSCA Helper — Practice Questions, Flashcards & Daily Quiz</title>
+  <meta name="description" content="Free CSCA Helper exam prep platform with Math, Physics, Chemistry, and STEM practice questions, past papers, daily questions, and flashcards in English and Chinese." />
   <style>
     :root {
       --bg: #0f172a;
@@ -48,6 +48,20 @@
       flex-wrap: wrap;
     }
     .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
     .lang-btn {
       background: var(--surface);
       color: var(--text);
@@ -197,14 +211,20 @@
 
 <header>
   <div class="nav-inner">
-    <a href="#" class="logo">CSCA Prep Hub</a>
+    <a href="index.html" class="logo">CSCA Helper</a>
+    <nav class="nav-links">
+      <a href="math.html" id="navMath">Math</a>
+      <a href="physics.html" id="navPhysics">Physics</a>
+      <a href="chemistry.html" id="navChemistry">Chemistry</a>
+      <a href="stem.html" id="navStem">STEM</a>
+    </nav>
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">中文 / EN</button>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <h1 id="heroTitle">Free CSCA Practice & Study Hub</h1>
+    <h1 id="heroTitle">CSCA Helper — Free Practice & Study Hub</h1>
     <p id="heroSub">Daily questions, past papers, bilingual flashcards, and practice for STEM, Math, Physics, and Chemistry.</p>
   </section>
 
@@ -268,7 +288,7 @@
 </main>
 
 <footer>
-  Independent CSCA study hub — always verify official exam updates on the official CSCA portal.
+  CSCA Helper — independent study hub; always verify official exam updates on the official CSCA portal.
 </footer>
 
 <script>
@@ -279,7 +299,11 @@
 
   const ui = {
     en: {
-      heroTitle: "Free CSCA Practice & Study Hub",
+      navMath: "Math",
+      navPhysics: "Physics",
+      navChemistry: "Chemistry",
+      navStem: "STEM",
+      heroTitle: "CSCA Helper — Free Practice & Study Hub",
       heroSub: "Daily questions, past papers, bilingual flashcards, and practice for STEM, Math, Physics, and Chemistry.",
       dailyHeading: "🔥 Daily Question",
       practiceHeading: "📚 Practice & Past Questions",
@@ -294,7 +318,11 @@
       pastTag: "Past Paper"
     },
     zh: {
-      heroTitle: "免费 CSCA 备考与练习中心",
+      navMath: "数学",
+      navPhysics: "物理",
+      navChemistry: "化学",
+      navStem: "STEM",
+      heroTitle: "CSCA Helper — 免费备考与练习中心",
       heroSub: "每日一题、历年真题、中英双语闪卡，涵盖 STEM、数学、物理与化学。",
       dailyHeading: "🔥 每日一题",
       practiceHeading: "📚 练习与历年真题",
@@ -310,7 +338,7 @@
     }
   };
 
-  // --- 2. QUESTION BANK (Add as many as you want here!) ---
+  // --- 2. QUESTION BANK ---
   const questions = [
     {
       id: 1,
@@ -378,7 +406,7 @@
     }
   ];
 
-  // --- 3. FLASHCARDS (Add more here!) ---
+  // --- 3. FLASHCARDS ---
   const flashcards = [
     {
       en: { front: "Ohm's Law (Physics)", back: "V = I × R (Voltage = Current × Resistance)" },
@@ -427,8 +455,11 @@
   }
 
   function renderAll() {
-    // UI Text
     const t = ui[lang];
+    document.getElementById("navMath").textContent = t.navMath;
+    document.getElementById("navPhysics").textContent = t.navPhysics;
+    document.getElementById("navChemistry").textContent = t.navChemistry;
+    document.getElementById("navStem").textContent = t.navStem;
     document.getElementById("heroTitle").textContent = t.heroTitle;
     document.getElementById("heroSub").textContent = t.heroSub;
     document.getElementById("dailyHeading").textContent = t.dailyHeading;
@@ -441,13 +472,11 @@
     document.getElementById("aiInput").placeholder = t.aiPlaceholder;
     document.getElementById("aiSendBtn").textContent = t.aiSend;
 
-    // Daily Question (rotates automatically every day)
     const today = new Date();
     document.getElementById("dailyDateBadge").textContent = today.toISOString().slice(0, 10);
     const dailyIndex = today.getDate() % questions.length;
     document.getElementById("dailyContainer").innerHTML = renderQuestionCard(questions[dailyIndex], "daily");
 
-    // Practice List
     const filtered = activeSubject === "all"
       ? questions
       : questions.filter(q => q.subject === activeSubject);
@@ -455,7 +484,6 @@
       .map(q => renderQuestionCard(q, "list"))
       .join("");
 
-    // Flashcard
     const fc = flashcards[cardIndex][lang];
     document.getElementById("flashFront").innerHTML = `<h3>${fc.front}</h3>`;
     document.getElementById("flashBack").innerHTML = `<p style="font-size:1.1rem;">${fc.back}</p>`;
@@ -491,7 +519,6 @@
     reply.classList.add("show");
   }
 
-  // Initial render
   renderAll();
 </script>
 </body>
