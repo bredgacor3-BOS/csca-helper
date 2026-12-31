@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CSCA Helper — Practice Questions, Flashcards & Daily Quiz</title>
-  <meta name="description" content="Free CSCA Helper exam prep platform with Math, Physics, Chemistry, and STEM practice questions, past papers, daily questions, and flashcards in English and Chinese." />
+  <meta name="description" content="Free CSCA Helper exam prep platform with Math, Physics, Chemistry, and Humanities practice questions, past papers, daily questions, and flashcards in English and Chinese." />
   <style>
     :root {
       --bg: #0f172a;
@@ -216,7 +216,7 @@
       <a href="math.html" id="navMath">Math</a>
       <a href="physics.html" id="navPhysics">Physics</a>
       <a href="chemistry.html" id="navChemistry">Chemistry</a>
-      <a href="stem.html" id="navStem">STEM</a>
+      <a href="humanities.html" id="navHumanities">Humanities</a>
     </nav>
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">中文 / EN</button>
   </div>
@@ -225,7 +225,7 @@
 <main>
   <section class="hero">
     <h1 id="heroTitle">CSCA Helper — Free Practice & Study Hub</h1>
-    <p id="heroSub">Daily questions, past papers, bilingual flashcards, and practice for STEM, Math, Physics, and Chemistry.</p>
+    <p id="heroSub">Daily questions, past papers, bilingual flashcards, and practice for Math, Physics, Chemistry, and Humanities.</p>
   </section>
 
   <!-- 1. DAILY QUESTION -->
@@ -244,10 +244,10 @@
     </div>
     <div class="tabs" id="subjectTabs">
       <button class="tab active" data-subj="all" onclick="filterSubject('all')">All</button>
-      <button class="tab" data-subj="STEM" onclick="filterSubject('STEM')">STEM</button>
       <button class="tab" data-subj="Math" onclick="filterSubject('Math')">Math</button>
       <button class="tab" data-subj="Physics" onclick="filterSubject('Physics')">Physics</button>
       <button class="tab" data-subj="Chemistry" onclick="filterSubject('Chemistry')">Chemistry</button>
+      <button class="tab" data-subj="Humanities" onclick="filterSubject('Humanities')">Humanities</button>
     </div>
     <div id="questionsList"></div>
   </section>
@@ -302,9 +302,9 @@
       navMath: "Math",
       navPhysics: "Physics",
       navChemistry: "Chemistry",
-      navStem: "STEM",
+      navHumanities: "Humanities",
       heroTitle: "CSCA Helper — Free Practice & Study Hub",
-      heroSub: "Daily questions, past papers, bilingual flashcards, and practice for STEM, Math, Physics, and Chemistry.",
+      heroSub: "Daily questions, past papers, bilingual flashcards, and practice for Math, Physics, Chemistry, and Humanities.",
       dailyHeading: "🔥 Daily Question",
       practiceHeading: "📚 Practice & Past Questions",
       flashHeading: "🗂 Flashcards (Click to Flip)",
@@ -321,9 +321,9 @@
       navMath: "数学",
       navPhysics: "物理",
       navChemistry: "化学",
-      navStem: "STEM",
+      navHumanities: "人文",
       heroTitle: "CSCA Helper — 免费备考与练习中心",
-      heroSub: "每日一题、历年真题、中英双语闪卡，涵盖 STEM、数学、物理与化学。",
+      heroSub: "每日一题、历年真题、中英双语闪卡，涵盖数学、物理、化学与人文。",
       dailyHeading: "🔥 每日一题",
       practiceHeading: "📚 练习与历年真题",
       flashHeading: "🗂 闪卡（点击翻转）",
@@ -390,17 +390,17 @@
     },
     {
       id: 4,
-      subject: "STEM",
+      subject: "Humanities",
       isPast: false,
       en: {
-        q: "In binary, what is the decimal value of 1010?",
-        options: ["8", "10", "12", "14"],
-        explain: "1×8 + 0×4 + 1×2 + 0×1 = 10."
+        q: "Which literary device gives human traits to non-human things?",
+        options: ["Metaphor", "Personification", "Hyperbole", "Alliteration"],
+        explain: "Personification attributes human qualities or actions to objects, animals, or ideas."
       },
       zh: {
-        q: "二进制数 1010 对应的十进制值是多少？",
-        options: ["8", "10", "12", "14"],
-        explain: "1×8 + 0×4 + 1×2 + 0×1 = 10。"
+        q: "将人的特征或行为赋予非人事务的修辞手法是？",
+        options: ["隐喻", "拟人", "夸张", "头韵"],
+        explain: "拟人（Personification）是指把人类情感、特征或动作赋予物体、动物或抽象概念。"
       },
       answer: 1
     }
@@ -459,7 +459,7 @@
     document.getElementById("navMath").textContent = t.navMath;
     document.getElementById("navPhysics").textContent = t.navPhysics;
     document.getElementById("navChemistry").textContent = t.navChemistry;
-    document.getElementById("navStem").textContent = t.navStem;
+    document.getElementById("navHumanities").textContent = t.navHumanities;
     document.getElementById("heroTitle").textContent = t.heroTitle;
     document.getElementById("heroSub").textContent = t.heroSub;
     document.getElementById("dailyHeading").textContent = t.dailyHeading;
