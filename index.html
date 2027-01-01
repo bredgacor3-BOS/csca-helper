@@ -99,14 +99,14 @@
       max-width: 1040px;
       width: 100%;
       margin: 0 auto;
-      padding: 68px 22px 64px;
+      padding: 56px 22px 64px;
       flex: 1;
     }
 
     .hero {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 48px;
+      margin: 0 auto 36px;
     }
     .eyebrow {
       display: inline-block;
@@ -119,38 +119,105 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .hero h1 {
       font-size: clamp(2.1rem, 5vw, 3.35rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.12;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       max-width: 600px;
-      margin: 0 auto 28px;
+      margin: 0 auto;
     }
 
-    .stats-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      padding: 12px 24px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    /* Live Official Countdown Card */
+    .countdown-card {
+      max-width: 760px;
+      margin: 0 auto 44px;
+      padding: 24px 26px;
+      background: linear-gradient(180deg, rgba(22, 32, 54, 0.92) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
     }
-    .stats-row strong { color: var(--text); font-weight: 700; margin-right: 4px; }
+    .cd-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cd-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .cd-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) {
+      .cd-grid { gap: 8px; }
+    }
+    .cd-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+    }
+    .cd-num {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .cd-unit {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .cd-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cd-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .cd-meta a:hover { text-decoration: underline; }
 
     .section-label {
       font-size: 0.8rem;
@@ -169,7 +236,7 @@
     }
     @media (max-width: 720px) {
       .subject-grid { grid-template-columns: 1fr; }
-      main { padding: 44px 18px 48px; }
+      main { padding: 40px 18px 48px; }
     }
 
     .subject-card {
@@ -281,10 +348,36 @@
     <span class="eyebrow" id="eyebrow">Bilingual Exam Prep Platform</span>
     <h1 id="heroTitle">Master every CSCA subject in one place.</h1>
     <p id="heroSub">Syllabus-mapped practice across Math, Physics, Chemistry, and Humanities with difficulty filters, instant solutions, and live scoring.</p>
-    <div class="stats-row" id="statsRow">
-      <span><strong>4</strong><span id="statSubj">Subjects</span></span>
-      <span><strong>EN / ZH</strong><span id="statLang">Bilingual</span></span>
-      <span><strong>0-100%</strong><span id="statScore">Live Grading</span></span>
+  </section>
+
+  <!-- Live Official CSCA Countdown -->
+  <section class="countdown-card" aria-label="Next CSCA Exam Countdown">
+    <div class="cd-top">
+      <span class="cd-label" id="cdLabel">Next Official CSCA Exam</span>
+      <span class="cd-date" id="cdDate">Jan 23-24, 2027</span>
+    </div>
+    <div class="cd-grid">
+      <div class="cd-box">
+        <div class="cd-num" id="cdDays">--</div>
+        <div class="cd-unit" id="uDays">Days</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdHours">--</div>
+        <div class="cd-unit" id="uHours">Hours</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdMins">--</div>
+        <div class="cd-unit" id="uMins">Minutes</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cdSecs">--</div>
+        <div class="cd-unit" id="uSecs">Seconds</div>
+      </div>
+    </div>
+    <div class="cd-meta">
+      <span id="cdNote">Day 1 starts 14:00 Beijing Time (UTC+8)</span>
+      <span id="cdReg">Registration closes Jan 6, 2027</span>
+      <a href="https://csca.cn" target="_blank" rel="noopener" id="cdSource">Source: csca.cn</a>
     </div>
   </section>
 
@@ -354,11 +447,51 @@
 </main>
 
 <footer id="footerNote">
-  CSCA Helper &mdash; independent study hub. Verify official exam updates on the official CSCA portal.
+  CSCA Helper - independent study hub. Verify official exam updates on csca.cn.
 </footer>
 
 <script>
   let lang = "en";
+
+  // Official 2027 CSCA sittings published on csca.cn (all timestamps in Beijing Time UTC+8)
+  const OFFICIAL_SITTINGS = [
+    {
+      startIso: "2027-01-23T14:00:00+08:00",
+      enDate: "Jan 23-24, 2027",
+      zhDate: "2027年1月23-24日",
+      enTime: "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      zhTime: "首日 14:00 开考（北京时间 UTC+8）",
+      enReg: "Registration closes Jan 6, 2027",
+      zhReg: "报名截止：2027年1月6日"
+    },
+    {
+      startIso: "2027-03-13T14:00:00+08:00",
+      enDate: "Mar 13-14, 2027",
+      zhDate: "2027年3月13-14日",
+      enTime: "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      zhTime: "首日 14:00 开考（北京时间 UTC+8）",
+      enReg: "Check csca.cn for registration window",
+      zhReg: "报名时间请关注 csca.cn"
+    },
+    {
+      startIso: "2027-04-24T14:00:00+08:00",
+      enDate: "Apr 24-25, 2027",
+      zhDate: "2027年4月24-25日",
+      enTime: "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      zhTime: "首日 14:00 开考（北京时间 UTC+8）",
+      enReg: "Check csca.cn for registration window",
+      zhReg: "报名时间请关注 csca.cn"
+    },
+    {
+      startIso: "2027-06-26T08:00:00+08:00",
+      enDate: "Jun 26-27, 2027",
+      zhDate: "2027年6月26-27日",
+      enTime: "Day 1 starts 08:00 Beijing Time (UTC+8)",
+      zhTime: "首日 08:00 开考（北京时间 UTC+8）",
+      enReg: "Check csca.cn for registration window",
+      zhReg: "报名时间请关注 csca.cn"
+    }
+  ];
 
   const copy = {
     en: {
@@ -366,7 +499,9 @@
       eyebrow: "Bilingual Exam Prep Platform",
       title: "Master every CSCA subject in one place.",
       sub: "Syllabus-mapped practice across Math, Physics, Chemistry, and Humanities with difficulty filters, instant solutions, and live scoring.",
-      statSubj: "Subjects", statLang: "Bilingual", statScore: "Live Grading",
+      cdLabel: "Next Official CSCA Exam",
+      uDays: "Days", uHours: "Hours", uMins: "Minutes", uSecs: "Seconds",
+      cdSource: "Source: csca.cn",
       pick: "Select a subject",
       tagMath: "25 Questions", titleMath: "Mathematics",
       descMath: "Sets, functions, calculus, analytic geometry, vectors, and probability with Easy / Medium / Hard filters.",
@@ -380,14 +515,16 @@
       tagHum: "Syllabus Track", titleHum: "Humanities",
       descHum: "Reading comprehension, literary analysis, historical context, and critical reasoning practice.",
       ctaHum: "Open subject",
-      footer: "CSCA Helper - independent study hub. Verify official exam updates on the official CSCA portal."
+      footer: "CSCA Helper - independent study hub. Verify official exam updates on csca.cn."
     },
     zh: {
       hub: "主页", math: "数学", physics: "物理", chemistry: "化学", humanities: "人文",
       eyebrow: "双语备考平台",
       title: "一站式攻克 CSCA 全科考点。",
       sub: "覆盖数学、物理、化学与人文的考纲练习，支持难度筛选、即时解析与实时评分。",
-      statSubj: "核心科目", statLang: "中英双语", statScore: "实时评分",
+      cdLabel: "下一场 CSCA 官方考试倒计时",
+      uDays: "天", uHours: "小时", uMins: "分钟", uSecs: "秒",
+      cdSource: "数据来源：csca.cn",
       pick: "选择科目",
       tagMath: "25 道题", titleMath: "数学",
       descMath: "涵盖集合、函数、微积分、解析几何、向量与概率，支持简单 / 中等 / 困难筛选。",
@@ -401,9 +538,35 @@
       tagHum: "考纲专题", titleHum: "人文",
       descHum: "聚焦阅读理解、文学分析、历史语境与逻辑思辨训练。",
       ctaHum: "进入科目",
-      footer: "CSCA Helper - 独立备考站点。请以 CSCA 官方门户最新通知为准。"
+      footer: "CSCA Helper - 独立备考站点。请以 csca.cn 官方通知为准。"
     }
   };
+
+  function pad(n) {
+    return String(Math.max(0, n)).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const now = Date.now();
+    const next = OFFICIAL_SITTINGS.find(s => new Date(s.startIso).getTime() > now)
+      || OFFICIAL_SITTINGS[OFFICIAL_SITTINGS.length - 1];
+
+    const target = new Date(next.startIso).getTime();
+    const diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("cdDays").textContent = pad(days);
+    document.getElementById("cdHours").textContent = pad(hours);
+    document.getElementById("cdMins").textContent = pad(mins);
+    document.getElementById("cdSecs").textContent = pad(secs);
+    document.getElementById("cdDate").textContent = lang === "en" ? next.enDate : next.zhDate;
+    document.getElementById("cdNote").textContent = lang === "en" ? next.enTime : next.zhTime;
+    document.getElementById("cdReg").textContent = lang === "en" ? next.enReg : next.zhReg;
+  }
 
   function toggleLang() {
     lang = lang === "en" ? "zh" : "en";
@@ -417,9 +580,12 @@
     eyebrow.textContent = t.eyebrow;
     heroTitle.textContent = t.title;
     heroSub.textContent = t.sub;
-    statSubj.textContent = t.statSubj;
-    statLang.textContent = t.statLang;
-    statScore.textContent = t.statScore;
+    cdLabel.textContent = t.cdLabel;
+    uDays.textContent = t.uDays;
+    uHours.textContent = t.uHours;
+    uMins.textContent = t.uMins;
+    uSecs.textContent = t.uSecs;
+    cdSource.textContent = t.cdSource;
     pickLabel.textContent = t.pick;
     tagMath.textContent = t.tagMath;
     titleMath.textContent = t.titleMath;
@@ -438,7 +604,11 @@
     descHum.textContent = t.descHum;
     ctaHum.textContent = t.ctaHum;
     footerNote.textContent = t.footer;
+    updateCountdown();
   }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
