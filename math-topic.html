@@ -21,16 +21,14 @@
     }
     header {
       position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.9); border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.92); border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1040px; margin: 0 auto; padding: 13px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      max-width: 920px; margin: 0 auto; padding: 13px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .logo { color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.05rem; }
-    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+    .logo:hover { color: var(--accent); }
     .pill-btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
       padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
@@ -38,10 +36,11 @@
     main { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
 
     /* Lobby view */
-    .lobby-card {
+    .lobby-card, .summary-card {
       background: var(--surface); border: 1px solid var(--border-strong);
-      border-radius: 18px; padding: 32px 24px; text-align: center;
+      border-radius: 18px; padding: 32px 24px;
     }
+    .lobby-card { text-align: center; }
     .loop-bar {
       display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
       padding: 10px 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border);
@@ -103,14 +102,37 @@
     .opt-letter { font-weight: 800; color: var(--accent); min-width: 22px; }
     .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn {
-      background: #0284c7; color: #fff; border: none; padding: 9px 15px;
-      border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+      background: #0284c7; color: #fff; border: none; padding: 10px 18px;
+      border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.92rem; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
     }
+    .btn.ghost { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
+    .btn.cta { background: var(--cta); }
     .sol-box {
       display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px;
       background: rgba(7,11,20,.8); border-left: 3px solid var(--accent); font-size: 0.93rem;
     }
     .sol-box.show { display: block; }
+
+    /* Summary view */
+    .scoreboard {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin: 20px 0;
+    }
+    .score-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .score-num { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
+    .score-lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .diag-card {
+      background: var(--bg); border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 18px; margin-top: 16px;
+    }
+    .diag-card h3 { font-size: 1rem; margin-bottom: 10px; color: var(--warn); }
+    .diag-list { display: grid; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+    .diag-item { padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+    .diag-item strong { color: var(--text); }
+    .summary-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 
     /* Sticky bottom bar */
     .bottom-bar {
@@ -133,12 +155,12 @@
 <header>
   <div class="nav-inner">
     <a class="logo" href="math.html">&larr; Math Hub</a>
-    <nav class="nav-links" id="topicNav"></nav>
     <button type="button" class="pill-btn" id="resetBtn">Reset</button>
   </div>
 </header>
 
 <main>
+  <!-- Stage 2: Topic Lobby -->
   <section class="lobby-card" id="lobbyView">
     <div class="loop-bar">
       <span class="loop-step">Learn</span>
@@ -160,10 +182,11 @@
     </div>
 
     <button type="button" class="start-btn" id="startBtn">Start Practice</button>
-    <div class="lobby-meta" id="lobbyMeta">25 questions in the bank; 25 in this round</div>
+    <div class="lobby-meta">25 questions in the bank; 25 in this round</div>
     <div class="lobby-score" id="lobbyScore">Score: 0% (0/25)</div>
   </section>
 
+  <!-- Stage 3: Quiz Runner -->
   <section id="runnerView" style="display:none;">
     <div class="runner-top">
       <div class="runner-row">
@@ -186,6 +209,42 @@
 
     <div class="q-card" id="qCard"></div>
   </section>
+
+  <!-- Stage 4: Completion Summary & Struggle Breakdown -->
+  <section class="summary-card" id="summaryView" style="display:none;">
+    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">Session Complete</div>
+    <h1 id="summaryTitle" style="font-size:1.75rem;margin-top:4px;"></h1>
+    <p id="summarySub" style="color:var(--muted);"></p>
+
+    <div class="scoreboard">
+      <div class="score-box">
+        <div class="score-num" id="sumPct">0%</div>
+        <div class="score-lbl">Score</div>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="sumCorrect">0/25</div>
+        <div class="score-lbl">Correct</div>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="sumTime">0s</div>
+        <div class="score-lbl">Total Time</div>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="sumGrade">-</div>
+        <div class="score-lbl">Grade</div>
+      </div>
+    </div>
+
+    <div class="diag-card">
+      <h3>Time &amp; Struggle Reminder</h3>
+      <div class="diag-list" id="diagList"></div>
+    </div>
+
+    <div class="summary-actions">
+      <button type="button" class="btn cta" id="summaryRestartBtn">Start Over</button>
+      <a class="btn ghost" href="math.html">Back to Topic List</a>
+    </div>
+  </section>
 </main>
 
 <div class="bottom-bar" id="bottomBar" style="display:none;">
@@ -201,16 +260,34 @@
   const params = new URLSearchParams(location.search);
   const topicKey = (typeof TOPIC_KEY !== "undefined" ? TOPIC_KEY : params.get("topic")) || "sets";
   const storageKey = `csca_math_${topicKey}`;
+  const timingKey = `csca_math_times_${topicKey}`;
 
   let lang = "en";
-  let started = false;
+  let mode = "lobby"; // "lobby" | "runner" | "summary"
   let currentIdx = 0;
   let qSeconds = 0;
   let answers = {};
+  let timings = {};
   let revealed = {};
+
   try { answers = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch {}
+  try { timings = JSON.parse(localStorage.getItem(timingKey) || "{}"); } catch {}
 
   const LETTERS = ["A", "B", "C", "D"];
+
+  function formatSec(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m > 0 ? `${m}m ${r}s` : `${r}s`;
+  }
+
+  function flushCurrentTiming(qId) {
+    if (mode !== "runner" || !qId || qSeconds <= 0) return;
+    timings[qId] = (timings[qId] || 0) + qSeconds;
+    localStorage.setItem(timingKey, JSON.stringify(timings));
+    qSeconds = 0;
+  }
 
   function renderMath(el, text) {
     el.innerHTML = "";
@@ -231,18 +308,6 @@
     });
   }
 
-  function renderNav() {
-    const nav = document.getElementById("topicNav");
-    nav.innerHTML = "";
-    CSCA_MATH_BANK.TOPICS.forEach(t => {
-      const a = document.createElement("a");
-      a.href = `math-topic.html?topic=${encodeURIComponent(t.key)}`;
-      a.textContent = t.en.name;
-      if (t.key === topicKey) a.classList.add("active");
-      nav.appendChild(a);
-    });
-  }
-
   function getMetaAndBank() {
     const meta = CSCA_MATH_BANK.TOPICS.find(t => t.key === topicKey) || CSCA_MATH_BANK.TOPICS[0];
     const bank = CSCA_MATH_BANK.buildQuestions(meta.key);
@@ -252,13 +317,68 @@
     return { meta, bank, answeredCount, correctCount, pct };
   }
 
+  function renderSummary(meta, bank, correctCount, pct) {
+    document.getElementById("summaryTitle").textContent = `${meta.en.name} - Results`;
+    document.getElementById("summarySub").textContent = meta.zh.name;
+
+    const totalSec = bank.reduce((sum, q) => sum + (timings[q.id] || 0), 0);
+    const grade = pct >= 90 ? "A" : pct >= 80 ? "B" : pct >= 70 ? "C" : pct >= 60 ? "D" : "F";
+
+    document.getElementById("sumPct").textContent = `${pct}%`;
+    document.getElementById("sumCorrect").textContent = `${correctCount}/${bank.length}`;
+    document.getElementById("sumTime").textContent = formatSec(totalSec);
+    document.getElementById("sumGrade").textContent = grade;
+
+    const rankedByTime = bank
+      .map((q, idx) => ({ q, idx, sec: timings[q.id] || 0, wrong: answers[q.id] !== q.answer }))
+      .sort((a, b) => b.sec - a.sec);
+
+    const slowest = rankedByTime[0];
+    const wrongItems = bank
+      .map((q, idx) => ({ q, idx, sec: timings[q.id] || 0 }))
+      .filter(item => answers[item.q.id] !== item.q.answer);
+
+    const diffStats = ["easy", "medium", "hard"].map(level => {
+      const subset = bank.filter(q => q.difficulty === level);
+      const right = subset.filter(q => answers[q.id] === q.answer).length;
+      return { level, right, total: subset.length, acc: subset.length ? right / subset.length : 1 };
+    }).sort((a, b) => a.acc - b.acc);
+
+    const weakestTier = diffStats[0];
+    const diagList = document.getElementById("diagList");
+    diagList.innerHTML = "";
+
+    const timeRow = document.createElement("div");
+    timeRow.className = "diag-item";
+    timeRow.innerHTML = slowest && slowest.sec > 0
+      ? `<strong>Longest time:</strong> Q${slowest.idx + 1} (${slowest.q.difficulty.toUpperCase()}) took <strong>${formatSec(slowest.sec)}</strong>${slowest.wrong ? " and was missed" : ""}.`
+      : `<strong>Longest time:</strong> No timer data recorded yet.`;
+    diagList.appendChild(timeRow);
+
+    const tierRow = document.createElement("div");
+    tierRow.className = "diag-item";
+    tierRow.innerHTML = `<strong>Weakest difficulty:</strong> ${weakestTier.level.toUpperCase()} (${weakestTier.right}/${weakestTier.total} correct).`;
+    diagList.appendChild(tierRow);
+
+    const missRow = document.createElement("div");
+    missRow.className = "diag-item";
+    if (wrongItems.length === 0) {
+      missRow.innerHTML = `<strong>Struggle questions:</strong> None - all 25 answered accurately.`;
+    } else {
+      const labels = wrongItems.slice(0, 6).map(w => `Q${w.idx + 1} (${formatSec(w.sec)})`).join(", ");
+      const extra = wrongItems.length > 6 ? ` +${wrongItems.length - 6} more` : "";
+      missRow.innerHTML = `<strong>Struggle questions (${wrongItems.length} missed):</strong> ${labels}${extra}.`;
+    }
+    diagList.appendChild(missRow);
+  }
+
   function render() {
     const { meta, bank, answeredCount, correctCount, pct } = getMetaAndBank();
-    renderNav();
 
-    document.getElementById("lobbyView").style.display = started ? "none" : "block";
-    document.getElementById("runnerView").style.display = started ? "block" : "none";
-    document.getElementById("bottomBar").style.display = started ? "block" : "none";
+    document.getElementById("lobbyView").style.display = mode === "lobby" ? "block" : "none";
+    document.getElementById("runnerView").style.display = mode === "runner" ? "block" : "none";
+    document.getElementById("summaryView").style.display = mode === "summary" ? "block" : "none";
+    document.getElementById("bottomBar").style.display = mode === "runner" ? "block" : "none";
 
     document.getElementById("lobbyTitle").textContent = meta.en.name;
     document.getElementById("lobbyZh").textContent = meta.zh.name;
@@ -267,7 +387,11 @@
     document.getElementById("btnEn").classList.toggle("active", lang === "en");
     document.getElementById("btnZh").classList.toggle("active", lang === "zh");
 
-    if (!started) return;
+    if (mode === "summary") {
+      renderSummary(meta, bank, correctCount, pct);
+      return;
+    }
+    if (mode !== "runner") return;
 
     const q = bank[currentIdx];
     const d = q[lang];
@@ -296,7 +420,8 @@
       + `<span class="tag freq">CSCA Syllabus</span>`;
     const timer = document.createElement("span");
     timer.className = "timer-pill";
-    timer.textContent = `${Math.floor(qSeconds / 60)}:${String(qSeconds % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
+    const shownSec = (timings[q.id] || 0) + qSeconds;
+    timer.textContent = `${Math.floor(shownSec / 60)}:${String(shownSec % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
     metaRow.appendChild(left);
     metaRow.appendChild(timer);
     card.appendChild(metaRow);
@@ -333,6 +458,7 @@
         if (answers[q.id] !== undefined) return;
         answers[q.id] = idx;
         localStorage.setItem(storageKey, JSON.stringify(answers));
+        flushCurrentTiming(q.id);
         render();
       });
       opts.appendChild(btn);
@@ -363,33 +489,58 @@
   document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
   document.getElementById("btnZh").addEventListener("click", () => { lang = "zh"; render(); });
   document.getElementById("runnerLangBtn").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; render(); });
-  document.getElementById("startBtn").addEventListener("click", () => { started = true; qSeconds = 0; render(); });
-  document.getElementById("backLobbyBtn").addEventListener("click", () => { started = false; render(); });
+  document.getElementById("startBtn").addEventListener("click", () => { mode = "runner"; qSeconds = 0; render(); });
+  document.getElementById("backLobbyBtn").addEventListener("click", () => {
+    const { bank } = getMetaAndBank();
+    flushCurrentTiming(bank[currentIdx]?.id);
+    mode = "lobby";
+    render();
+  });
   document.getElementById("prevBtn").addEventListener("click", () => {
-    if (currentIdx > 0) { currentIdx--; qSeconds = 0; render(); }
+    const { bank } = getMetaAndBank();
+    flushCurrentTiming(bank[currentIdx]?.id);
+    if (currentIdx > 0) currentIdx--;
+    render();
   });
   document.getElementById("nextBtn").addEventListener("click", () => {
     const { bank } = getMetaAndBank();
-    if (currentIdx < bank.length - 1) { currentIdx++; qSeconds = 0; render(); }
-    else { started = false; render(); }
+    flushCurrentTiming(bank[currentIdx]?.id);
+    if (currentIdx < bank.length - 1) {
+      currentIdx++;
+      render();
+    } else {
+      mode = "summary";
+      render();
+    }
   });
-  function resetTopic() {
-    answers = {}; revealed = {}; currentIdx = 0; qSeconds = 0;
+
+  function restartTopic() {
+    answers = {}; timings = {}; revealed = {}; currentIdx = 0; qSeconds = 0;
     localStorage.removeItem(storageKey);
+    localStorage.removeItem(timingKey);
+    mode = "runner";
     render();
   }
-  document.getElementById("resetBtn").addEventListener("click", resetTopic);
-  document.getElementById("restartRoundBtn").addEventListener("click", resetTopic);
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    answers = {}; timings = {}; revealed = {}; currentIdx = 0; qSeconds = 0;
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(timingKey);
+    mode = "lobby";
+    render();
+  });
+  document.getElementById("restartRoundBtn").addEventListener("click", restartTopic);
+  document.getElementById("summaryRestartBtn").addEventListener("click", restartTopic);
 
   setInterval(() => {
-    if (!started) return;
+    if (mode !== "runner") return;
     qSeconds++;
     const pill = document.querySelector(".timer-pill");
     if (pill) {
       const { bank } = getMetaAndBank();
       const q = bank[currentIdx];
       const targetSec = q.difficulty === "easy" ? 60 : q.difficulty === "medium" ? 75 : 105;
-      pill.textContent = `${Math.floor(qSeconds / 60)}:${String(qSeconds % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
+      const shownSec = (timings[q.id] || 0) + qSeconds;
+      pill.textContent = `${Math.floor(shownSec / 60)}:${String(shownSec % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
     }
   }, 1000);
 
