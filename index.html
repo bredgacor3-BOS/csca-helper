@@ -138,7 +138,6 @@
       margin: 0 auto;
     }
 
-    /* Live Official Countdown Card */
     .countdown-card {
       max-width: 760px;
       margin: 0 auto 44px;
@@ -350,7 +349,6 @@
     <p id="heroSub">Syllabus-mapped practice across Math, Physics, Chemistry, and Humanities with difficulty filters, instant solutions, and live scoring.</p>
   </section>
 
-  <!-- Live Official CSCA Countdown -->
   <section class="countdown-card" aria-label="Next CSCA Exam Countdown">
     <div class="cd-top">
       <span class="cd-label" id="cdLabel">Next Official CSCA Exam</span>
@@ -453,7 +451,6 @@
 <script>
   let lang = "en";
 
-  // Official 2027 CSCA sittings published on csca.cn (all timestamps in Beijing Time UTC+8)
   const OFFICIAL_SITTINGS = [
     {
       startIso: "2027-01-23T14:00:00+08:00",
@@ -492,6 +489,9 @@
       zhReg: "报名时间请关注 csca.cn"
     }
   ];
+
+  const SCHEDULE_URL = "./schedule.json";
+  let activeSittings = OFFICIAL_SITTINGS;
 
   const copy = {
     en: {
@@ -548,8 +548,8 @@
 
   function updateCountdown() {
     const now = Date.now();
-    const next = OFFICIAL_SITTINGS.find(s => new Date(s.startIso).getTime() > now)
-      || OFFICIAL_SITTINGS[OFFICIAL_SITTINGS.length - 1];
+    const next = activeSittings.find(s => new Date(s.startIso).getTime() > now)
+      || activeSittings[activeSittings.length - 1];
 
     const target = new Date(next.startIso).getTime();
     const diff = Math.max(0, target - now);
@@ -566,6 +566,20 @@
     document.getElementById("cdDate").textContent = lang === "en" ? next.enDate : next.zhDate;
     document.getElementById("cdNote").textContent = lang === "en" ? next.enTime : next.zhTime;
     document.getElementById("cdReg").textContent = lang === "en" ? next.enReg : next.zhReg;
+  }
+
+  async function loadSchedule() {
+    try {
+      const res = await fetch(`${SCHEDULE_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.sittings) && data.sittings.length > 0) {
+        activeSittings = data.sittings;
+        updateCountdown();
+      }
+    } catch {
+      // Keep OFFICIAL_SITTINGS fallback
+    }
   }
 
   function toggleLang() {
@@ -608,6 +622,7 @@
   }
 
   updateCountdown();
+  loadSchedule();
   setInterval(updateCountdown, 1000);
 </script>
 </body>
