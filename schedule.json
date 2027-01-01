@@ -1,0 +1,41 @@
+{
+  "source": "csca.cn",
+  "sittings": [
+    {
+      "startIso": "2027-01-23T14:00:00+08:00",
+      "enDate": "Jan 23-24, 2027",
+      "zhDate": "2027年1月23-24日",
+      "enTime": "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      "zhTime": "首日 14:00 开考（北京时间 UTC+8）",
+      "enReg": "Registration closes Jan 6, 2027",
+      "zhReg": "报名截止：2027年1月6日"
+    },
+    {
+      "startIso": "2027-03-13T14:00:00+08:00",
+      "enDate": "Mar 13-14, 2027",
+      "zhDate": "2027年3月13-14日",
+      "enTime": "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      "zhTime": "首日 14:00 开考（北京时间 UTC+8）",
+      "enReg": "Check csca.cn for registration window",
+      "zhReg": "报名时间请关注 csca.cn"
+    },
+    {
+      "startIso": "2027-04-24T14:00:00+08:00",
+      "enDate": "Apr 24-25, 2027",
+      "zhDate": "2027年4月24-25日",
+      "enTime": "Day 1 starts 14:00 Beijing Time (UTC+8)",
+      "zhTime": "首日 14:00 开考（北京时间 UTC+8）",
+      "enReg": "Check csca.cn for registration window",
+      "zhReg": "报名时间请关注 csca.cn"
+    },
+    {
+      "startIso": "2027-06-26T08:00:00+08:00",
+      "enDate": "Jun 26-27, 2027",
+      "zhDate": "2027年6月26-27日",
+      "enTime": "Day 1 starts 08:00 Beijing Time (UTC+8)",
+      "zhTime": "首日 08:00 开考（北京时间 UTC+8）",
+      "enReg": "Check csca.cn for registration window",
+      "zhReg": "报名时间请关注 csca.cn"
+    }
+  ]
+}
