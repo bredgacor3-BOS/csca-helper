@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCA Math Topic Practice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #0f172a; --surface-2: #162036;
+      --border: #1e293b; --border-strong: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --cta: #0f766e; --cta-hover: #0d9488;
+      --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 96px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.9); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px; margin: 0 auto; padding: 13px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .logo { color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+    .pill-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
+
+    /* Lobby view */
+    .lobby-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 32px 24px; text-align: center;
+    }
+    .loop-bar {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      padding: 10px 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border);
+      margin-bottom: 22px; font-size: 0.86rem; color: var(--muted);
+    }
+    .loop-step { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+    .loop-step.active { background: #2563eb; color: #fff; font-weight: 700; }
+    .lang-pair { display: flex; justify-content: center; gap: 10px; margin: 12px 0 8px; }
+    .lang-choice {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); cursor: pointer; font-weight: 700;
+    }
+    .lang-choice.active { background: var(--cta); border-color: var(--cta-hover); color: #fff; }
+    .start-btn {
+      margin: 20px auto 12px; display: inline-flex; align-items: center; gap: 10px;
+      background: var(--cta); color: #fff; border: none; padding: 14px 34px;
+      border-radius: 12px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    }
+    .start-btn:hover { background: var(--cta-hover); }
+    .lobby-meta { color: var(--muted); font-size: 0.9rem; }
+    .lobby-score {
+      margin-top: 18px; display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent); font-size: 0.86rem; font-weight: 700;
+    }
+
+    /* Runner view */
+    .runner-top {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .runner-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .progress-track { height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0 12px; }
+    .progress-fill { height: 100%; background: var(--cta-hover); transition: width 0.2s ease; }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 24px;
+    }
+    .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .tag.easy { background: rgba(34,197,94,.16); color: var(--ok); }
+    .tag.medium { background: rgba(245,158,11,.16); color: var(--warn); }
+    .tag.hard { background: rgba(239,68,68,.16); color: var(--bad); }
+    .tag.freq { background: rgba(56,189,248,.14); color: var(--accent); }
+    .timer-pill {
+      font-variant-numeric: tabular-nums; font-size: 0.84rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border-strong);
+    }
+    .q-prompt { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .q-hint { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .opts { display: grid; gap: 10px; }
+    .opt-btn {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 13px 16px; border-radius: 12px; cursor: pointer; font-size: 0.98rem;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { border-color: var(--ok); background: rgba(34,197,94,.15); }
+    .opt-btn.wrong { border-color: var(--bad); background: rgba(239,68,68,.15); }
+    .opt-letter { font-weight: 800; color: var(--accent); min-width: 22px; }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn {
+      background: #0284c7; color: #fff; border: none; padding: 9px 15px;
+      border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+    }
+    .sol-box {
+      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(7,11,20,.8); border-left: 3px solid var(--accent); font-size: 0.93rem;
+    }
+    .sol-box.show { display: block; }
+
+    /* Sticky bottom bar */
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: rgba(7,11,20,.94); border-top: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .bottom-inner {
+      max-width: 920px; margin: 0 auto; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .nav-cta {
+      border: none; padding: 10px 22px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+    .nav-cta.prev { background: rgba(239,68,68,.2); color: #fca5a5; }
+    .nav-cta.next { background: #dc2626; color: #fff; }
+    .nav-cta:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="math.html">&larr; Math Hub</a>
+    <nav class="nav-links" id="topicNav"></nav>
+    <button type="button" class="pill-btn" id="resetBtn">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="lobby-card" id="lobbyView">
+    <div class="loop-bar">
+      <span class="loop-step">Learn</span>
+      <span>&rarr;</span>
+      <span class="loop-step active">Practise</span>
+      <span>&rarr;</span>
+      <span class="loop-step">Test</span>
+      <span>&rarr;</span>
+      <span class="loop-step">Fix</span>
+    </div>
+    <h1 id="lobbyTitle" style="font-size:1.8rem;"></h1>
+    <div id="lobbyZh" style="color:var(--muted);margin-bottom:10px;"></div>
+    <p id="lobbyScope" style="color:var(--muted);max-width:560px;margin:0 auto 18px;"></p>
+
+    <div style="font-size:0.86rem;color:var(--muted);font-weight:600;">Exam Language</div>
+    <div class="lang-pair">
+      <button type="button" class="lang-choice" data-lang="zh" id="btnZh">Chinese</button>
+      <button type="button" class="lang-choice active" data-lang="en" id="btnEn">English</button>
+    </div>
+
+    <button type="button" class="start-btn" id="startBtn">Start Practice</button>
+    <div class="lobby-meta" id="lobbyMeta">25 questions in the bank; 25 in this round</div>
+    <div class="lobby-score" id="lobbyScore">Score: 0% (0/25)</div>
+  </section>
+
+  <section id="runnerView" style="display:none;">
+    <div class="runner-top">
+      <div class="runner-row">
+        <button type="button" class="pill-btn" id="backLobbyBtn">Back to Topic</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="pill-btn" id="runnerLangBtn">English</button>
+          <button type="button" class="pill-btn" id="restartRoundBtn">Restart</button>
+        </div>
+      </div>
+      <div class="runner-row" style="margin-top:12px;font-size:0.88rem;color:var(--muted);">
+        <span id="qCounter">Question 1 of 25</span>
+        <span id="answeredCounter">Answered: 0/25</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div style="text-align:center;">
+        <div style="font-weight:800;font-size:1.15rem;" id="runnerTitle"></div>
+        <div style="color:var(--muted);font-size:0.88rem;" id="runnerSub"></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qCard"></div>
+  </section>
+</main>
+
+<div class="bottom-bar" id="bottomBar" style="display:none;">
+  <div class="bottom-inner">
+    <button type="button" class="nav-cta prev" id="prevBtn">&lt; Previous</button>
+    <div style="font-weight:700;font-size:0.92rem;" id="bottomScore">0 / 25 (0%)</div>
+    <button type="button" class="nav-cta next" id="nextBtn">Next &gt;</button>
+  </div>
+</div>
+
+<script src="math-bank.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const topicKey = (typeof TOPIC_KEY !== "undefined" ? TOPIC_KEY : params.get("topic")) || "sets";
+  const storageKey = `csca_math_${topicKey}`;
+
+  let lang = "en";
+  let started = false;
+  let currentIdx = 0;
+  let qSeconds = 0;
+  let answers = {};
+  let revealed = {};
+  try { answers = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch {}
+
+  const LETTERS = ["A", "B", "C", "D"];
+
+  function renderMath(el, text) {
+    el.innerHTML = "";
+    text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g).forEach(part => {
+      if (!part) return;
+      if (part.startsWith("$$") && part.endsWith("$$") && window.katex) {
+        const div = document.createElement("div");
+        div.style.margin = "8px 0";
+        katex.render(part.slice(2, -2), div, { throwOnError: false });
+        el.appendChild(div);
+      } else if (part.startsWith("$") && part.endsWith("$") && window.katex) {
+        const span = document.createElement("span");
+        katex.render(part.slice(1, -1), span, { throwOnError: false });
+        el.appendChild(span);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function renderNav() {
+    const nav = document.getElementById("topicNav");
+    nav.innerHTML = "";
+    CSCA_MATH_BANK.TOPICS.forEach(t => {
+      const a = document.createElement("a");
+      a.href = `math-topic.html?topic=${encodeURIComponent(t.key)}`;
+      a.textContent = t.en.name;
+      if (t.key === topicKey) a.classList.add("active");
+      nav.appendChild(a);
+    });
+  }
+
+  function getMetaAndBank() {
+    const meta = CSCA_MATH_BANK.TOPICS.find(t => t.key === topicKey) || CSCA_MATH_BANK.TOPICS[0];
+    const bank = CSCA_MATH_BANK.buildQuestions(meta.key);
+    const answeredCount = Object.keys(answers).length;
+    const correctCount = bank.filter(q => answers[q.id] === q.answer).length;
+    const pct = Math.round((correctCount / bank.length) * 100);
+    return { meta, bank, answeredCount, correctCount, pct };
+  }
+
+  function render() {
+    const { meta, bank, answeredCount, correctCount, pct } = getMetaAndBank();
+    renderNav();
+
+    document.getElementById("lobbyView").style.display = started ? "none" : "block";
+    document.getElementById("runnerView").style.display = started ? "block" : "none";
+    document.getElementById("bottomBar").style.display = started ? "block" : "none";
+
+    document.getElementById("lobbyTitle").textContent = meta.en.name;
+    document.getElementById("lobbyZh").textContent = meta.zh.name;
+    document.getElementById("lobbyScope").textContent = meta[lang].scope;
+    document.getElementById("lobbyScore").textContent = `Score: ${pct}% (${correctCount}/${bank.length})`;
+    document.getElementById("btnEn").classList.toggle("active", lang === "en");
+    document.getElementById("btnZh").classList.toggle("active", lang === "zh");
+
+    if (!started) return;
+
+    const q = bank[currentIdx];
+    const d = q[lang];
+    const chosen = answers[q.id];
+    const isAnswered = chosen !== undefined;
+    const targetSec = q.difficulty === "easy" ? 60 : q.difficulty === "medium" ? 75 : 105;
+
+    document.getElementById("runnerLangBtn").textContent = lang === "en" ? "English" : "Chinese";
+    document.getElementById("qCounter").textContent = `Question ${currentIdx + 1} of ${bank.length}`;
+    document.getElementById("answeredCounter").textContent = `Answered: ${answeredCount}/${bank.length}`;
+    document.getElementById("progressFill").style.width = `${((currentIdx + 1) / bank.length) * 100}%`;
+    document.getElementById("runnerTitle").textContent = meta.en.name;
+    document.getElementById("runnerSub").textContent = meta.zh.name;
+    document.getElementById("bottomScore").textContent = `${correctCount} / ${bank.length} (${pct}%)`;
+    document.getElementById("prevBtn").disabled = currentIdx === 0;
+    document.getElementById("nextBtn").textContent = currentIdx === bank.length - 1 ? "Finish" : "Next >";
+
+    const card = document.getElementById("qCard");
+    card.innerHTML = "";
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "q-meta";
+    const left = document.createElement("div");
+    left.innerHTML = `<strong style="color:var(--ok);font-size:1.15rem;margin-right:8px;">Q${currentIdx + 1}</strong>`
+      + `<span class="tag ${q.difficulty}">${q.difficulty.toUpperCase()}</span>`
+      + `<span class="tag freq">CSCA Syllabus</span>`;
+    const timer = document.createElement("span");
+    timer.className = "timer-pill";
+    timer.textContent = `${Math.floor(qSeconds / 60)}:${String(qSeconds % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
+    metaRow.appendChild(left);
+    metaRow.appendChild(timer);
+    card.appendChild(metaRow);
+
+    const prompt = document.createElement("div");
+    prompt.className = "q-prompt";
+    renderMath(prompt, d.q);
+    card.appendChild(prompt);
+
+    const hint = document.createElement("div");
+    hint.className = "q-hint";
+    hint.textContent = "Selecting an option grades immediately and locks your answer for this question.";
+    card.appendChild(hint);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    d.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.disabled = isAnswered;
+      if (isAnswered) {
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === chosen) btn.classList.add("wrong");
+      }
+      const letter = document.createElement("span");
+      letter.className = "opt-letter";
+      letter.textContent = `${LETTERS[idx]}.`;
+      const textSpan = document.createElement("span");
+      renderMath(textSpan, opt);
+      btn.appendChild(letter);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", () => {
+        if (answers[q.id] !== undefined) return;
+        answers[q.id] = idx;
+        localStorage.setItem(storageKey, JSON.stringify(answers));
+        render();
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+
+    if (isAnswered) {
+      const row = document.createElement("div");
+      row.className = "action-row";
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.className = "btn";
+      viewBtn.textContent = revealed[q.id] ? "Hide Answer & Formula" : "View Answer & Formula";
+      viewBtn.addEventListener("click", () => {
+        revealed[q.id] = !revealed[q.id];
+        render();
+      });
+      row.appendChild(viewBtn);
+      card.appendChild(row);
+    }
+
+    const sol = document.createElement("div");
+    sol.className = `sol-box ${revealed[q.id] ? "show" : ""}`;
+    renderMath(sol, `Answer: ${LETTERS[q.answer]} | Formula: $$${d.formula}$$ ${d.explain}`);
+    card.appendChild(sol);
+  }
+
+  document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
+  document.getElementById("btnZh").addEventListener("click", () => { lang = "zh"; render(); });
+  document.getElementById("runnerLangBtn").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; render(); });
+  document.getElementById("startBtn").addEventListener("click", () => { started = true; qSeconds = 0; render(); });
+  document.getElementById("backLobbyBtn").addEventListener("click", () => { started = false; render(); });
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    if (currentIdx > 0) { currentIdx--; qSeconds = 0; render(); }
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    const { bank } = getMetaAndBank();
+    if (currentIdx < bank.length - 1) { currentIdx++; qSeconds = 0; render(); }
+    else { started = false; render(); }
+  });
+  function resetTopic() {
+    answers = {}; revealed = {}; currentIdx = 0; qSeconds = 0;
+    localStorage.removeItem(storageKey);
+    render();
+  }
+  document.getElementById("resetBtn").addEventListener("click", resetTopic);
+  document.getElementById("restartRoundBtn").addEventListener("click", resetTopic);
+
+  setInterval(() => {
+    if (!started) return;
+    qSeconds++;
+    const pill = document.querySelector(".timer-pill");
+    if (pill) {
+      const { bank } = getMetaAndBank();
+      const q = bank[currentIdx];
+      const targetSec = q.difficulty === "easy" ? 60 : q.difficulty === "medium" ? 75 : 105;
+      pill.textContent = `${Math.floor(qSeconds / 60)}:${String(qSeconds % 60).padStart(2, "0")} / ${Math.floor(targetSec / 60)}:${String(targetSec % 60).padStart(2, "0")}`;
+    }
+  }, 1000);
+
+  window.addEventListener("load", render);
+</script>
+</body>
+</html>
