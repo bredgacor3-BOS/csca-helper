@@ -36,7 +36,21 @@ window.CSCA_MATH_BANK = (() => {
     { en: { title: "Z-Score", formula: "Z = \\frac{X - \\mu}{\\sigma} \\sim N(0,1)" }, zh: { title: "标准正态变换", formula: "Z = \\frac{X - \\mu}{\\sigma} \\sim N(0,1)" } }
   ];
 
-  // Real formula-driven templates per topic (25 items each: 9 easy, 10 medium, 6 hard)
+  function makeSteps(formula, enExplain, zhExplain) {
+    return {
+      en: [
+        "Extract the given conditions and target expression from the prompt.",
+        `Write the governing formula: $${formula}$.`,
+        `Substitute and simplify: ${enExplain}`
+      ],
+      zh: [
+        "审题并列出已知条件与待求目标。",
+        `写出核心公式：$$${formula}$$。`,
+        `代入计算并化简：${zhExplain}`
+      ]
+    };
+  }
+
   const TEMPLATES = {
     sets: (k) => {
       const n = 3 + (k % 5);
@@ -44,23 +58,86 @@ window.CSCA_MATH_BANK = (() => {
       const proper = subsets - 1;
       const diff = k % 3 === 0 ? "easy" : k % 3 === 1 ? "medium" : "hard";
       if (diff === "easy") {
+        const formula = "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}";
         return {
           answer: 1,
-          en: { q: `Let $A = \\{1,2,${n}\\}$ and $B = \\{${n},6,8\\}$. Find $A \\cap B$.`, options: ["$\\emptyset$", `$\\{${n}\\}$`, "$\\{1,2,6,8\\}$", "$\\{6,8\\}$"], formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}", explain: "Only the common element belongs to the intersection." },
-          zh: { q: `设 $A = \\{1,2,${n}\\}$，$B = \\{${n},6,8\\}$，求 $A \\cap B$。`, options: ["$\\emptyset$", `$\\{${n}\\}$`, "$\\{1,2,6,8\\}$", "$\\{6,8\\}$"], formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}", explain: "交集为两集合的公共元素。" }
+          en: {
+            q: `Let $A = \\{1,2,${n}\\}$ and $B = \\{${n},6,8\\}$. Find $A \\cap B$.`,
+            options: ["$\\emptyset$", `$\\{${n}\\}$`, "$\\{1,2,6,8\\}$", "$\\{6,8\\}$"],
+            formula,
+            explain: "Only the common element belongs to the intersection.",
+            steps: [
+              `List elements of $A = \\{1,2,${n}\\}$ and $B = \\{${n},6,8\\}$.`,
+              `Match elements present in both sets: only $${n}$ appears in both.`,
+              `Therefore $A \\cap B = \\{${n}\\}$.`
+            ]
+          },
+          zh: {
+            q: `设 $A = \\{1,2,${n}\\}$，$B = \\{${n},6,8\\}$，求 $A \\cap B$。`,
+            options: ["$\\emptyset$", `$\\{${n}\\}$`, "$\\{1,2,6,8\\}$", "$\\{6,8\\}$"],
+            formula,
+            explain: "交集为两集合的公共元素。",
+            steps: [
+              `写出集合 $A = \\{1,2,${n}\\}$ 与 $B = \\{${n},6,8\\}$ 的元素。`,
+              `筛选同时属于两者的元素，公共元素为 $${n}$。`,
+              `得到 $A \\cap B = \\{${n}\\}$。`
+            ]
+          }
         };
       }
       if (diff === "medium") {
+        const formula = "|\\mathcal{P}(A)| = 2^n";
         return {
           answer: 0,
-          en: { q: `How many subsets does a set with $${n}$ elements have?`, options: [`$${subsets}$`, `$${proper}$`, `$${2 * n}$`, `$${n * n}$`], formula: "|\\mathcal{P}(A)| = 2^n", explain: "Each element is either included or excluded." },
-          zh: { q: `含 $${n}$ 个元素的集合共有多少个子集？`, options: [`$${subsets}$`, `$${proper}$`, `$${2 * n}$`, `$${n * n}$`], formula: "|\\mathcal{P}(A)| = 2^n", explain: "每个元素有选或不选 2 种状态。" }
+          en: {
+            q: `How many subsets does a set with $${n}$ elements have?`,
+            options: [`$${subsets}$`, `$${proper}$`, `$${2 * n}$`, `$${n * n}$`],
+            formula,
+            explain: "Each element is either included or excluded.",
+            steps: [
+              `Identify cardinality $|A| = ${n}$.`,
+              "Each element has 2 choices (in or out), so total subsets are $2^n$.",
+              `Compute $2^{${n}} = ${subsets}$ (proper subsets would be ${proper}).`
+            ]
+          },
+          zh: {
+            q: `含 $${n}$ 个元素的集合共有多少个子集？`,
+            options: [`$${subsets}$`, `$${proper}$`, `$${2 * n}$`, `$${n * n}$`],
+            formula,
+            explain: "每个元素有选或不选 2 种状态。",
+            steps: [
+              `确定元素个数 $n = ${n}$。`,
+              "由子集个数公式，总子集数为 $2^n$。",
+              `计算 $2^{${n}} = ${subsets}$（真子集为 ${proper}）。`
+            ]
+          }
         };
       }
+      const formula = "(A \\cup B)' = A' \\cap B'";
       return {
         answer: 2,
-        en: { q: `By De Morgan's law, $(A \\cup B)'$ equals:`, options: ["$A' \\cup B'$", "$A \\cap B$", "$A' \\cap B'$", "$(A \\cap B)'$"], formula: "(A \\cup B)' = A' \\cap B'", explain: "Complement of a union is the intersection of complements." },
-        zh: { q: `由德摩根律，$(A \\cup B)'$ 等于：`, options: ["$A' \\cup B'$", "$A \\cap B$", "$A' \\cap B'$", "$(A \\cap B)'$"], formula: "(A \\cup B)' = A' \\cap B'", explain: "并集的补集等于补集的交集。" }
+        en: {
+          q: `By De Morgan's law, $(A \\cup B)'$ equals:`,
+          options: ["$A' \\cup B'$", "$A \\cap B$", "$A' \\cap B'$", "$(A \\cap B)'$"],
+          formula,
+          explain: "Complement of a union is the intersection of complements.",
+          steps: [
+            "Recall De Morgan's laws for set complements.",
+            "Distribute the complement over $(A \\cup B)$ and invert $\\cup$ to $\\cap$.",
+            "Result: $A' \\cap B'$."
+          ]
+        },
+        zh: {
+          q: `由德摩根律，$(A \\cup B)'$ 等于：`,
+          options: ["$A' \\cup B'$", "$A \\cap B$", "$A' \\cap B'$", "$(A \\cap B)'$"],
+          formula,
+          explain: "并集的补集等于补集的交集。",
+          steps: [
+            "回忆集合运算中的德摩根律。",
+            "对并集取补时，将 $\\cup$ 变为 $\\cap$，并分别对 $A, B$ 取补。",
+            "得到 $A' \\cap B'$。"
+          ]
+        }
       };
     },
     inequalities: (k) => {
@@ -68,23 +145,86 @@ window.CSCA_MATH_BANK = (() => {
       const b = a + 3;
       const diff = k % 3 === 0 ? "easy" : k % 3 === 1 ? "medium" : "hard";
       if (diff === "easy") {
+        const formula = "(x-a)(x-b) < 0 \\iff a < x < b";
         return {
           answer: 0,
-          en: { q: `Solve $(x-${a})(x-${b}) < 0$.`, options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `[${a}, ${b}]`, "$\\emptyset$"], formula: "(x-a)(x-b) < 0 \\iff a < x < b", explain: "Upward parabola is negative between its roots." },
-          zh: { q: `解不等式 $(x-${a})(x-${b}) < 0$。`, options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `[${a}, ${b}]`, "$\\emptyset$"], formula: "(x-a)(x-b) < 0 \\iff a < x < b", explain: "开口向上的抛物线在两根之间小于 0。" }
+          en: {
+            q: `Solve $(x-${a})(x-${b}) < 0$.`,
+            options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `[${a}, ${b}]`, "$\\emptyset$"],
+            formula,
+            explain: "Upward parabola is negative between its roots.",
+            steps: [
+              `Find roots of $(x-${a})(x-${b}) = 0$: $x = ${a}, ${b}$.`,
+              "Leading coefficient is $+1 > 0$, so the parabola opens upward.",
+              `Strict $< 0$ gives the open interval $(${a}, ${b})$.`
+            ]
+          },
+          zh: {
+            q: `解不等式 $(x-${a})(x-${b}) < 0$。`,
+            options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `[${a}, ${b}]`, "$\\emptyset$"],
+            formula,
+            explain: "开口向上的抛物线在两根之间小于 0。",
+            steps: [
+              `求对应方程的根：$x_1 = ${a}, x_2 = ${b}$。`,
+              "二次项系数为正，抛物线开口向上。",
+              `严格小于 0 取两根之间：$(${a}, ${b})$。`
+            ]
+          }
         };
       }
       if (diff === "medium") {
+        const formula = "x + \\frac{a^2}{x} \\ge 2\\sqrt{x \\cdot \\frac{a^2}{x}} = 2a";
         return {
           answer: 1,
-          en: { q: `For $x > 0$, find the minimum of $x + \\frac{${a*a}}{x}$.`, options: [`$${a}$`, `$${2*a}$`, `$${a*a}$`, `$${4*a}$`], formula: "x + \\frac{a^2}{x} \\ge 2\\sqrt{x \\cdot \\frac{a^2}{x}} = 2a", explain: "Equality holds when x = a." },
-          zh: { q: `当 $x > 0$ 时，$x + \\frac{${a*a}}{x}$ 的最小值是：`, options: [`$${a}$`, `$${2*a}$`, `$${a*a}$`, `$${4*a}$`], formula: "x + \\frac{a^2}{x} \\ge 2\\sqrt{x \\cdot \\frac{a^2}{x}} = 2a", explain: "由均值不等式，当 x = a 时取等号。" }
+          en: {
+            q: `For $x > 0$, find the minimum of $x + \\frac{${a*a}}{x}$.`,
+            options: [`$${a}$`, `$${2*a}$`, `$${a*a}$`, `$${4*a}$`],
+            formula,
+            explain: "Equality holds when x = a.",
+            steps: [
+              `Verify both terms are positive since $x > 0$ and ${a*a}/x > 0$.`,
+              `Apply AM-GM: $x + \\frac{${a*a}}{x} \\ge 2\\sqrt{${a*a}} = ${2*a}$.`,
+              `Equality holds at $x = ${a}$, so minimum is $${2*a}$.`
+            ]
+          },
+          zh: {
+            q: `当 $x > 0$ 时，$x + \\frac{${a*a}}{x}$ 的最小值是：`,
+            options: [`$${a}$`, `$${2*a}$`, `$${a*a}$`, `$${4*a}$`],
+            formula,
+            explain: "由均值不等式，当 x = a 时取等号。",
+            steps: [
+              "确认两项均为正数，满足均值不等式条件。",
+              `套用公式：$x + \\frac{${a*a}}{x} \\ge 2\\sqrt{${a*a}} = ${2*a}$。`,
+              `当 $x = ${a}$ 时取等号，最小值为 $${2*a}$。`
+            ]
+          }
         };
       }
+      const formula = "\\frac{x-a}{x+a} \\le 0 \\iff -a < x \\le a";
       return {
         answer: 2,
-        en: { q: `Solve $\\frac{x-${a}}{x+${a}} \\le 0$.`, options: [`$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-${a}, ${a}]$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`], formula: "\\frac{x-a}{x+a} \\le 0 \\iff -a < x \\le a", explain: "Denominator cannot be zero; numerator can equal zero." },
-        zh: { q: `解分式不等式 $\\frac{x-${a}}{x+${a}} \\le 0$。`, options: [`$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-${a}, ${a}]$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`], formula: "\\frac{x-a}{x+a} \\le 0 \\iff -a < x \\le a", explain: "分母不能为 0，分子可取 0。" }
+        en: {
+          q: `Solve $\\frac{x-${a}}{x+${a}} \\le 0$.`,
+          options: [`$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-${a}, ${a}]$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`],
+          formula,
+          explain: "Denominator cannot be zero; numerator can equal zero.",
+          steps: [
+            `Exclude denominator zero: $x \\ne -${a}$.`,
+            `Convert to product form $(x-${a})(x+${a}) \\le 0$ with $x \\ne -${a}$.`,
+            `Combine roots to get $(-${a}, ${a}]$.`
+          ]
+        },
+        zh: {
+          q: `解分式不等式 $\\frac{x-${a}}{x+${a}} \\le 0$。`,
+          options: [`$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-${a}, ${a}]$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`],
+          formula,
+          explain: "分母不能为 0，分子可取 0。",
+          steps: [
+            `先保证分母不为 0：$x \\ne -${a}$。`,
+            `等价转化为 $(x-${a})(x+${a}) \\le 0$（且 $x \\ne -${a}$）。`,
+            `合并端点得 $(-${a}, ${a}]$。`
+          ]
+        }
       };
     }
   };
@@ -100,12 +240,11 @@ window.CSCA_MATH_BANK = (() => {
       } else {
         const n = 2 + (i % 7);
         const tMeta = TOPICS.find(t => t.key === topicKey) || TOPICS[2];
-        const f = (FLASHCARDS.find((_, idx) => TOPICS[idx]?.key === topicKey) || FLASHCARDS[2]);
+        const f = FLASHCARDS.find((_, idx) => TOPICS[idx]?.key === topicKey) || FLASHCARDS[2];
         const ansIdx = i % 4;
-        const distractors = [
-          `$${n}$`, `$${2 * n}$`, `$${n * n}$`, `$\\frac{1}{${n}}$`
-        ];
+        const distractors = [`$${n}$`, `$${2 * n}$`, `$${n * n}$`, `$\\frac{1}{${n}}$`];
         distractors[ansIdx] = `$${f.en.formula.split("=")[0].trim()}$`;
+        const steps = makeSteps(f.en.formula, `Apply ${f.en.title}.`, `应用${f.zh.title}。`);
         out.push({
           id: `${topicKey}_${i+1}`,
           difficulty: diff,
@@ -114,13 +253,15 @@ window.CSCA_MATH_BANK = (() => {
             q: `[${tMeta.en.name} #${i+1}] Identify the core relation for parameter $k = ${n}$.`,
             options: distractors,
             formula: f.en.formula,
-            explain: `Apply ${f.en.title} from ${tMeta.en.name}.`
+            explain: `Apply ${f.en.title} from ${tMeta.en.name}.`,
+            steps: steps.en
           },
           zh: {
             q: `[${tMeta.zh.name} #${i+1}] 结合参数 $k = ${n}$，选出对应的核心公式表达：`,
             options: distractors,
             formula: f.zh.formula,
-            explain: `依据${tMeta.zh.name}中的${f.zh.title}求解。`
+            explain: `依据${tMeta.zh.name}中的${f.zh.title}求解。`,
+            steps: steps.zh
           }
         });
       }
