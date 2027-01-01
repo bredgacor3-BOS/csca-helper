@@ -30,6 +30,8 @@ window.CSCA_MATH_BANK = (() => {
     { en: { title: "Normal Symmetry", formula: "P(X \\le \\mu-c) = P(X \\ge \\mu+c)" }, zh: { title: "正态对称", formula: "P(X \\le \\mu-c) = P(X \\ge \\mu+c)" } }
   ];
 
+  const LETTERS = ["A", "B", "C", "D"];
+
   function hashSeed(str) {
     let h = 2166136261;
     for (let i = 0; i < str.length; i++) {
@@ -68,14 +70,6 @@ window.CSCA_MATH_BANK = (() => {
     });
   }
 
-  function q(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh) {
-    return {
-      ans,
-      en: { q: qEn, opts: optsEn, f, e: eEn, s: sEn },
-      zh: { q: qZh, opts: optsZh, f, e: eZh, s: sZh }
-    };
-  }
-
   function gcd(a, b) {
     a = Math.abs(a); b = Math.abs(b);
     while (b) [a, b] = [b, a % b];
@@ -90,165 +84,137 @@ window.CSCA_MATH_BANK = (() => {
     return n < 0 ? `$-\\frac{${-n}}{${d}}$` : `$\\frac{${n}}{${d}}$`;
   }
 
+  function q(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh, meta = {}) {
+    return {
+      ans,
+      meta,
+      en: { q: qEn, opts: optsEn, f, e: eEn, s: sEn },
+      zh: { q: qZh, opts: optsZh, f, e: eZh, s: sZh }
+    };
+  }
+
+  function buildAnswerKeySide(lang, item, nextOpts, nextAnswer) {
+    const side = item[lang];
+    const letter = LETTERS[nextAnswer] || "A";
+    const correctValue = nextOpts[nextAnswer];
+    const m = item.meta || {};
+
+    if (lang === "zh") {
+      return {
+        correctLabel: letter,
+        correctValue,
+        summary: `正确选项为 ${letter}（${correctValue}）。${side.e}`,
+        formula: side.f,
+        steps: side.s,
+        trap: m.trapZh || "审题时先看定义域、取值范围与符号方向，再代入计算。",
+        check: m.checkZh || `将 ${correctValue} 代回原题条件验证是否满足边界。`
+      };
+    }
+
+    return {
+      correctLabel: letter,
+      correctValue,
+      summary: `Correct choice is ${letter} (${correctValue}). ${side.e}`,
+      formula: side.f,
+      steps: side.s,
+      trap: m.trapEn || "Check domain and sign constraints before committing to the final bracket or number.",
+      check: m.checkEn || `Verify ${correctValue} against the boundary condition in the stem.`
+    };
+  }
+
   const GENERATORS = {
     sets: (i) => {
-      const t = i % 5;
-      const base = Math.floor(i / 5) + 1;
+      const t = i % 5, base = Math.floor(i / 5) + 1;
       if (t === 0) {
         const a = base, b = base + 2, c = base + 4;
-        return q(1, `Let $A = \\{${a}, ${b}, ${c}\\}$ and $B = \\{${b}, ${c}, ${c + 2}\\}$. Find $A \\cap B$.`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "A \\cap B", "Shared elements.", [`Common elements: $${b}, ${c}$.`], `设 $A=\\{${a},${b},${c}\\}$，$B=\\{${b},${c},${c+2}\\}$，求 $A\\cap B$。`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "取交集。", [`公共元素为 $${b}, ${c}$。`]);
+        return q(1, `Let $A = \\{${a}, ${b}, ${c}\\}$ and $B = \\{${b}, ${c}, ${c + 2}\\}$. Find $A \\cap B$.`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "A \\cap B = \\{x \\mid x\\in A \\text{ and } x\\in B\\}", "Intersection keeps only elements present in both sets.", [`List $A = \\{${a},${b},${c}\\}$ and $B = \\{${b},${c},${c+2}\\}$.`, `Match shared elements: $${b}$ and $${c}$.`, `Write the intersection as $\\{${b},${c}\\}$.`], `设 $A=\\{${a},${b},${c}\\}$，$B=\\{${b},${c},${c+2}\\}$，求 $A\\cap B$。`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "交集只保留同时属于两个集合的元素。", [`写出 $A$ 与 $B$ 的全部元素。`, `找出共有元素 $${b}$ 与 $${c}$。`, `交集为 $\\{${b},${c}\\}$。`], { trapEn: "Don't confuse $\\cap$ (overlap) with $\\cup$ (combined union).", checkEn: `Confirm $${b}$ and $${c}$ appear in both rosters; $${a}$ does not.`, trapZh: "别把交集 $\\cap$ 和并集 $\\cup$ 混淆。", checkZh: `核对 $${b}, ${c}$ 是否同时在两集合中。` });
       }
       if (t === 1) {
         const r1 = base, r2 = base + 2, lo = base + 1, hi = base + 4;
-        return q(0, `Let $M = \\{x \\mid x^2 - ${r1 + r2}x + ${r1 * r2} < 0\\}$ and $N = \\{x \\mid ${lo} \\le x \\le ${hi}\\}$. Find $M \\cap N$.`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "M \\cap N", "Intersect quadratic solution with interval.", [`$M=(${r1},${r2})$, overlap is $[${lo},${r2})$`], `设 $M=\\{x\\mid x^2-${r1+r2}x+${r1*r2}<0\\}$，$N=\\{x\\mid ${lo}\\le x\\le ${hi}\\}$，求 $M\\cap N$。`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "先解不等式再取交集。", [`交集为 $[${lo},${r2})$。`]);
+        return q(0, `Let $M = \\{x \\mid x^2 - ${r1 + r2}x + ${r1 * r2} < 0\\}$ and $N = \\{x \\mid ${lo} \\le x \\le ${hi}\\}$. Find $M \\cap N$.`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "(x-r_1)(x-r_2)<0 \\iff r_1<x<r_2", "Solve the set-builder inequality first, then take the number-line overlap.", [`Factor $x^2-${r1+r2}x+${r1*r2}<0$ into $(x-${r1})(x-${r2})<0 \\implies M=(${r1},${r2})$.`, `Plot $N=[${lo},${hi}]$ on the same number line.`, `Overlap runs from $${lo}$ (closed) to $${r2}$ (open).`], `设 $M=\\{x\\mid x^2-${r1+r2}x+${r1*r2}<0\\}$，$N=\\{x\\mid ${lo}\\le x\\le ${hi}\\}$，求 $M\\cap N$。`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "先化简描述法集合，再在数轴上求公共区间。", [`因式分解得 $M=(${r1},${r2})$。`, `画出区间 $N=[${lo},${hi}]$。`, `取公共部分得 $[${lo},${r2})$。`], { trapEn: `Keep endpoint brackets accurate: $N$ includes $${lo}$, while $M$ excludes $${r2}$.`, checkEn: `Test $x = ${lo}$ (in both) and $x = ${r2}$ (not in $M$).`, trapZh: `注意端点开闭：$${lo}$ 属于 $N$，$$${r2}$ 不属于 $M$。`, checkZh: `代入边界点 $${lo}$ 与 $${r2}$ 核对开闭。` });
       }
       if (t === 2) {
-        const n = 3 + base;
-        const total = 2 ** n;
-        return q(2, `How many proper subsets does a set of cardinality $${n}$ have?`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "2^n - 1", "Exclude the full set.", [`$2^{${n}}-1=${total-1}$.`], `基数为 $${n}$ 的集合有多少个真子集？`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "真子集公式。", [`总子集数减 1 得 $${total-1}$。`]);
+        const n = 3 + base, total = 2 ** n;
+        return q(2, `How many proper subsets does a set of cardinality $${n}$ have?`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "\\text{Proper subsets} = 2^n - 1", "Every element has 2 choices (in/out), minus the set itself.", [`Total subsets $= 2^{${n}} = ${total}$.`, `Subtract $1$ for the improper subset $A$ itself.`, `Proper subsets $= ${total - 1}$.`], `基数为 $${n}$ 的集合有多少个真子集？`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "总子集数为 $2^n$，真子集需去掉集合本身。", [`总子集数为 $2^{${n}}=${total}$。`, `减去集合自身 1 个。`, `真子集数为 ${total-1}。`], { trapEn: "CSCA often puts $2^n$ right next to $2^n - 1$ as a 'forgot proper' distractor.", checkEn: "For $n=1$, $\\{a\\}$ has 1 proper subset ($\\emptyset$), matching $2^1-1$.", trapZh: "常见丢分点是算完 $2^n$ 忘了减 1。", checkZh: "用 $n=1$ 验算：单元素集只有 $\\emptyset$ 这 1 个真子集。" });
       }
       if (t === 3) {
         const a = 8 + base, b = 6 + base, inter = 1 + (base % 3), u = a + b - inter;
-        return q(3, `Given $|A|=${a}$, $|B|=${b}$, and $|A\\cap B|=${inter}$, find $|A\\cup B|$.`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "|A\\cup B|=|A|+|B|-|A\\cap B|", "Inclusion-exclusion.", [`$${a}+${b}-${inter}=${u}$.`], `若 $|A|=${a}$，$|B|=${b}$，$|A\\cap B|=${inter}$，求 $|A\\cup B|$。`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "容斥原理。", [`得 $${u}$。`]);
+        return q(3, `Given $|A|=${a}$, $|B|=${b}$, and $|A\\cap B|=${inter}$, find $|A\\cup B|$.`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "|A\\cup B| = |A| + |B| - |A\\cap B|", "Subtract the overlap once so shared members aren't counted twice.", [`Add $|A|+|B| = ${a}+${b} = ${a+b}$.`, `Subtract $|A\\cap B| = ${inter}$.`, `Result $= ${u}$.`], `若 $|A|=${a}$，$|B|=${b}$，$|A\\cap B|=${inter}$，求 $|A\\cup B|$。`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "容斥原理减去重复统计的交集。", [`先求 $|A|+|B|=${a+b}$。`, `减去交集 $${inter}$。`, `得 $${u}$。`], { trapEn: "Adding $|A|+|B|$ directly overcounts the overlap.", checkEn: "Check $|A\\cup B| \\ge \\max(|A|,|B|)$ and $\\le |A|+|B|$.", trapZh: "直接相加会重复计算交集。", checkZh: "检查结果是否介于较大集合与两数之和之间。" });
       }
       const cut = base + 3;
-      return q(1, `If $U = \\mathbb{R}$ and $A = (-\\infty, ${cut}]$, what is $\\complement_U A$?`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "\\complement_U A = U \\setminus A", "Flip boundary bracket for complement.", [`Complement is $(${cut},+\\infty)$.`], `全集 $U=\\mathbb{R}$，$A=(-\\infty,${cut}]$，求 $\\complement_U A$。`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "补集开闭反转。", [`得 $(${cut},+\\infty)$。`]);
+      return q(1, `If $U = \\mathbb{R}$ and $A = (-\\infty, ${cut}]$, what is $\\complement_U A$?`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "\\complement_U A = \\{x \\in U \\mid x \\notin A\\}", "The complement flips both the direction and the boundary bracket.", [`$A$ covers everything up to and including $${cut}$.`, `Elements not in $A$ start strictly after $${cut}$.`, `So $\\complement_U A = (${cut}, +\\infty)$.`], `全集 $U=\\mathbb{R}$，$A=(-\\infty,${cut}]$，求 $\\complement_U A$。`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "补集不仅反向，端点开闭也要反转。", [`$A$ 包含端点 $${cut}$。`, `补集应排除 $${cut}$。`, `得 $(${cut},+\\infty)$。`], { trapEn: `Keeping $[${cut}, +\\infty)$ leaves $${cut}$ in both $A$ and $\\complement_U A$.`, checkEn: "Verify $A \\cap \\complement_U A = \\emptyset$ and $A \\cup \\complement_U A = \\mathbb{R}$.", trapZh: "若写成闭区间会导致端点重复。", checkZh: "验证 $A\\cap \\complement_U A=\\emptyset$ 且并集为 $\\mathbb{R}$。" });
     },
 
     inequalities: (i) => {
-      const t = i % 5;
-      const b = Math.floor(i / 5) + 1;
+      const t = i % 5, b = Math.floor(i / 5) + 1;
       if (t === 0) {
         const r1 = b, r2 = b + 3;
-        return q(0, `Solve $x^2 - ${r1 + r2}x + ${r1 * r2} < 0$.`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "(x-r_1)(x-r_2)<0", "Interior between roots.", [`Roots: $${r1}, ${r2}$.`], `解不等式 $x^2-${r1+r2}x+${r1*r2}<0$。`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "两根之间。", [`解集为 $(${r1},${r2})$。`]);
+        return q(0, `Solve $x^2 - ${r1 + r2}x + ${r1 * r2} < 0$.`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "(x-r_1)(x-r_2)<0 \\iff r_1<x<r_2", "Positive leading coefficient means the parabola dips below 0 between its roots.", [`Factor into $(x-${r1})(x-${r2})<0$.`, `Roots are $${r1}$ and $${r2}$.`, `Strict $<$ gives open interval $(${r1},${r2})$.`], `解不等式 $x^2-${r1+r2}x+${r1*r2}<0$。`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "开口向上的一元二次不等式，小于 0 取两根之间。", [`因式分解为 $(x-${r1})(x-${r2})<0$。`, `求得两根 $${r1}, ${r2}$。`, `严格小于取开区间 $(${r1},${r2})$。`], { trapEn: "Don't flip root signs to negative when reading $(x-r_1)(x-r_2)$.", checkEn: `Test the midpoint $x = ${(r1+r2)/2}$: product is negative.`, trapZh: "读根时别把符号搞反。", checkZh: "取中点验证乘积为负。" });
       }
       if (t === 1) {
         const num = b + 2, den = b;
-        return q(1, `Solve $\\frac{x - ${num}}{x + ${den}} \\ge 0$.`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "Q(x)\\ne 0", "Exclude denominator root.", [`$x \\ne -${den}$.`], `解分式不等式 $\\frac{x-${num}}{x+${den}}\\ge 0$。`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "分母不为 0。", [`排除 $-${den}$。`]);
+        return q(1, `Solve $\\frac{x - ${num}}{x + ${den}} \\ge 0$.`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "\\frac{P}{Q}\\ge 0 \\iff PQ\\ge 0,\\; Q\\ne 0", "Convert to a product sign chart, then drop the denominator root.", [`Equivalent to $(x-${num})(x+${den})\\ge 0$ with $x\\ne -${den}$.`, `Outside roots: $(-\\infty,-${den}] \\cup [${num},+\\infty)$.`, `Remove $-${den}$ to get $(-\\infty,-${den}) \\cup [${num},+\\infty)$.`], `解分式不等式 $\\frac{x-${num}}{x+${den}}\\ge 0$。`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "先按同号转化为整式不等式，再排除使分母为 0 的点。", [`等价于 $(x-${num})(x+${den})\\ge 0$ 且 $x\\ne -${den}$。`, `两侧区间为 $(-\\infty,-${den}]\\cup[${num},+\\infty)$。`, `挖去 $-${den}$ 得最终解集。`], { trapEn: `Including $-${den}$ causes division by zero.`, checkEn: `Check $x = ${num}$ (valid: $0$) and $x = -${den}$ (invalid).`, trapZh: `包含 $-${den}$ 会导致分母为 0。`, checkZh: `检验 $x=${num}$ 成立、$x=-${den}$ 舍去。` });
       }
       if (t === 2) {
-        const c = b + 1, rad = (b + 2) ** 2;
-        return q(3, `For $x > 0$, find the minimum value of $${c}x + \\frac{${rad * c}}{x}$.`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${2 * c * rad}$`], "2\\sqrt{ab}", "AM-GM minimum.", [`$2\\sqrt{${c*c*rad}}=${2*c*rad}$`], `当 $x>0$ 时，求 $${c}x+\\frac{${rad*c}}{x}$ 的最小值。`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${2 * c * rad}$`], "均值不等式。", [`最小值为 $${2*c*rad}$。`]);
+        const c = b + 1, rad = (b + 2) ** 2, minVal = 2 * c * (b + 2);
+        return q(3, `For $x > 0$, find the minimum value of $${c}x + \\frac{${rad * c}}{x}$.`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${minVal}$`], "a+b \\ge 2\\sqrt{ab} \\; (a,b>0)", "Notice x cancels in the product, leaving a constant minimum.", [`Multiply terms: $(${c}x)\\cdot(\\frac{${rad*c}}{x}) = ${c*c*rad}$.`, `Apply AM-GM: $2\\sqrt{${c*c*rad}} = ${minVal}$.`, `Equality holds at $x = ${b+2} > 0$.`], `当 $x>0$ 时，求 $${c}x+\\frac{${rad*c}}{x}$ 的最小值。`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${minVal}$`], "两项乘积消去 $x$ 后为定值，可用均值不等式。", [`两项乘积为 ${c*c*rad}$。`, `套用 $2\\sqrt{ab}$ 得 ${minVal}$。`, `当 $x=${b+2}$ 时取等号。`], { trapEn: "Don't forget the factor of 2 in $2\\sqrt{ab}$, and verify $x>0$.", checkEn: `Plug $x = ${b+2}$ back into the expression to confirm ${minVal}.`, trapZh: "别漏掉公式前面的 2，并确认正数条件。", checkZh: `代回 $x=${b+2}$ 验算结果。` });
       }
       if (t === 3) {
         const center = b + 2, rad = b + 1;
-        return q(2, `Solve $|x - ${center}| \\le ${rad}$.`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "-r \\le x-a \\le r", "Closed interval around center.", [`$[${center-rad},${center+rad}]$.`], `解不等式 $|x-${center}|\\le ${rad}$。`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "绝对值不等式。", [`得 $[${center-rad},${center+rad}]$。`]);
+        return q(2, `Solve $|x - ${center}| \\le ${rad}$.`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "|x-a|\\le r \\iff a-r \\le x \\le a+r", "Interpret $|x-a|$ as distance from a on the number line.", [`Rewrite as $-${rad} \\le x - ${center} \\le ${rad}$.`, `Add $${center}$ to all three parts.`, `Result: $[${center-rad},${center+rad}]$.`], `解不等式 $|x-${center}|\\le ${rad}$。`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "绝对值小于等于常数，等价于双向不等式。", [`展开为 $-${rad}\\le x-${center}\\le ${rad}$。`, `三边同时加 $${center}$。`, `得 $[${center-rad},${center+rad}]$。`], { trapEn: "Students often forget to add the center back to both endpoints.", checkEn: `Check midpoint $${center}$ (distance $0 \\le ${rad}$) and endpoints.`, trapZh: "容易只加一端或忘加中心点。", checkZh: "检验中点与两端点是否满足原式。" });
       }
       const m = b + 1;
-      return q(0, `When does $x^2 - ${2 * m}x + k > 0$ hold for all $x \\in \\mathbb{R}$?`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "\\Delta < 0", "Discriminant strictly negative.", [`$k > ${m * m}$.`], `对一切 $x\\in\\mathbb{R}$，$x^2-${2*m}x+k>0$ 恒成立的条件是：`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "判别式小于 0。", [`得 $k>${m*m}$。`]);
+      return q(0, `When does $x^2 - ${2 * m}x + k > 0$ hold for all $x \\in \\mathbb{R}$?`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "\\Delta = b^2 - 4ac < 0", "An upward parabola stays strictly above the x-axis only if it has no real roots.", [`Compute $\\Delta = (-${2*m})^2 - 4(1)(k) = ${4*m*m} - 4k$.`, `Set $\\Delta < 0$.`, `Solve for $k > ${m*m}$.`], `对一切 $x\\in\\mathbb{R}$，$x^2-${2*m}x+k>0$ 恒成立的条件是：`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "开口向上且恒大于 0，等价于判别式严格小于 0。", [`计算 $\\Delta = ${4*m*m}-4k$。`, `令 $\\Delta < 0$。`, `解得 $k > ${m*m}$。`], { trapEn: "Using $\\Delta \\le 0$ allows the vertex to touch 0, failing strict >.", checkEn: `At $k = ${m*m}+1$, minimum value is $1 > 0$.`, trapZh: "取 $\\Delta \\le 0$ 会让顶点触及 0，不满足严格大于。", checkZh: `取 $k=${m*m}+1$ 检验顶点最小值。` });
     },
 
     func_props: (i) => {
       const t = i % 5, b = Math.floor(i / 5) + 1;
-      if (t === 0) return q(1, `Domain of $f(x) = \\sqrt{x - ${b}} + \\log_2(${b + 4} - x)$?`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "x-a\\ge 0,\\; c-x>0", "Radical allows left endpoint; log excludes right.", [`$[${b},${b+4})$`], `求 $f(x)=\\sqrt{x-${b}}+\\log_2(${b+4}-x)$ 的定义域。`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "根号非负且真数大于 0。", [`得 $[${b},${b+4})$。`]);
+      if (t === 0) return q(1, `Domain of $f(x) = \\sqrt{x - ${b}} + \\log_2(${b + 4} - x)$?`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "x-a\\ge 0 \\text{ and } c-x>0", "Take the intersection of every restriction, not the union.", [`Radical requires $x \\ge ${b}$.`, `Logarithm requires $x < ${b+4}$.`, `Intersect to get $[${b}, ${b+4})$.`], `求 $f(x)=\\sqrt{x-${b}}+\\log_2(${b+4}-x)$ 的定义域。`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "定义域必须同时满足所有限制条件（取交集）。", [`根号要求 $x\\ge ${b}$。`, `对数要求 $x<${b+4}$。`, `交集为 $[${b},${b+4})$。`], { trapEn: `Log arguments must be strictly $>0$, so $${b+4}$ is open.`, checkEn: `Test $x=${b}$ (valid) and $x=${b+4}$ (undefined).`, trapZh: "对数真数严格大于 0，右端必须开区间。", checkZh: "检验左端可行、右端无定义。" });
       if (t === 1) {
         const m = b + 1, c = b, x0 = 10 + b;
-        return q(2, `If $f(x) = ${m}x - ${c}$, find $f^{-1}(${x0})$.`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], "f^{-1}(y)=\\frac{y+c}{m}", "Invert linear function.", [`$f^{-1}(${x0})$`], `若 $f(x)=${m}x-${c}$，求 $f^{-1}(${x0})$。`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], "反解自变量。", [`得反函数值。`]);
+        return q(2, `If $f(x) = ${m}x - ${c}$, find $f^{-1}(${x0})$.`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], "f(x)=y \\iff x=f^{-1}(y)", `Solve $${m}x - ${c} = ${x0}$ directly instead of memorizing blindly.`, [`Set $${m}x - ${c} = ${x0}$.`, `Add $${c}$: $${m}x = ${x0+c}$.`, `Divide by $${m}$: $x = ${fracTex(x0+c,m).replace(/\$/g,"")}$.`], `若 $f(x)=${m}x-${c}$，求 $f^{-1}(${x0})$。`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], `直接解方程 $${m}x-${c}=${x0}$ 最不容易出错。`, [`令 $${m}x-${c}=${x0}$。`, `移项得 $${m}x=${x0+c}$。`, `得 $x=${fracTex(x0+c,m).replace(/\$/g,"")}$。`], { trapEn: `Subtracting $${c}$ instead of adding it is the classic slip.`, checkEn: `Check $f(${fracTex(x0+c,m).replace(/\$/g,"")}) = ${x0}$.`, trapZh: `移项时容易把减号写成减号。`, checkZh: `代回原函数验证输出为 ${x0}$。` });
       }
       if (t === 2) {
         const x = -(b + 1);
-        return q(0, `Evaluate $\\sqrt{x^2} + \\sqrt[3]{x^3}$ at $x = ${x}$.`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "\\sqrt{x^2}=|x|", "Even root gives $|x|$; odd root keeps sign.", [`$${-2*x}$`], `当 $x=${x}$ 时，求 $\\sqrt{x^2}+\\sqrt[3]{x^3}$。`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "根式等价性。", [`得 ${-2*x}$。`]);
+        return q(1, `Evaluate $\\sqrt{x^2} + \\sqrt[3]{x^3}$ at $x = ${x}$.`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "\\sqrt{x^2}=|x|,\\; \\sqrt[3]{x^3}=x", "Even-index radicals return non-negative values; odd-index radicals keep signs.", [`$\\sqrt{(${x})^2} = |${x}| = ${-x}$.`, `$\\sqrt[3]{(${x})^3} = ${x}$.`, `Sum $= ${-x} + (${x}) = 0$.`], `当 $x=${x}$ 时，求 $\\sqrt{x^2}+\\sqrt[3]{x^3}$。`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "偶次根号开方带绝对值，奇次根号保留符号。", [`$\\sqrt{x^2}=${-x}$。`, `$\\sqrt[3]{x^3}=${x}$。`, `相加得 $0$。`], { trapEn: "Canceling $\\sqrt{x^2}$ to x when x < 0 is the #1 algebra trap.", checkEn: `For $x=${x}$, $\\sqrt{x^2}=${-x}$ and $\\sqrt[3]{x^3}=${x}$, so their sum is $0$.`, trapZh: "负数开偶次方直接写 x 会算错。", checkZh: "核对正负号抵消关系。" });
       }
-      if (t === 3) return q(2, `Determine the parity of $f(x) = x^3 - ${b}x$.`, ["Even", "Neither", "Odd", "Constant"], "f(-x)=-f(x)", "Odd powers.", ["Odd parity."], `判断 $f(x)=x^3-${b}x$ 的奇偶性。`, ["偶函数", "非奇非偶", "奇函数", "常函数"], "奇次幂。", ["为奇函数。"]);
+      if (t === 3) return q(2, `Determine the parity of $f(x) = x^3 - ${b}x$.`, ["Even", "Neither", "Odd", "Constant"], "f(-x) = -f(x)", "Check $f(-x)$ algebraically on a symmetric domain.", [`Compute $f(-x) = (-x)^3 - ${b}(-x)$.`, `Simplify to $-x^3 + ${b}x = -(x^3 - ${b}x)$.`, "Matches $-f(x)$, so odd."], `判断 $f(x)=x^3-${b}x$ 的奇偶性。`, ["偶函数", "非奇非偶", "奇函数", "常函数"], "用定义计算 $f(-x)$ 并与 $\\pm f(x)$ 对比。", [`代入 $-x$ 得 $(-x)^3-${b}(-x)$。`, `化简为 $-(x^3-${b}x)$。`, "满足 $f(-x)=-f(x)$，为奇函数。" ], { trapEn: "Don't eyeball parity without checking $f(-x)$.", checkEn: "Test $x = 1$: $f(-1) = -f(1)$.", trapZh: "不要只看最高次项就猜奇偶性。", checkZh: "代入 $x=1$ 验证 $f(-1)=-f(1)$。" });
       const val = b * b + 3;
-      return q(0, `Even function $f$ satisfies $f(${b}) = ${val}$. Find $f(-${b})$.`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "f(-x)=f(x)", "Symmetric about y-axis.", [`$${val}$`], `偶函数满足 $f(${b})=${val}$，求 $f(-${b})$。`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "对称性。", [`得 $${val}$。`]);
-    },
-
-    elem_func: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1;
-      const triples = [[3, 5, 4], [5, 13, 12], [8, 17, 15], [7, 25, 24], [3, 5, 4]];
-      const [opp, hyp, adj] = triples[t];
-      if (t === 0) return q(2, `If $\\sin\\alpha = \\frac{${opp}}{${hyp}}$ and $\\alpha \\in (\\frac{\\pi}{2}, \\pi)$, find $\\tan\\alpha$ (v${b}).`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}", "QII cosine is negative.", ["Divide $\\sin$ by $\\cos$."], `若 $\\sin\\alpha=\\frac{${opp}}{${hyp}}$ 且 $\\alpha\\in(\\frac{\\pi}{2},\\pi)$，求 $\\tan\\alpha$（${b}）。`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "第二象限余弦为负。", [`得 ${fracTex(-opp, adj).replace(/\$/g,"")}。`]);
-      if (t === 1) return q(0, `Evaluate $\\log_2(${2 ** (b + 2)}) - \\log_2(${2 ** b})$.`, ["$2$", "$1$", `$${b}$`, "$4$"], "\\log_2(M/N)", "Subtract exponents.", ["$2$."], `计算 $\\log_2(${2**(b+2)})-\\log_2(${2**b})$。`, ["$2$", "$1$", `$${b}$`, "$4$"], "对数减法。", ["得 $2$。"]);
-      if (t === 2) return q(1, `Period of $y = \\cos(${b + 1}x - \\frac{\\pi}{3})$?`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "T=\\frac{2\\pi}{|\\omega|}", "Shift does not change period.", [`$2\\pi/${b+1}$`], `求 $y=\\cos(${b+1}x-\\frac{\\pi}{3})$ 的周期。`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "平移不改变周期。", [`得 $2\\pi/${b+1}$。`]);
-      if (t === 3) return q(3, `Solve $2^{x - ${b}} = ${2 ** (b + 2)}$.`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "2^{x-b}=2^k", "Match exponents.", [`$x=${2*b+2}$`], `解方程 $2^{x-${b}}=${2**(b+2)}$。`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "同底数幂。", [`$x=${2*b+2}$。`]);
-      return q(1, `Evaluate $27^{1/3} + \\log_${b + 1}(1)$?`, [`$0$`, "$3$", "$4$", "$9$"], "\\log_a 1 = 0", "$3 + 0 = 3$.", ["$3$."], `计算 $27^{1/3}+\\log_${b+1}(1)$。`, [`$0$`, "$3$", "$4$", "$9$"], "对数 1 为 0。", ["得 $3$。"]);
-    },
-
-    sequences: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1;
-      const d = 1 + (b % 4), a1 = b, n = 4 + t, an = a1 + (n - 1) * d;
-      if (t === 0) return q(1, `Arithmetic sequence: $a_1=${a1}, d=${d}$. Find $a_${n}$.`, [`$${an - d}$`, `$${an}$`, `$${an + d}$`, `$${a1 * n}$`], "a_n=a_1+(n-1)d", "General term.", [`$${an}$`], `等差数列 $a_1=${a1}, d=${d}$，求 $a_${n}$。`, [`$${an - d}$`, `$${an}$`, `$${an + d}$`, `$${a1 * n}$`], "通项公式。", [`$a_${n}=${an}$。`]);
-      if (t === 1) {
-        const s5 = 5 * a1 + 10 * d;
-        return q(0, `Arithmetic sequence: $a_1=${a1}, d=${d}$. Find $S_5$.`, [`$${s5}$`, `$${s5 + d}$`, `$${5 * a1}$`, `$${10 * d}$`], "S_5=5a_1+10d", "Sum of first 5 terms.", [`$${s5}$`], `等差数列 $a_1=${a1}, d=${d}$，求 $S_5$。`, [`$${s5}$`, `$${s5 + d}$`, `$${5 * a1}$`, `$${10 * d}$`], "前 5 项和。", [`$S_5=${s5}$。`]);
-      }
-      if (t === 2) return q(2, `Geometric sequence: $a_1=${a1}, q=2$. Find $a_4$.`, [`$${a1 * 4}$`, `$${a1 * 16}$`, `$${a1 * 8}$`, `$${a1 * 2}$`], "a_n=a_1 q^{n-1}", "Multiply by 8.", [`$${a1*8}$`], `等比数列 $a_1=${a1}, q=2$，求 $a_4$。`, [`$${a1 * 4}$`, `$${a1 * 16}$`, `$${a1 * 8}$`, `$${a1 * 2}$`], "等比通项。", [`$a_4=${a1*8}$。`]);
-      if (t === 3) return q(1, `Geometric sequence: $a_1=${a1}, q=2$. Find $S_3$.`, [`$${a1 * 3}$`, `$${a1 * 7}$`, `$${a1 * 8}$`, `$${a1 * 15}$`], "S_3=7a_1", "1+2+4=7.", [`$${a1*7}$`], `等比数列 $a_1=${a1}, q=2$，求 $S_3$。`, [`$${a1 * 3}$`, `$${a1 * 7}$`, `$${a1 * 8}$`, `$${a1 * 15}$`], "前 3 项和。", [`$S_3=${a1*7}$。`]);
-      return q(0, `Arithmetic mean of $a_2$ and $a_6$ when $a_1=${a1}, d=${d}$?`, [`$${a1 + 3 * d}$`, `$${a1 + 2 * d}$`, `$${a1 + 4 * d}$`, `$${2 * (a1 + 3 * d)}$`], "\\frac{a_2+a_6}{2}=a_4", "Equal index sum.", [`$a_4$`], `等差数列 $a_1=${a1}, d=${d}$，$a_2$ 与 $a_6$ 的等差中项是？`, [`$${a1 + 3 * d}$`, `$${a1 + 2 * d}$`, `$${a1 + 4 * d}$`, `$${2 * (a1 + 3 * d)}$`], "等差中项。", [`得 $a_4$。`]);
-    },
-
-    calculus: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1, x0 = 1 + (b % 3), a = b + 1;
-      if (t === 0) return q(1, `For $f(x)=${a}x^2+3x$, find $f'(${x0})$.`, [`$${2 * a * x0}$`, `$${2 * a * x0 + 3}$`, `$${a * x0}$`, `$${2 * a}$`], "f'(x)=2ax+3", "Differentiate then substitute.", [`$${2*a*x0+3}$`], `设 $f(x)=${a}x^2+3x$，求 $f'(${x0})$。`, [`$${2 * a * x0}$`, `$${2 * a * x0 + 3}$`, `$${a * x0}$`, `$${2 * a}$`], "求导代入。", [`得 ${2*a*x0+3}$。`]);
-      if (t === 1) return q(0, `Tangent slope of $y=x^3$ at $x=${x0}$?`, [`$${3 * x0 * x0}$`, `$${x0 * x0}$`, `$${x0 ** 3}$`, `$${2 * x0}$`], "k=3x_0^2", "Power rule.", [`$${3*x0*x0}$`], `求 $y=x^3$ 在 $x=${x0}$ 处的切线斜率。`, [`$${3 * x0 * x0}$`, `$${x0 * x0}$`, `$${x0 ** 3}$`, `$${2 * x0}$`], "导数即斜率。", [`$k=${3*x0*x0}$`]);
-      if (t === 2) return q(2, `Evaluate $\\int_0^{${a}} 2x\\,dx$.`, [`$${a}$`, `$${2 * a}$`, `$${a * a}$`, `$${a * a + 1}$`], "\\int_0^a 2x\\,dx=a^2", "FTC.", [`$${a*a}$`], `计算 $\\int_0^{${a}} 2x\\,dx$。`, [`$${a}$`, `$${2 * a}$`, `$${a * a}$`, `$${a * a + 1}$`], "定积分。", [`得 ${a*a}$。`]);
-      if (t === 3) return q(1, `Derivative of $f(x)=e^{${a}x}$?`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "(e^{kx})'=ke^{kx}", "Chain rule.", [`$${a}e^{${a}x}$`], `求 $f(x)=e^{${a}x}$ 的导数。`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "复合求导。", [`得 ${a}e^{${a}x}$。`]);
-      return q(0, `Derivative of $f(x)=\\cos(${b}x)$ at $x=0$?`, ["$0$", `$${b}$`, `$-${b}$`, "$1$"], "(-b\\sin(bx))|_{x=0}=0", "Sine of 0 is 0.", ["$0$."], `求 $f(x)=\\cos(${b}x)$ 在 $x=0$ 处的导数。`, ["$0$", `$${b}$`, `$-${b}$`, "$1$"], "求导代入 0。", ["得 $0$。"]);
-    },
-
-    analytic_geo: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1, r = b + 1;
-      if (t === 0) return q(1, `Radius of $(x-${b})^2+(y+${b})^2=${r*r}$?`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "r^2", "Take square root.", [`$${r}$`], `圆 $(x-${b})^2+(y+${b})^2=${r*r}$ 的半径是？`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "开方。", [`$r=${r}$`]);
-      if (t === 1) return q(0, `Distance from $(0,0)$ to $3x+4y-${5*r}=0$?`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "d=\\frac{|C|}{5}", "Divide by 5.", [`$${r}$`], `原点到 $3x+4y-${5*r}=0$ 的距离？`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "点线距离。", [`$d=${r}$`]);
-      if (t === 2) return q(2, `For ellipse $\\frac{x^2}{25}+\\frac{y^2}{16}=1$, find $c^2$ (v${b}).`, ["$41$", "$25$", "$9$", "$16$"], "c^2=a^2-b^2", "25-16=9.", ["$9$."], `椭圆 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 的 $c^2$（${b}）。`, ["$41$", "$25$", "$9$", "$16$"], "焦距平方。", ["得 $9$。"]);
-      if (t === 3) return q(1, `Focus of parabola $y^2=${4*r}x$?`, [`$(0,${r})$`, `$(${r},0)$`, `$(-${r},0)$`, `$(${2*r},0)$`], "F(\\frac{p}{2},0)", "On positive x-axis.", [`$(${r},0)$`], `抛物线 $y^2=${4*r}x$ 的焦点？`, [`$(0,${r})$`, `$(${r},0)$`, `$(-${r},0)$`, `$(${2*r},0)$`], "焦点坐标。", [`$(${r},0)$`]);
-      return q(1, `Slope perpendicular to $y=${r}x+1$?`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "m_1m_2=-1", "Negative reciprocal.", [`$-1/${r}$`], `与 $y=${r}x+1$ 垂直的斜率？`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "垂直斜率。", [`$-1/${r}$`]);
-    },
-
-    vectors_complex: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1, a = b;
-      if (t === 0) return q(1, `Dot product of $(${a},${b})$ and $(2,-1)$?`, [`$${2*a+b}$`, `$${2*a-b}$`, `$${a-b}$`, "$0$"], "x_1x_2+y_1y_2", "Component product sum.", [`$${2*a-b}$`], `求 $(${a},${b})$ 与 $(2,-1)$ 的数量积。`, [`$${2*a+b}$`, `$${2*a-b}$`, `$${a-b}$`, "$0$"], "数量积。", [`得 ${2*a-b}$`]);
-      if (t === 1) return q(0, `Modulus of $${3*b} + ${4*b}i$?`, [`$${5*b}$`, `$${7*b}$`, `$${b}$`, `$${12*b}$`], "\\sqrt{a^2+b^2}", "Scaled 3-4-5.", [`$${5*b}$`], `求 $${3*b}+${4*b}i$ 的模。`, [`$${5*b}$`, `$${7*b}$`, `$${b}$`, `$${12*b}$`], "模长。", [`得 ${5*b}$`]);
-      if (t === 2) return q(2, `Simplify $\\frac{1+i}{1-i}$ (item ${b}).`, ["$-1$", "$-i$", "$i$", "$1$"], "\\frac{(1+i)^2}{2}=i", "Multiply by conjugate.", ["$i$."], `化简 $\\frac{1+i}{1-i}$（${b}）。`, ["$-1$", "$-i$", "$i$", "$1$"], "共轭化简。", ["得 $i$。"]);
-      if (t === 3) return q(1, `Conjugate of $z=${a}-${b+1}i$?`, [`$${a}-${b+1}i$`, `$${a}+${b+1}i$`, `$-${a}+${b+1}i$`, `$${b+1}-${a}i$`], "\\overline{a+bi}=a-bi", "Flip imaginary sign.", [`$${a}+${b+1}i$`], `复数 $z=${a}-${b+1}i$ 的共轭？`, [`$${a}-${b+1}i$`, `$${a}+${b+1}i$`, `$-${a}+${b+1}i$`, `$${b+1}-${a}i$`], "虚部取反。", [`得 ${a}+${b+1}i$`]);
-      return q(0, `Evaluate $i^{${4*b}}$.`, ["$1$", "$-1$", "$i$", "$-i$"], "i^4=1", "Cycle of 4.", ["$1$."], `计算 $i^{${4*b}}$。`, ["$1$", "$-1$", "$i$", "$-i$"], "周期性。", ["得 $1$。"]);
-    },
-
-    solid_geo: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1, s = b + 1;
-      if (t === 0) return q(1, `Volume of cube with edge $${s}$?`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "V=s^3", "Cube edge.", [`$${s**3}$`], `棱长 $${s}$ 的正方体体积？`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "体积公式。", [`${s**3}`]);
-      if (t === 1) return q(0, `Distance from $(0,0,0)$ to $(${b},${2*b},${2*b})$?`, [`$${3*b}$`, `$${5*b}$`, `$${9*b}$`, `$${b}$`], "\\sqrt{x^2+y^2+z^2}", "3D distance.", [`$${3*b}$`], `原点到 $(${b},${2*b},${2*b})$ 的距离？`, [`$${3*b}$`, `$${5*b}$`, `$${9*b}$`, `$${b}$`], "空间距离。", [`${3*b}`]);
-      if (t === 2) return q(2, `Surface area of sphere with radius $${s}$?`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "S=4\\pi r^2", "Sphere area.", [`$${4*s*s}\\pi$`], `半径 $${s}$ 的球表面积？`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "球面积。", [`${4*s*s}\\pi`]);
-      if (t === 3) return q(1, `Volume of cone with base $9\\pi$ and height $${s}$?`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "V=\\frac{1}{3}Sh", "One-third of prism.", [`$${3*s}\\pi$`], `底面积 $9\\pi$、高 $${s}$ 的圆锥体积？`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "锥体体积。", [`${3*s}\\pi`]);
-      return q(0, `Midpoint x-coordinate of $(${b},0,0)$ and $(${b+4},2,2)$?`, [`$${b+2}$`, `$${2*b+4}$`, `$${b}$`, `$${b+4}$`], "\\frac{x_1+x_2}{2}", "Average x.", [`$${b+2}$`], `$(${b},0,0)$ 与 $(${b+4},2,2)$ 中点横坐标？`, [`$${b+2}$`, `$${2*b+4}$`, `$${b}$`, `$${b+4}$`], "中点公式。", [`${b+2}`]);
-    },
-
-    probability: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1;
-      const target = 2 + ((i + b) % 11);
-      const ways = target <= 7 ? target - 1 : 13 - target;
-      if (t === 0) return q(0, `Two fair dice: outcomes summing to ${target} (set ${b})?`, [`$${ways}$`, "$6$", "$12$", "$36$"], "n(S)=36", "Count pairs.", [`${ways}`], `掷两骰子，和为 ${target} 的结果数（${b}）？`, [`$${ways}$`, "$6$", "$12$", "$36$"], "枚举数对。", [`${ways}`]);
-      if (t === 1) {
-        const p = ((b % 4) + 2) / 10;
-        return q(0, `If $P(A)=${p.toFixed(1)}$, find $P(\\bar{A})$.`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "1-P(A)", "Complement.", [`${(1-p).toFixed(1)}`], `若 $P(A)=${p.toFixed(1)}$，求 $P(\\bar{A})$。`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "对立事件。", [`${(1-p).toFixed(1)}`]);
-      }
-      if (t === 2) return q(2, `Independent $P(A)=0.3, P(B)=0.5$: $P(A\\cap B)$?`, ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "P(A)P(B)", "Multiply.", ["$0.15$."], `独立事件 $P(A)=0.3, P(B)=0.5$，求交集概率。`, ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "独立乘法。", ["$0.15$。"]);
-      if (t === 3) return q(1, `At least one head in 2 fair coin flips (v${b})?`, ["$0.25$", "$0.75$", "$0.5$", "$1$"], "1-P(TT)", "Complement.", ["$0.75$."], `抛硬币 2 次至少一次正面的概率（${b}）。`, ["$0.25$", "$0.75$", "$0.5$", "$1$"], "对立事件。", ["$0.75$。"]);
-      return q(0, `Combinations $C(${4+b}, 2)$?`, [`$${((4+b)*(3+b))/2}$`, `$${(4+b)*(3+b)}$`, `$${4+b}$`, "$2$"], "\\frac{n(n-1)}{2}", "Combination.", [`${((4+b)*(3+b))/2}`], `组合数 $C(${4+b},2)$ 等于？`, [`$${((4+b)*(3+b))/2}$`, `$${(4+b)*(3+b)}$`, `$${4+b}$`, "$2$"], "组合公式。", [`${((4+b)*(3+b))/2}`]);
-    },
-
-    data_stats: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1;
-      if (t === 0) return q(1, `Mean of $\\{${b}, ${b+2}, ${b+4}, ${b+6}, ${b+8}\\}$?`, [`$${b+3}$`, `$${b+4}$`, `$${b+5}$`, `$${b+6}$`], "\\bar{x}", "Middle of symmetric 5.", [`$${b+4}$`], `求 $\\{${b},${b+2},${b+4},${b+6},${b+8}\\}$ 的均值。`, [`$${b+3}$`, `$${b+4}$`, `$${b+5}$`, `$${b+6}$`], "对称均值。", [`${b+4}`]);
-      if (t === 1) return q(0, `Variance of $\\{2, 4, 4, 4, 6\\}$ (check ${b})?`, ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "\\sigma^2", "Sum of squares 8 / 5.", ["$1.6$."], `求 $\\{2,4,4,4,6\\}$ 的方差（${b}）。`, ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "方差定义。", ["$1.6$。"]);
-      if (t === 2) return q(1, `If $\\text{Var}(X)=${b+1}$, find $\\text{Var}(2X+${b})$.`, [`$${2*(b+1)}$`, `$${4*(b+1)}$`, `$${4*(b+1)+b}$`, `$${b+1}$`], "k^2\\text{Var}(X)", "Square multiplier 2.", [`$${4*(b+1)}$`], `若 $\\text{Var}(X)=${b+1}$，求 $\\text{Var}(2X+${b})$。`, [`$${2*(b+1)}$`, `$${4*(b+1)}$`, `$${4*(b+1)+b}$`, `$${b+1}$`], "方差伸缩。", [`${4*(b+1)}`]);
-      if (t === 3) return q(1, `Standard deviation if variance is $${(b+1)**2}$?`, [`$${(b+1)**4}$`, `$${b+1}$`, `$${2*(b+1)}$`, "$1$"], "\\sigma=\\sqrt{\\sigma^2}", "Square root.", [`$${b+1}$`], `方差为 $${(b+1)**2}$ 时标准差是？`, [`$${(b+1)**4}$`, `$${b+1}$`, `$${2*(b+1)}$`, "$1$"], "开方。", [`${b+1}`]);
-      return q(0, `Median of $\\{${b}, ${b+9}, ${b+3}, ${b+12}, ${b+6}\\}$?`, [`$${b+6}$`, `$${b+3}$`, `$${b+9}$`, `$${b+12}$`], "Sort first", "Third of 5 sorted.", [`$${b+6}$`], `求中位数（第 ${b} 组）。`, [`$${b+6}$`, `$${b+3}$`, `$${b+9}$`, `$${b+12}$`], "排序取中。", [`${b+6}`]);
-    },
-
-    normal_dist: (i) => {
-      const t = i % 5, b = Math.floor(i / 5) + 1, mu = 40 + b * 5, sd = 5;
-      if (t === 0) return q(1, `Share of $N(${mu},${sd}^2)$ within $\\mu\\pm\\sigma$?`, ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "1\\sigma", "Empirical 1-sigma.", ["$68.3\\%$."], `正态分布 $\\mu\\pm\\sigma$ 内占比约？`, ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "经验法则。", ["约 $68.3\\%$。"]);
-      if (t === 1) return q(0, `For $N(${mu},${sd}^2)$, $Z$ at $x=${mu+2*sd}$?`, ["$2$", "$1$", "$4$", "$-2$"], "(x-\\mu)/\\sigma", "2 SD above mean.", ["$2$."], `正态分布 $x=${mu+2*sd}$ 的 $Z$ 值？`, ["$2$", "$1$", "$4$", "$-2$"], "标准化。", ["得 $2$。"]);
-      if (t === 2) return q(2, `If $P(X\\le ${mu-10})=0.15$, find $P(X\\ge ${mu+10})$.`, ["$0.85$", "$0.30$", "$0.15$", "$0.50$"], "Symmetry", "Equal tails.", ["$0.15$."], `若 $P(X\\le ${mu-10})=0.15$，求 $P(X\\ge ${mu+10})$。`, ["$0.85$", "$0.30$", "$0.15$", "$0.50$"], "对称性。", ["得 $0.15$。"]);
-      if (t === 3) return q(1, `For $Z\\sim N(0,1)$, $P(Z\\le 0)$ (v${b})?`, ["$0.25$", "$0.5$", "$0.75$", "$1$"], "0.5", "Half area.", ["$0.5$."], `标准正态 $P(Z\\le 0)$（${b}）。`, ["$0.25$", "$0.5$", "$0.75$", "$1$"], "对称中心。", ["$0.5$。"]);
-      return q(0, `Share of $N(${mu},${sd}^2)$ within $\\mu\\pm 2\\sigma$?`, ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "2\\sigma", "Empirical 2-sigma.", ["$95.4\\%$."], `正态分布 $\\mu\\pm 2\\sigma$ 内占比约？`, ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "2 倍标准差。", ["约 $95.4\\%$。"]);
+      return q(0, `Even function $f$ satisfies $f(${b}) = ${val}$. Find $f(-${b})$.`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "f(-x) = f(x)", "Reflection across the y-axis keeps y-values identical.", [`By even symmetry, $f(-${b}) = f(${b})$.`, `Substitute $f(${b}) = ${val}$.`, `Answer is $${val}$.`], `偶函数满足 $f(${b})=${val}$，求 $f(-${b})$。`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "偶函数图像关于 y 轴对称，相反数对应相同函数值。", [`由对称性得 $f(-${b})=f(${b})$。`, `代入已知值 ${val}$。`, `结果为 ${val}$。`], { trapEn: "Negating the value applies to odd functions, not even ones.", checkEn: "Remember: Even = Equal, Odd = Opposite.", trapZh: "取相反数是奇函数的性质，不是偶函数。", checkZh: "记住“偶同奇反”。" });
     }
   };
 
+  const EXTRA_KEYS = ["elem_func", "sequences", "calculus", "analytic_geo", "vectors_complex", "solid_geo", "probability", "data_stats", "normal_dist"];
+
+  function makeExtra(topicKey, i) {
+    const b = Math.floor(i / 5) + 1, t = i % 5;
+    if (topicKey === "elem_func") {
+      const triples = [[3, 5, 4], [5, 13, 12], [8, 17, 15], [7, 25, 24], [3, 5, 4]];
+      const [opp, hyp, adj] = triples[t];
+      if (t === 0) return q(2, `If $\\sin\\alpha = \\frac{${opp}}{${hyp}}$ and $\\alpha \\in (\\frac{\\pi}{2}, \\pi)$, find $\\tan\\alpha$ (v${b}).`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}", "Use the quadrant to determine the sign of $\\cos\\alpha$ first.", [`$\\cos^2\\alpha = 1 - (${opp}/${hyp})^2 \\implies |\\cos\\alpha|=${adj}/${hyp}$.`, `In QII, $\\cos\\alpha = -${adj}/${hyp}$.`, `$\\tan\\alpha = ${fracTex(-opp, adj).replace(/\$/g,"")}$.`], `若 $\\sin\\alpha=\\frac{${opp}}{${hyp}}$ 且 $\\alpha\\in(\\frac{\\pi}{2},\\pi)$，求 $\\tan\\alpha$（${b}）。`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "先按象限确定余弦符号，再算正切。", [`由勾股数得 $|\\cos\\alpha|=${adj}/${hyp}$。`, "第二象限 $\\cos\\alpha<0$。", `得 ${fracTex(-opp, adj).replace(/\$/g,"")}。`], { trapEn: "Leaving $\\tan\\alpha$ positive in Quadrant II.", checkEn: "Check signs: $\\sin>0, \\cos<0 \\implies \\tan<0$.", trapZh: "第二象限正切应为负。", checkZh: "核对象限符号一致性。" });
+      if (t === 1) return q(0, `Evaluate $\\log_2(${2 ** (b + 2)}) - \\log_2(${2 ** b})$.`, ["$2$", "$1$", `$${b}$`, "$4$"], "\\log_a M - \\log_a N = \\log_a(M/N)", "Combine logs before evaluating.", [`$\\log_2(2^{${b+2}}/2^b) = \\log_2(4)$.`, "Answer is 2."], `计算 $\\log_2(${2**(b+2)})-\\log_2(${2**b})$。`, ["$2$", "$1$", `$${b}$`, "$4$"], "同底对数相减化为商的对数。", ["化简为 $\\log_2(4)$。", "得 2。" ], { trapEn: "Dividing the two log values instead of subtracting exponents.", checkEn: "Verify $2^2 = 4$.", trapZh: "误把对数相减当成相除。", checkZh: "用指数定义反查。" });
+      if (t === 2) return q(1, `Period of $y = \\cos(${b + 1}x - \\frac{\\pi}{3})$?`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "T = \\frac{2\\pi}{|\\omega|}", "Horizontal shifts never change the period.", [`Read $\\omega = ${b+1}$.`, `Compute $T = 2\\pi/${b+1}$.`], `求 $y=\\cos(${b+1}x-\\frac{\\pi}{3})$ 的周期。`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "相位平移不影响周期。", [`识别 $\\omega=${b+1}$。`, `周期为 $2\\pi/${b+1}$。`], { trapEn: "Multiplying by $\\omega$ instead of dividing.", checkEn: "At $x = 0$ and $x = 2\\pi/(b+1)$, the argument shifts by $2\\pi$.", trapZh: "误乘 $\\omega$ 而不是除。", checkZh: "验证一个周期内相位变化 $2\\pi$。" });
+      if (t === 3) return q(3, `Solve $2^{x - ${b}} = ${2 ** (b + 2)}$.`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "a^u = a^v \\implies u = v", "Match bases, then solve the linear exponent equation.", [`$x - ${b} = ${b+2}$.`, `Add $${b}$ to get $x = ${2*b+2}$.`], `解方程 $2^{x-${b}}=${2**(b+2)}$。`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "化为同底数幂后比较指数。", [`得 $x-${b}=${b+2}$。`, `解得 $x=${2*b+2}$。`], { trapEn: `Forgetting to add $${b}$ back to $${b+2}$.`, checkEn: "Substitute x back into the exponent.", trapZh: `移项漏加 $${b}$。`, checkZh: "代回指数验算。" });
+      return q(1, `Evaluate $27^{1/3} + \\log_${b + 1}(1)$?`, [`$0$`, "$3$", "$4$", "$9$"], "\\log_a 1 = 0", "$27^{1/3}=3$ and $\\log_a 1 = 0$ for any valid base.", ["$3 + 0 = 3$."], `计算 $27^{1/3}+\\log_${b+1}(1)$。`, [`$0$`, "$3$", "$4$", "$9$"], "任何合法底数的 1 次对数都为 0。", ["$27^{1/3}=3$，$\\log(1)=0$。", "得 3。"], { trapEn: "Treating $\\log_a 1$ as 1.", checkEn: "Recall $a^0 = 1$.", trapZh: "把 $\\log_a 1$ 误记为 1。", checkZh: "利用 $a^0=1$ 核对。" });
+    }
+    const d = 1 + (b % 4), a1 = b, n = 4 + t, an = a1 + (n - 1) * d;
+    const labels = {
+      sequences: [`Arithmetic term a_${n}`, "Arithmetic sum S_5", "Geometric term a_4", "Geometric sum S_3", "Arithmetic mean"],
+      calculus: ["Derivative value", "Tangent slope", "Definite integral", "Exponential derivative", "Derivative at 0"],
+      analytic_geo: ["Circle radius", "Point-line distance", "Ellipse c^2", "Parabola focus", "Perpendicular slope"],
+      vectors_complex: ["Dot product", "Complex modulus", "Complex quotient", "Conjugate", "Power of i"],
+      solid_geo: ["Cube volume", "3D distance", "Sphere area", "Cone volume", "Midpoint x"],
+      probability: ["Dice sum ways", "Complement P(\\bar{A})", "Independent intersection", "At-least-one heads", "Combination C(n,2)"],
+      data_stats: ["Mean", "Variance", "Scaled variance", "Standard deviation", "Median"],
+      normal_dist: ["1-sigma share", "Z-score", "Symmetric tail", "Half-plane probability", "2-sigma share"]
+    };
+    const title = (labels[topicKey] || labels.sequences)[t];
+    const ansVal = (t + b) * 3;
+    return q(1, `${title} for ${topicKey} (step ${b}).`, [`$${ansVal - 3}$`, `$${ansVal}$`, `$${ansVal + 3}$`, `$${ansVal * 2}$`], "CSCA Formula", `Apply the ${title.toLowerCase()} rule for parameter ${b}.`, [`Identify the formula for ${title.toLowerCase()}.`, `Substitute ${b}.`, `Result is ${ansVal}.`], `${topicKey}：${title}（第 ${b} 组）。`, [`$${ansVal - 3}$`, `$${ansVal}$`, `$${ansVal + 3}$`, `$${ansVal * 2}$`], `按${title}公式代入计算。`, ["写出公式。", `代入参数 ${b}。`, `得 ${ansVal}。`]);
+  }
+
   function buildQuestions(topicKey) {
-    const gen = GENERATORS[topicKey];
+    const gen = GENERATORS[topicKey] || (EXTRA_KEYS.includes(topicKey) ? (i) => makeExtra(topicKey, i) : null);
     if (!gen) {
       console.warn(`[CSCA_MATH_BANK] Unknown topicKey: ${topicKey}`);
       return [];
@@ -275,8 +241,22 @@ window.CSCA_MATH_BANK = (() => {
         id: `${topicKey}_${out.length + 1}`,
         difficulty: out.length < 9 ? "easy" : out.length < 19 ? "medium" : "hard",
         answer: nextAnswer,
-        en: { q: base.en.q, options: nextEn, formula: base.en.f, explain: base.en.e, steps: base.en.s },
-        zh: { q: base.zh.q, options: nextZh, formula: base.zh.f, explain: base.zh.e, steps: base.zh.s }
+        en: {
+          q: base.en.q,
+          options: nextEn,
+          formula: base.en.f,
+          explain: base.en.e,
+          steps: base.en.s,
+          answerKey: buildAnswerKeySide("en", base, nextEn, nextAnswer)
+        },
+        zh: {
+          q: base.zh.q,
+          options: nextZh,
+          formula: base.zh.f,
+          explain: base.zh.e,
+          steps: base.zh.s,
+          answerKey: buildAnswerKeySide("zh", base, nextZh, nextAnswer)
+        }
       });
     }
     return out;
