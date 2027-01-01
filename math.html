@@ -149,6 +149,17 @@
     }
     .solution.show { display: block; }
     .empty-msg { color: var(--muted); text-align: center; padding: 24px 0; }
+    .paper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
     .btn {
       background: var(--accent-dark);
       color: #fff;
@@ -171,7 +182,7 @@
       <a href="chemistry.html" id="navChemistry">Chemistry</a>
       <a href="humanities.html" id="navHumanities">Humanities</a>
     </nav>
-    <button class="lang-btn" onclick="toggleLang()">中文 / EN</button>
+    <button class="lang-btn" id="langBtn">中文 / EN</button>
   </div>
 </header>
 
@@ -179,10 +190,10 @@
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
       <div>
-        <h1 id="titleEl">📐 CSCA Mathematics</h1>
+        <h1 id="titleEl">📐 CSCA Mathematics (v2)</h1>
         <p id="subEl" style="color:var(--muted); font-size:0.94rem;">25 syllabus-mapped questions with difficulty tags, live 0–100% grading, and instant solutions.</p>
       </div>
-      <button class="btn" id="resetBtn" onclick="resetQuiz()">Reset Quiz</button>
+      <button class="btn" id="resetBtn">Reset Quiz</button>
     </div>
 
     <div class="score-grid">
@@ -208,13 +219,45 @@
   </div>
 
   <div id="questionsContainer"></div>
+
+  <div class="card">
+    <div class="badges">
+      <span class="badge" id="pastBadge">Past Papers</span>
+    </div>
+    <div class="paper-row">
+      <div>
+        <div style="font-weight:600;" id="pastTitle">CSCA Mathematics Past Papers</div>
+        <div style="font-size:0.86rem; color:var(--muted);" id="pastSub">Placeholder for upcoming official past paper PDFs and answer keys.</div>
+      </div>
+      <span class="badge" id="pastStatus">Coming Soon</span>
+    </div>
+  </div>
 </main>
 
 <script>
+  const STORAGE_KEY = "csca_helper_math_v2_answers";
   let lang = "en";
   let activeTopic = "All Math";
   let activeDiff = "all";
-  const userAnswers = {};
+  const userAnswers = loadAnswers();
+
+  function loadAnswers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveAnswers() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
 
   const DIFF_LEVELS = ["all", "easy", "medium", "hard"];
   const DIFF_LABELS = {
@@ -231,34 +274,24 @@
 
   const TOPIC_LABELS = {
     en: {
-      "All Math": "All Math",
-      "Sets": "Sets",
-      "Inequalities": "Inequalities",
+      "All Math": "All Math", "Sets": "Sets", "Inequalities": "Inequalities",
       "Function Concepts & Properties": "Function Concepts & Properties",
-      "Basic Elementary Functions": "Basic Elementary Functions",
-      "Sequences": "Sequences",
+      "Basic Elementary Functions": "Basic Elementary Functions", "Sequences": "Sequences",
       "Derivatives & Calculus": "Derivatives & Calculus",
       "Plane Analytic Geometry": "Plane Analytic Geometry",
       "Vectors & Complex Numbers": "Vectors & Complex Numbers",
-      "Solid Geometry": "Solid Geometry",
-      "Probability": "Probability",
-      "Data Characteristics": "Data Characteristics",
-      "Normal Distribution": "Normal Distribution"
+      "Solid Geometry": "Solid Geometry", "Probability": "Probability",
+      "Data Characteristics": "Data Characteristics", "Normal Distribution": "Normal Distribution"
     },
     zh: {
-      "All Math": "全部数学",
-      "Sets": "集合",
-      "Inequalities": "不等式",
+      "All Math": "全部数学", "Sets": "集合", "Inequalities": "不等式",
       "Function Concepts & Properties": "函数概念与性质",
-      "Basic Elementary Functions": "基本初等函数",
-      "Sequences": "数列",
+      "Basic Elementary Functions": "基本初等函数", "Sequences": "数列",
       "Derivatives & Calculus": "导数与微积分",
       "Plane Analytic Geometry": "平面解析几何",
       "Vectors & Complex Numbers": "向量与复数",
-      "Solid Geometry": "立体几何",
-      "Probability": "概率",
-      "Data Characteristics": "数据特征",
-      "Normal Distribution": "正态分布"
+      "Solid Geometry": "立体几何", "Probability": "概率",
+      "Data Characteristics": "数据特征", "Normal Distribution": "正态分布"
     }
   };
 
@@ -356,30 +389,15 @@
     });
   }
 
-  function setTopicByIndex(idx) {
-    if (idx >= 0 && idx < MATH_TOPICS.length) {
-      activeTopic = MATH_TOPICS[idx];
-      render();
-    }
-  }
-
-  function setDiff(level) {
-    activeDiff = level;
-    render();
-  }
-
   function selectAnswer(qid, idx) {
     userAnswers[qid] = idx;
+    saveAnswers();
     render();
   }
 
   function resetQuiz() {
     Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
-    render();
-  }
-
-  function toggleLang() {
-    lang = lang === "en" ? "zh" : "en";
+    saveAnswers();
     render();
   }
 
@@ -388,13 +406,14 @@
     const correct = list.filter(q => userAnswers[q.id] === q.answer).length;
     const pct = list.length ? Math.round((correct / list.length) * 100) : 0;
 
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.getElementById("navHome").textContent = lang === "en" ? "Hub" : "主页";
     document.getElementById("navMath").textContent = lang === "en" ? "Math" : "数学";
     document.getElementById("navPhysics").textContent = lang === "en" ? "Physics" : "物理";
     document.getElementById("navChemistry").textContent = lang === "en" ? "Chemistry" : "化学";
     document.getElementById("navHumanities").textContent = lang === "en" ? "Humanities" : "人文";
 
-    document.getElementById("titleEl").textContent = lang === "en" ? "📐 CSCA Mathematics" : "📐 CSCA 数学专区";
+    document.getElementById("titleEl").textContent = lang === "en" ? "📐 CSCA Mathematics (v2)" : "📐 CSCA 数学专区 (v2)";
     document.getElementById("subEl").textContent = lang === "en"
       ? "25 syllabus-mapped questions with difficulty tags, live 0–100% grading, and instant solutions."
       : "覆盖考纲的 25 道数学题，含难度标签、0–100% 实时评分与错题解析。";
@@ -408,6 +427,13 @@
     document.getElementById("correctCount").textContent = `${correct} / ${list.length}`;
     document.getElementById("gradeTier").textContent = list.length ? getGrade(pct) : "—";
 
+    document.getElementById("pastBadge").textContent = lang === "en" ? "Past Papers" : "历年真题";
+    document.getElementById("pastTitle").textContent = lang === "en" ? "CSCA Mathematics Past Papers" : "CSCA 数学历年真题";
+    document.getElementById("pastSub").textContent = lang === "en"
+      ? "Placeholder for upcoming official past paper PDFs and answer keys."
+      : "后续将在此添加官方历年真题 PDF 与答案解析。";
+    document.getElementById("pastStatus").textContent = lang === "en" ? "Coming Soon" : "即将上线";
+
     const diffBar = document.getElementById("diffBar");
     diffBar.innerHTML = "";
     DIFF_LEVELS.forEach(lvl => {
@@ -415,18 +441,24 @@
       btn.type = "button";
       btn.className = `topic-btn ${lvl === activeDiff ? "active" : ""}`;
       btn.textContent = DIFF_LABELS[lang][lvl];
-      btn.addEventListener("click", () => setDiff(lvl));
+      btn.addEventListener("click", () => {
+        activeDiff = lvl;
+        render();
+      });
       diffBar.appendChild(btn);
     });
 
     const topicBar = document.getElementById("topicBar");
     topicBar.innerHTML = "";
-    MATH_TOPICS.forEach((t, idx) => {
+    MATH_TOPICS.forEach(t => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `topic-btn ${t === activeTopic ? "active" : ""}`;
       btn.textContent = TOPIC_LABELS[lang][t] || t;
-      btn.addEventListener("click", () => setTopicByIndex(idx));
+      btn.addEventListener("click", () => {
+        activeTopic = t;
+        render();
+      });
       topicBar.appendChild(btn);
     });
 
@@ -502,6 +534,12 @@
       container.appendChild(card);
     });
   }
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "zh" : "en";
+    render();
+  });
+  document.getElementById("resetBtn").addEventListener("click", resetQuiz);
 
   render();
 </script>
