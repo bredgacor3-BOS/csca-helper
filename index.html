@@ -3,105 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSCA Helper - Free Practice &amp; Study Hub</title>
-  <meta name="description" content="Free CSCA Helper exam prep hub for Math, Physics, Chemistry, and Humanities in English and Chinese." />
+  <title>CSCA Helper - Exam Prep Hub</title>
+  <meta name="description" content="Focused CSCA exam prep for Math, Physics, Chemistry, and Humanities with bilingual EN/ZH practice, syllabus filters, and instant solutions." />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #273549;
-      --border: #334155;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-elevated: #162036;
+      --border: #1e293b;
+      --border-strong: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
+      --math: #38bdf8;
+      --physics: #a78bfa;
+      --chem: #34d399;
+      --hum: #fbbf24;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.12), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(7, 11, 20, 0.78);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 10;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
     }
     .nav-inner {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 15px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
-    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
     .lang-btn {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 600;
-      transition: 0.2s;
+      font-size: 0.84rem;
+      transition: border-color 0.15s, color 0.15s;
     }
     .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    main { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
-    .hero { text-align: center; margin-bottom: 36px; }
-    .hero h1 { font-size: 2rem; margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 68px 22px 64px;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .stats-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 12px 24px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .stats-row strong { color: var(--text); font-weight: 700; margin-right: 4px; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-align: center;
+    }
 
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
-    .subject-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      min-height: 128px;
-      padding: 24px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 1.2rem;
-      font-weight: 700;
-      transition: 0.15s;
-    }
-    .subject-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
+    @media (max-width: 720px) {
+      .subject-grid { grid-template-columns: 1fr; }
+      main { padding: 44px 18px 48px; }
     }
 
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 56px; }
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      color: var(--text);
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .subject-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0.9;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-math { --card-accent: var(--math); }
+    .card-physics { --card-accent: var(--physics); }
+    .card-chem { --card-accent: var(--chem); }
+    .card-hum { --card-accent: var(--hum); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .card-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--card-accent);
+      text-transform: uppercase;
+    }
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .subject-card h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subject-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .arrow { transition: transform 0.18s ease; }
+    .subject-card:hover .arrow { transform: translateX(4px); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
 
 <header>
   <div class="nav-inner">
-    <a href="index.html" class="logo">CSCA Helper</a>
+    <a href="index.html" class="logo"><span class="logo-dot"></span>CSCA Helper</a>
     <nav class="nav-links">
       <a href="index.html" class="active" id="navHub">Hub</a>
       <a href="math.html" id="navMath">Math</a>
@@ -115,20 +278,83 @@
 
 <main>
   <section class="hero">
-    <h1 id="heroTitle">CSCA Helper - Free Practice &amp; Study Hub</h1>
-    <p id="heroSub">Choose a subject: Math, Physics, Chemistry, or Humanities.</p>
+    <span class="eyebrow" id="eyebrow">Bilingual Exam Prep Platform</span>
+    <h1 id="heroTitle">Master every CSCA subject in one place.</h1>
+    <p id="heroSub">Syllabus-mapped practice across Math, Physics, Chemistry, and Humanities with difficulty filters, instant solutions, and live scoring.</p>
+    <div class="stats-row" id="statsRow">
+      <span><strong>4</strong><span id="statSubj">Subjects</span></span>
+      <span><strong>EN / ZH</strong><span id="statLang">Bilingual</span></span>
+      <span><strong>0-100%</strong><span id="statScore">Live Grading</span></span>
+    </div>
   </section>
 
+  <div class="section-label" id="pickLabel">Select a subject</div>
+
   <section class="subject-grid" aria-label="Subjects">
-    <a class="subject-card" href="math.html" id="cardMath">Math</a>
-    <a class="subject-card" href="physics.html" id="cardPhysics">Physics</a>
-    <a class="subject-card" href="chemistry.html" id="cardChemistry">Chemistry</a>
-    <a class="subject-card" href="humanities.html" id="cardHumanities">Humanities</a>
+    <a class="subject-card card-math" href="math.html">
+      <div>
+        <div class="card-top">
+          <span class="card-code">01 / MATH</span>
+          <span class="card-tag" id="tagMath">25 Questions</span>
+        </div>
+        <h2 id="titleMath">Mathematics</h2>
+        <p id="descMath">Sets, functions, calculus, analytic geometry, vectors, and probability with Easy / Medium / Hard filters.</p>
+      </div>
+      <div class="card-footer">
+        <span id="ctaMath">Start practice</span>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>
+
+    <a class="subject-card card-physics" href="physics.html">
+      <div>
+        <div class="card-top">
+          <span class="card-code">02 / PHYSICS</span>
+          <span class="card-tag" id="tagPhysics">Syllabus Track</span>
+        </div>
+        <h2 id="titlePhysics">Physics</h2>
+        <p id="descPhysics">Mechanics, electromagnetism, waves, optics, and modern physics organized for focused revision.</p>
+      </div>
+      <div class="card-footer">
+        <span id="ctaPhysics">Open subject</span>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>
+
+    <a class="subject-card card-chem" href="chemistry.html">
+      <div>
+        <div class="card-top">
+          <span class="card-code">03 / CHEMISTRY</span>
+          <span class="card-tag" id="tagChem">Syllabus Track</span>
+        </div>
+        <h2 id="titleChem">Chemistry</h2>
+        <p id="descChem">Atomic structure, stoichiometry, acids and bases, kinetics, equilibrium, and organic fundamentals.</p>
+      </div>
+      <div class="card-footer">
+        <span id="ctaChem">Open subject</span>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>
+
+    <a class="subject-card card-hum" href="humanities.html">
+      <div>
+        <div class="card-top">
+          <span class="card-code">04 / HUMANITIES</span>
+          <span class="card-tag" id="tagHum">Syllabus Track</span>
+        </div>
+        <h2 id="titleHum">Humanities</h2>
+        <p id="descHum">Reading comprehension, literary analysis, historical context, and critical reasoning practice.</p>
+      </div>
+      <div class="card-footer">
+        <span id="ctaHum">Open subject</span>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>
   </section>
 </main>
 
 <footer id="footerNote">
-  CSCA Helper - independent study hub; verify official exam updates on the official CSCA portal.
+  CSCA Helper &mdash; independent study hub. Verify official exam updates on the official CSCA portal.
 </footer>
 
 <script>
@@ -136,24 +362,46 @@
 
   const copy = {
     en: {
-      hub: "Hub",
-      math: "Math",
-      physics: "Physics",
-      chemistry: "Chemistry",
-      humanities: "Humanities",
-      title: "CSCA Helper - Free Practice & Study Hub",
-      sub: "Choose a subject: Math, Physics, Chemistry, or Humanities.",
-      footer: "CSCA Helper - independent study hub; verify official exam updates on the official CSCA portal."
+      hub: "Hub", math: "Math", physics: "Physics", chemistry: "Chemistry", humanities: "Humanities",
+      eyebrow: "Bilingual Exam Prep Platform",
+      title: "Master every CSCA subject in one place.",
+      sub: "Syllabus-mapped practice across Math, Physics, Chemistry, and Humanities with difficulty filters, instant solutions, and live scoring.",
+      statSubj: "Subjects", statLang: "Bilingual", statScore: "Live Grading",
+      pick: "Select a subject",
+      tagMath: "25 Questions", titleMath: "Mathematics",
+      descMath: "Sets, functions, calculus, analytic geometry, vectors, and probability with Easy / Medium / Hard filters.",
+      ctaMath: "Start practice",
+      tagPhysics: "Syllabus Track", titlePhysics: "Physics",
+      descPhysics: "Mechanics, electromagnetism, waves, optics, and modern physics organized for focused revision.",
+      ctaPhysics: "Open subject",
+      tagChem: "Syllabus Track", titleChem: "Chemistry",
+      descChem: "Atomic structure, stoichiometry, acids and bases, kinetics, equilibrium, and organic fundamentals.",
+      ctaChem: "Open subject",
+      tagHum: "Syllabus Track", titleHum: "Humanities",
+      descHum: "Reading comprehension, literary analysis, historical context, and critical reasoning practice.",
+      ctaHum: "Open subject",
+      footer: "CSCA Helper - independent study hub. Verify official exam updates on the official CSCA portal."
     },
     zh: {
-      hub: "主页",
-      math: "数学",
-      physics: "物理",
-      chemistry: "化学",
-      humanities: "人文",
-      title: "CSCA Helper - 免费备考与练习中心",
-      sub: "选择科目：数学、物理、化学或人文。",
-      footer: "CSCA Helper - 独立备考站点；请以 CSCA 官方门户最新通知为准。"
+      hub: "主页", math: "数学", physics: "物理", chemistry: "化学", humanities: "人文",
+      eyebrow: "双语备考平台",
+      title: "一站式攻克 CSCA 全科考点。",
+      sub: "覆盖数学、物理、化学与人文的考纲练习，支持难度筛选、即时解析与实时评分。",
+      statSubj: "核心科目", statLang: "中英双语", statScore: "实时评分",
+      pick: "选择科目",
+      tagMath: "25 道题", titleMath: "数学",
+      descMath: "涵盖集合、函数、微积分、解析几何、向量与概率，支持简单 / 中等 / 困难筛选。",
+      ctaMath: "开始练习",
+      tagPhysics: "考纲专题", titlePhysics: "物理",
+      descPhysics: "系统整理力学、电磁学、波动、光学与近代物理核心知识点。",
+      ctaPhysics: "进入科目",
+      tagChem: "考纲专题", titleChem: "化学",
+      descChem: "涵盖原子结构、化学计量、酸碱、反应速率、平衡与有机化学基础。",
+      ctaChem: "进入科目",
+      tagHum: "考纲专题", titleHum: "人文",
+      descHum: "聚焦阅读理解、文学分析、历史语境与逻辑思辨训练。",
+      ctaHum: "进入科目",
+      footer: "CSCA Helper - 独立备考站点。请以 CSCA 官方门户最新通知为准。"
     }
   };
 
@@ -166,12 +414,29 @@
     navPhysics.textContent = t.physics;
     navChemistry.textContent = t.chemistry;
     navHumanities.textContent = t.humanities;
+    eyebrow.textContent = t.eyebrow;
     heroTitle.textContent = t.title;
     heroSub.textContent = t.sub;
-    cardMath.textContent = t.math;
-    cardPhysics.textContent = t.physics;
-    cardChemistry.textContent = t.chemistry;
-    cardHumanities.textContent = t.humanities;
+    statSubj.textContent = t.statSubj;
+    statLang.textContent = t.statLang;
+    statScore.textContent = t.statScore;
+    pickLabel.textContent = t.pick;
+    tagMath.textContent = t.tagMath;
+    titleMath.textContent = t.titleMath;
+    descMath.textContent = t.descMath;
+    ctaMath.textContent = t.ctaMath;
+    tagPhysics.textContent = t.tagPhysics;
+    titlePhysics.textContent = t.titlePhysics;
+    descPhysics.textContent = t.descPhysics;
+    ctaPhysics.textContent = t.ctaPhysics;
+    tagChem.textContent = t.tagChem;
+    titleChem.textContent = t.titleChem;
+    descChem.textContent = t.descChem;
+    ctaChem.textContent = t.ctaChem;
+    tagHum.textContent = t.tagHum;
+    titleHum.textContent = t.titleHum;
+    descHum.textContent = t.descHum;
+    ctaHum.textContent = t.ctaHum;
     footerNote.textContent = t.footer;
   }
 </script>
