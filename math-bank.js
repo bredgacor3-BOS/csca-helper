@@ -7,283 +7,326 @@ window.CSCA_MATH_BANK = (() => {
   ];
 
   const TOPICS = [
-    { key: "sets", module: "sets_ineq", en: { name: "Sets", scope: "Definitions, operations, subsets, and interval intersections" }, zh: { name: "集合", scope: "集合定义、交并补运算、子集与区间交集" } },
-    { key: "inequalities", module: "sets_ineq", en: { name: "Inequalities", scope: "Inequality properties, quadratic, and rational inequalities" }, zh: { name: "不等式", scope: "不等式性质、一元二次不等式与分式不等式" } },
-    { key: "func_props", module: "functions", en: { name: "Function Concepts & Properties", scope: "Domain, range, monotonicity, parity, and symmetry" }, zh: { name: "函数概念与性质", scope: "定义域、值域、单调性、奇偶性与对称性" } },
-    { key: "elem_func", module: "functions", en: { name: "Basic Elementary Functions", scope: "Power, exponential, logarithmic, and trigonometric functions" }, zh: { name: "基本初等函数", scope: "幂函数、指数函数、对数函数与三角函数" } },
-    { key: "sequences", module: "functions", en: { name: "Sequences", scope: "Arithmetic & geometric general terms and partial sums" }, zh: { name: "数列", scope: "等差数列与等比数列的通项公式及前 n 项和" } },
-    { key: "calculus", module: "functions", en: { name: "Derivatives & Calculus", scope: "Derivative rules, tangent lines, extrema, and definite integrals" }, zh: { name: "导数与微积分", scope: "求导法则、切线斜率、极值与定积分" } },
-    { key: "analytic_geo", module: "geometry", en: { name: "Plane Analytic Geometry", scope: "Lines, circles, ellipses, hyperbolas, and parabolas" }, zh: { name: "平面解析几何", scope: "直线、圆、椭圆、双曲线与抛物线方程" } },
-    { key: "vectors_complex", module: "geometry", en: { name: "Vectors & Complex Numbers", scope: "Dot product, orthogonality, modulus, and complex arithmetic" }, zh: { name: "向量与复数", scope: "数量积、垂直条件、模长与复数运算" } },
-    { key: "solid_geo", module: "geometry", en: { name: "Solid Geometry", scope: "3D coordinates, distance, volumes, and surface areas" }, zh: { name: "立体几何", scope: "空间直角坐标系、距离、体积与表面积" } },
-    { key: "probability", module: "stats", en: { name: "Probability", scope: "Classical probability, complements, and independent events" }, zh: { name: "概率", scope: "古典概型、对立事件与相互独立事件" } },
-    { key: "data_stats", module: "stats", en: { name: "Data Characteristics", scope: "Mean, variance, standard deviation, and shift invariance" }, zh: { name: "数据特征", scope: "平均数、方差、标准差与平移性质" } },
-    { key: "normal_dist", module: "stats", en: { name: "Normal Distribution", scope: "Symmetry about the mean, z-scores, and empirical intervals" }, zh: { name: "正态分布", scope: "对称性、标准化 Z 值与区间概率" } }
+    { key: "sets", module: "sets_ineq", en: { name: "Sets", scope: "Operations, intervals, subsets, complements, inclusion-exclusion" }, zh: { name: "集合", scope: "交并补运算、区间、子集、补集与容斥" } },
+    { key: "inequalities", module: "sets_ineq", en: { name: "Inequalities", scope: "Quadratic, rational, absolute value, AM-GM, discriminant bounds" }, zh: { name: "不等式", scope: "一元二次、分式、绝对值、均值不等式与判别式" } },
+    { key: "func_props", module: "functions", en: { name: "Function Concepts & Properties", scope: "Domains, piecewise values, parity, monotonicity, symmetry" }, zh: { name: "函数概念与性质", scope: "定义域、分段求值、奇偶性、单调性与对称性" } },
+    { key: "elem_func", module: "functions", en: { name: "Basic Elementary Functions", scope: "Exponents, logarithms, trig identities, quadrants, periods" }, zh: { name: "基本初等函数", scope: "指数、对数、三角恒等变换、象限与周期" } },
+    { key: "sequences", module: "functions", en: { name: "Sequences", scope: "Arithmetic & geometric general terms, sums, means, ratios" }, zh: { name: "数列", scope: "等差等比通项、求和、中项与公比" } },
+    { key: "calculus", module: "functions", en: { name: "Derivatives & Calculus", scope: "Derivative rules, tangent lines, extrema, definite integrals" }, zh: { name: "导数与微积分", scope: "求导法则、切线斜率、极值与定积分" } },
+    { key: "analytic_geo", module: "geometry", en: { name: "Plane Analytic Geometry", scope: "Lines, circles, ellipses, hyperbolas, parabolas, eccentricity" }, zh: { name: "平面解析几何", scope: "直线、圆、椭圆、双曲线、抛物线与离心率" } },
+    { key: "vectors_complex", module: "geometry", en: { name: "Vectors & Complex Numbers", scope: "Dot product, orthogonality, angles, modulus, conjugates, division" }, zh: { name: "向量与复数", scope: "数量积、垂直、夹角、模长、共轭与除法" } },
+    { key: "solid_geo", module: "geometry", en: { name: "Solid Geometry", scope: "3D coordinates, midpoints, distance, prisms, cones, spheres" }, zh: { name: "立体几何", scope: "空间坐标、中点、距离、柱锥球体积与面积" } },
+    { key: "probability", module: "stats", en: { name: "Probability", scope: "Classical model, complements, independent events, combinations" }, zh: { name: "概率", scope: "古典概型、对立事件、独立事件与组合" } },
+    { key: "data_stats", module: "stats", en: { name: "Data Characteristics", scope: "Mean, median, variance, standard deviation, linear scaling" }, zh: { name: "数据特征", scope: "平均数、中位数、方差、标准差与线性变换" } },
+    { key: "normal_dist", module: "stats", en: { name: "Normal Distribution", scope: "Symmetry, standardization, tail complements, interval rules" }, zh: { name: "正态分布", scope: "对称性、标准化、尾端补集与区间概率" } }
   ];
 
   const FLASHCARDS = [
-    { en: { title: "Set Intersection", formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}" }, zh: { title: "集合交集", formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}" } },
-    { en: { title: "Quadratic Sign Rule", formula: "(x-r_1)(x-r_2) < 0 \\iff r_1 < x < r_2 \\; (r_1 < r_2)" }, zh: { title: "一元二次不等式", formula: "(x-r_1)(x-r_2) < 0 \\iff r_1 < x < r_2 \\; (r_1 < r_2)" } },
+    { en: { title: "Interval Intersection", formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))" }, zh: { title: "区间交集", formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))" } },
+    { en: { title: "Discriminant Sign", formula: "\\Delta = b^2 - 4ac" }, zh: { title: "判别式", formula: "\\Delta = b^2 - 4ac" } },
     { en: { title: "Odd Function Parity", formula: "f(-x) = -f(x)" }, zh: { title: "奇函数定义", formula: "f(-x) = -f(x)" } },
-    { en: { title: "Logarithm Product Law", formula: "\\log_a(MN) = \\log_a M + \\log_a N" }, zh: { title: "对数乘法法则", formula: "\\log_a(MN) = \\log_a M + \\log_a N" } },
-    { en: { title: "Arithmetic Sum", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" }, zh: { title: "等差数列求和", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" } },
+    { en: { title: "Change of Base", formula: "\\log_a b = \\frac{\\log_c b}{\\log_c a}" }, zh: { title: "换底公式", formula: "\\log_a b = \\frac{\\log_c b}{\\log_c a}" } },
+    { en: { title: "Arithmetic Sum", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" }, zh: { title: "等差求和", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" } },
     { en: { title: "Tangent Slope", formula: "k = f'(x_0)" }, zh: { title: "切线斜率", formula: "k = f'(x_0)" } },
-    { en: { title: "Point-Line Distance", formula: "d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}" }, zh: { title: "点到直线距离", formula: "d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}" } },
+    { en: { title: "Perpendicular Slopes", formula: "m_1 m_2 = -1" }, zh: { title: "垂直斜率", formula: "m_1 m_2 = -1" } },
     { en: { title: "Complex Modulus", formula: "|a + bi| = \\sqrt{a^2 + b^2}" }, zh: { title: "复数模长", formula: "|a + bi| = \\sqrt{a^2 + b^2}" } },
     { en: { title: "Space Distance", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" }, zh: { title: "空间两点距离", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" } },
     { en: { title: "Complement Rule", formula: "P(\\bar{A}) = 1 - P(A)" }, zh: { title: "对立事件概率", formula: "P(\\bar{A}) = 1 - P(A)" } },
-    { en: { title: "Population Variance", formula: "\\sigma^2 = \\frac{1}{N}\\sum_{i=1}^N (x_i - \\mu)^2" }, zh: { title: "总体方差", formula: "\\sigma^2 = \\frac{1}{N}\\sum_{i=1}^N (x_i - \\mu)^2" } },
-    { en: { title: "Normal Symmetry", formula: "P(X > \\mu) = 0.5" }, zh: { title: "正态分布对称性", formula: "P(X > \\mu) = 0.5" } }
+    { en: { title: "Variance Scaling", formula: "\\text{Var}(kX + b) = k^2\\text{Var}(X)" }, zh: { title: "方差伸缩", formula: "\\text{Var}(kX + b) = k^2\\text{Var}(X)" } },
+    { en: { title: "Normal Symmetry", formula: "P(X \\ge \\mu + c) = P(X \\le \\mu - c)" }, zh: { title: "正态对称性", formula: "P(X \\ge \\mu + c) = P(X \\le \\mu - c)" } }
   ];
 
-  function finalizeOptions(options, answerIdx) {
-    const seen = new Set();
-    const fallbacks = ["$0$", "$1$", "$2$", "$3$", "$4$", "$5$", "$6$", "$7$", "$8$", "$9$"];
-    let fIdx = 0;
-    return options.map((opt, idx) => {
-      if (idx === answerIdx) {
-        seen.add(opt);
-        return opt;
-      }
-      if (!seen.has(opt)) {
-        seen.add(opt);
-        return opt;
-      }
-      while (seen.has(fallbacks[fIdx % fallbacks.length])) fIdx++;
-      const replacement = fallbacks[fIdx % fallbacks.length];
-      seen.add(replacement);
-      return replacement;
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function shuffleWithAnswer(enOpts, zhOpts, answerIdx, seedStr) {
+    const order = [0, 1, 2, 3];
+    let s = hashSeed(seedStr) || 1;
+    for (let i = 3; i > 0; i--) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return {
+      nextEn: order.map((idx) => enOpts[idx]),
+      nextZh: order.map((idx) => zhOpts[idx]),
+      nextAnswer: order.indexOf(answerIdx)
+    };
+  }
+
+  function ensureUnique(opts, ansIdx) {
+    const used = new Set();
+    const pool = ["$0$", "$1$", "$2$", "$3$", "$4$", "$5$", "$6$", "$7$", "$8$", "$9$", "$-1$", "$12$"];
+    let p = 0;
+    return opts.map((o, idx) => {
+      if (idx === ansIdx) { used.add(o); return o; }
+      if (!used.has(o)) { used.add(o); return o; }
+      while (used.has(pool[p % pool.length])) p++;
+      const r = pool[p % pool.length];
+      used.add(r);
+      return r;
     });
   }
 
+  function qItem(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh) {
+    return {
+      ans,
+      en: { q: qEn, opts: optsEn, f, e: eEn, s: sEn },
+      zh: { q: qZh, opts: optsZh, f, e: eZh, s: sZh }
+    };
+  }
+
   function makeQuestion(topicKey, i) {
-    const v = i % 5;
-    const step = Math.floor(i / 5) + 1;
+    const k = i + 1;
+    const d = (i % 5) + 1;
 
     switch (topicKey) {
       case "sets": {
-        if (v === 0) {
-          const a = step, b = step + 2, c = step + 5;
-          return { answer: 1, en: { q: `Let $A = \\{${a}, ${b}, ${c}\\}$ and $B = \\{${b}, ${c}, ${c+2}\\}$. Find $A \\cap B$.`, options: ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c+2}\\}$`], formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}", explain: "Keep only elements in both sets.", steps: [`Compare $A$ and $B$.`, `Common elements are $${b}$ and $${c}$.`, `Result: $\\{${b}, ${c}\\}$.`] }, zh: { q: `设 $A = \\{${a}, ${b}, ${c}\\}$，$B = \\{${b}, ${c}, ${c+2}\\}$，求 $A \\cap B$。`, options: ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c+2}\\}$`], formula: "A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}", explain: "交集取公共元素。", steps: [`对比 $A$ 与 $B$。`, `公共元素为 $${b}$ 和 $${c}$。`, `得 $\\{${b}, ${c}\\}$。`] } };
+        const mode = i % 5;
+        if (mode === 0) {
+          const a = k, b = k + 2, c = k + 4;
+          return qItem(1, `Let $A = \\{${a}, ${b}, ${c}\\}$ and $B = \\{${b}, ${c}, ${c+2}\\}$. Find $A \\cap B$.`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c+2}\\}$`], "A \\cap B", "Intersection contains shared elements.", [`Shared elements are $${b}$ and $${c}$.`], `设 $A=\\{${a},${b},${c}\\}$，$B=\\{${b},${c},${c+2}\\}$，求 $A\\cap B$。`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c+2}\\}$`], "取交集。", [`公共元素为 $${b}$ 和 $${c}$。`]);
         }
-        if (v === 1) {
-          const n = 2 + step;
+        if (mode === 1) {
+          const n = 2 + (i % 5);
           const total = 2 ** n;
-          return { answer: 2, en: { q: `How many proper subsets does a set with $${n}$ elements have?`, options: [`$${total}$`, `$${2*n}$`, `$${total-1}$`, `$${n*n}$`], formula: "2^n - 1", explain: "Subtract 1 for the set itself.", steps: [`Total subsets: $2^{${n}} = ${total}$.`, `Proper subsets: $${total} - 1 = ${total-1}$.`] }, zh: { q: `含 $${n}$ 个元素的集合有多少个真子集？`, options: [`$${total}$`, `$${2*n}$`, `$${total-1}$`, `$${n*n}$`], formula: "2^n - 1", explain: "去掉集合本身。", steps: [`总子集数：$2^{${n}} = ${total}$。`, `真子集数：$${total-1}$。`] } };
+          return qItem(2, `How many proper subsets does a set with $${n}$ elements have?`, [`$${total}$`, `$${2*n}$`, `$${total-1}$`, `$${n*n}$`], "2^n - 1", "Exclude the set itself.", [`$2^{${n}} - 1 = ${total-1}$.`], `含 $${n}$ 个元素的集合有多少个真子集？`, [`$${total}$`, `$${2*n}$`, `$${total-1}$`, `$${n*n}$`], "真子集公式。", [`总子集数减 1 得 $${total-1}$。`]);
         }
-        if (v === 2) {
-          const lo = step, hi = step + 4, cut = step + 2;
-          return { answer: 0, en: { q: `Let $A = (${lo}, ${hi})$ and $B = (${cut}, ${hi+3})$. Find $A \\cap B$.`, options: [`$(${cut}, ${hi})$`, `$(${lo}, ${hi+3})$`, `$(${lo}, ${cut})$`, `$[${cut}, ${hi}]$`], formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))", explain: "Overlap runs from the larger left endpoint to the smaller right endpoint.", steps: [`Left max: $\\max(${lo}, ${cut}) = ${cut}$.`, `Right min: $\\min(${hi}, ${hi+3}) = ${hi}$.`, `Intersection: $(${cut}, ${hi})$.`] }, zh: { q: `设 $A = (${lo}, ${hi})$，$B = (${cut}, ${hi+3})$，求 $A \\cap B$。`, options: [`$(${cut}, ${hi})$`, `$(${lo}, ${hi+3})$`, `$(${lo}, ${cut})$`, `$[${cut}, ${hi}]$`], formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))", explain: "区间交集取左端较大、右端较小。", steps: [`左端取大得 $${cut}$。`, `右端取小得 $${hi}$。`, `交集为 $(${cut}, ${hi})$。`] } };
+        if (mode === 2) {
+          const lo = k, hi = k + 5, mid = k + 2;
+          return qItem(0, `Let $A = (${lo}, ${hi})$ and $B = (${mid}, ${hi+3})$. Find $A \\cap B$.`, [`$(${mid}, ${hi})$`, `$(${lo}, ${hi+3})$`, `$(${lo}, ${mid})$`, `$[${mid}, ${hi}]$`], "A \\cap B", "Take the overlap of the two intervals.", [`Left max is $${mid}$, right min is $${hi}$.`], `设 $A=(${lo},${hi})$，$B=(${mid},${hi+3})$，求 $A\\cap B$。`, [`$(${mid}, ${hi})$`, `$(${lo}, ${hi+3})$`, `$(${lo}, ${mid})$`, `$[${mid}, ${hi}]$`], "区间交集。", [`左端取大、右端取小得 $(${mid},${hi})$。`]);
         }
-        if (v === 3) {
-          const inter = step + 1;
-          const unionVal = 14 + step - inter;
-          return { answer: 1, en: { q: `If $|A| = 8$, $|B| = ${6+step}$, and $|A \\cap B| = ${inter}$, find $|A \\cup B|$.`, options: [`$${14+step+inter}$`, `$${unionVal}$`, `$${inter}$`, `$${8}$`], formula: "|A \\cup B| = |A| + |B| - |A \\cap B|", explain: "Subtract the overlap once.", steps: [`$8 + ${6+step} - ${inter} = ${unionVal}$.`] }, zh: { q: `若 $|A|=8$，$|B|=${6+step}$，$|A\\cap B|=${inter}$，求 $|A\\cup B|$。`, options: [`$${14+step+inter}$`, `$${unionVal}$`, `$${inter}$`, `$${8}$`], formula: "|A \\cup B| = |A| + |B| - |A \\cap B|", explain: "容斥原理。", steps: [`$8 + ${6+step} - ${inter} = ${unionVal}$。`] } };
+        if (mode === 3) {
+          const inter = (i % 4) + 1;
+          const u = 18 + (i % 5) - inter;
+          return qItem(1, `If $|A| = 10$, $|B| = ${8+(i%5)}$, and $|A \\cap B| = ${inter}$, find $|A \\cup B|$.`, [`$${u+2*inter}$`, `$${u}$`, `$${inter}$`, "$10$"], "|A\\cup B|=|A|+|B|-|A\\cap B|", "Inclusion-exclusion.", [`Subtract overlap $${inter}$ once.`], `若 $|A|=10$，$|B|=${8+(i%5)}$，$|A\\cap B|=${inter}$，求 $|A\\cup B|$。`, [`$${u+2*inter}$`, `$${u}$`, `$${inter}$`, "$10$"], "容斥原理。", [`相加后减去交集 $${inter}$。`]);
         }
-        const rem = 7 - (step % 4);
-        return { answer: 2, en: { q: `Let $U = \\{1,2,3,4,5,6,7\\}$ and $A = \\{${rem}\\}$. How many elements are in $\\complement_U A$?`, options: ["$7$", "$5$", "$6$", "$1$"], formula: "|\\complement_U A| = |U| - |A|", explain: "Remove 1 element from 7.", steps: [`$7 - 1 = 6$.`] }, zh: { q: `全集 $U=\\{1,2,3,4,5,6,7\\}$，$A=\\{${rem}\\}$，则 $\\complement_U A$ 的元素个数是：`, options: ["$7$", "$5$", "$6$", "$1$"], formula: "|\\complement_U A| = |U| - |A|", explain: "总数减 1。", steps: [`$7 - 1 = 6$。`] } };
+        const rem = (i % 6) + 1;
+        return qItem(3, `Let $U = \\{1,2,3,4,5,6,7\\}$ and $A = \\{${rem}\\}$. How many elements are in $\\complement_U A$?`, ["$7$", "$5$", "$1$", "$6$"], "|\\complement_U A| = |U| - |A|", "Complement removes elements of A.", [`$7 - 1 = 6$.`], `设 $U=\\{1,2,3,4,5,6,7\\}$，$A=\\{${rem}\\}$，求 $\\complement_U A$ 的元素个数。`, ["$7$", "$5$", "$1$", "$6$"], "补集定义。", [`$7 - 1 = 6$。`]);
       }
 
       case "inequalities": {
-        const a = step, b = step + 3;
-        if (v === 0) {
-          return { answer: 0, en: { q: `Solve $(x - ${a})(x - ${b}) < 0$.`, options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(${a}, \\infty)$`], formula: "(x-a)(x-b)<0 \\iff a<x<b", explain: "Between the roots for an upward parabola.", steps: [`Roots: $${a}, ${b}$.`, `Solution: $(${a}, ${b})$.`] }, zh: { q: `解不等式 $(x - ${a})(x - ${b}) < 0$。`, options: [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(${a}, \\infty)$`], formula: "(x-a)(x-b)<0 \\iff a<x<b", explain: "开口向上取两根之间。", steps: [`两根为 $${a}, ${b}$。`, `解集为 $(${a}, ${b})$。`] } };
+        const mode = i % 6;
+        const a = (i % 4) + 1, b = a + 2 + (i % 3);
+        if (mode === 0) {
+          return qItem(0, `Solve $x^2 - ${a+b}x + ${a*b} < 0$.`, [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(-${b}, -${a})$`], "(x-a)(x-b)<0", "Upward parabola is negative between roots.", [`Roots are $${a}$ and $${b}$.`], `解不等式 $x^2 - ${a+b}x + ${a*b} < 0$。`, [`$(${a}, ${b})$`, `$(-\\infty, ${a}) \\cup (${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(-${b}, -${a})$`], "开口向上取两根之间。", [`两根为 $${a}$ 与 $${b}$。`]);
         }
-        if (v === 1) {
-          return { answer: 1, en: { q: `Solve $x^2 - ${a+b}x + ${a*b} \\ge 0$.`, options: [`$[${a}, ${b}]$`, `$(-\\infty, ${a}] \\cup [${b}, +\\infty)$`, `$(${a}, ${b})$`, `$(-\\infty, ${b}]$`], formula: "(x-a)(x-b)\\ge 0 \\iff x\\le a \\text{ or } x\\ge b", explain: "Outside the roots including endpoints.", steps: [`Factor as $(x-${a})(x-${b})\\ge 0$.`, `Outside interval: $(-\\infty, ${a}] \\cup [${b}, +\\infty)$.`] }, zh: { q: `解不等式 $x^2 - ${a+b}x + ${a*b} \\ge 0$。`, options: [`$[${a}, ${b}]$`, `$(-\\infty, ${a}] \\cup [${b}, +\\infty)$`, `$(${a}, ${b})$`, `$(-\\infty, ${b}]$`], formula: "(x-a)(x-b)\\ge 0 \\iff x\\le a \\text{ or } x\\ge b", explain: "取两边含端点。", steps: [`因式分解为 $(x-${a})(x-${b})\\ge 0$。`, `解集为 $(-\\infty, ${a}] \\cup [${b}, +\\infty)$。`] } };
+        if (mode === 1) {
+          return qItem(1, `Solve $-x^2 + ${a+b}x - ${a*b} \\ge 0$.`, [`$(-\\infty, ${a}] \\cup [${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(${a}, ${b})$`, "$\\emptyset$"], "-(x-a)(x-b)\\ge 0", "Negative leading coefficient flips the sign.", [`Multiply by $-1$ to get $(x-${a})(x-${b})\\le 0$.`], `解不等式 $-x^2 + ${a+b}x - ${a*b} \\ge 0$。`, [`$(-\\infty, ${a}] \\cup [${b}, \\infty)$`, `$[${a}, ${b}]$`, `$(${a}, ${b})$`, "$\\emptyset$"], "二次项为负需变号。", [`得 $[${a}, ${b}]$。`]);
         }
-        if (v === 2) {
-          const k = step + 1;
-          return { answer: 2, en: { q: `For $x > 0$, find the minimum value of $x + \\frac{${k*k}}{x}$.`, options: [`$${k}$`, `$${k*k}$`, `$${2*k}$`, `$${4*k}$`], formula: "x + \\frac{k^2}{x} \\ge 2k", explain: "AM-GM at $x = k$.", steps: [`$2\\sqrt{${k*k}} = ${2*k}$.`] }, zh: { q: `当 $x > 0$ 时，求 $x + \\frac{${k*k}}{x}$ 的最小值。`, options: [`$${k}$`, `$${k*k}$`, `$${2*k}$`, `$${4*k}$`], formula: "x + \\frac{k^2}{x} \\ge 2k", explain: "均值不等式。", steps: [`$2\\sqrt{${k*k}} = ${2*k}$。`] } };
+        if (mode === 2) {
+          const c = (i % 4) + 2;
+          return qItem(2, `Solve $|x - ${a}| \\le ${c}$.`, [`$[-${c}, ${c}]$`, `$(${a-c}, ${a+c})$`, `$[${a-c}, ${a+c}]$`, `$(-\\infty, ${a-c}]$`], "-c \\le x-a \\le c", "Distance from a is at most c.", [`$${a-c} \\le x \\le ${a+c}$.`], `解不等式 $|x - ${a}| \\le ${c}$。`, [`$[-${c}, ${c}]$`, `$(${a-c}, ${a+c})$`, `$[${a-c}, ${a+c}]$`, `$(-\\infty, ${a-c}]$`], "绝对值不等式。", [`得 $[${a-c}, ${a+c}]$。`]);
         }
-        if (v === 3) {
-          return { answer: 0, en: { q: `Solve $\\frac{x - ${a}}{x + ${a}} \\le 0$.`, options: [`$(-${a}, ${a}]$`, `$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`], formula: "x + a \\ne 0", explain: "Exclude the denominator root $-a$; keep $a$.", steps: [`Denominator $\\ne 0 \\implies x \\ne -${a}$.`, `Result: $(-${a}, ${a}]$.`] }, zh: { q: `解分式不等式 $\\frac{x - ${a}}{x + ${a}} \\le 0$。`, options: [`$(-${a}, ${a}]$`, `$[-${a}, ${a}]$`, `$(-${a}, ${a})$`, `$(-\\infty, -${a}) \\cup [${a}, \\infty)$`], formula: "x + a \\ne 0", explain: "分母不能为 0。", steps: [`排除 $x=-${a}$，得 $(-${a}, ${a}]$。`] } };
+        if (mode === 3) {
+          return qItem(0, `Solve $\\frac{x - ${a}}{x + ${b}} > 0$.`, [`$(-\\infty, -${b}) \\cup (${a}, \\infty)$`, `$(-${b}, ${a})$`, `$[-${b}, ${a}]$`, `$(${a}, \\infty)$`], "(x-a)(x+b)>0", "Same sign condition.", [`Critical points are $-${b}$ and $${a}$.`], `解分式不等式 $\\frac{x - ${a}}{x + ${b}} > 0$。`, [`$(-\\infty, -${b}) \\cup (${a}, \\infty)$`, `$(-${b}, ${a})$`, `$[-${b}, ${a}]$`, `$(${a}, \\infty)$`], "分子分母同号。", [`分界点为 $-${b}$ 与 $${a}$。`]);
         }
-        const m = step + 2;
-        return { answer: 1, en: { q: `If $a > b$ and $c < 0$, which inequality is always true?`, options: [`$ac > bc$`, `$ac < bc$`, `$a + c < b + c$`, `$a - c < b - c$`], formula: "a > b,\\; c < 0 \\implies ac < bc", explain: "Multiplying by a negative number reverses the inequality.", steps: [`Test $a=3, b=2, c=-${m}$: $-${3*m} < -${2*m}$.`] }, zh: { q: `若 $a > b$ 且 $c < 0$，下列哪式一定成立？`, options: [`$ac > bc$`, `$ac < bc$`, `$a + c < b + c$`, `$a - c < b - c$`], formula: "a > b,\\; c < 0 \\implies ac < bc", explain: "乘负数改变不等号方向。", steps: [`代入 $a=3, b=2, c=-${m}$ 验证得 $ac < bc$。`] } };
+        if (mode === 4) {
+          const r = (i % 4) + 2;
+          return qItem(3, `For $x > 0$, find the minimum of $x + \\frac{${r*r}}{x}$.`, [`$${r}$`, `$${r*r}$`, `$${4*r}$`, `$${2*r}$`], "x + \\frac{r^2}{x} \\ge 2r", "AM-GM inequality.", [`$2\\sqrt{${r*r}} = ${2*r}$.`], `当 $x > 0$ 时，求 $x + \\frac{${r*r}}{x}$ 的最小值。`, [`$${r}$`, `$${r*r}$`, `$${4*r}$`, `$${2*r}$`], "均值不等式。", [`最小值为 $${2*r}$。`]);
+        }
+        const m = (i % 4) + 1;
+        const bound = m * m + 1;
+        return qItem(1, `For $x^2 - ${2*m}x + k > 0$ to hold for all $x \\in \\mathbb{R}$, require:`, [`$k < ${m*m}$`, `$k > ${m*m}$`, `$k \\ge ${m*m}$`, `$k > ${bound}$`], "\\Delta = b^2 - 4ac < 0", "Discriminant must be strictly negative.", [`$4(${m})^2 - 4k < 0 \\implies k > ${m*m}$.`], `对一切实数 $x$，$x^2 - ${2*m}x + k > 0$ 恒成立，需满足：`, [`$k < ${m*m}$`, `$k > ${m*m}$`, `$k \\ge ${m*m}$`, `$k > ${bound}$`], "判别式小于 0。", [`得 $k > ${m*m}$。`]);
       }
 
       case "func_props": {
-        const c = step;
-        if (v === 0) {
-          return { answer: 1, en: { q: `Find the domain of $f(x) = \\sqrt{x - ${c}}$.`, options: [`$(-\\infty, ${c}]$`, `$[${c}, +\\infty)$`, `$(${c}, +\\infty)$`, "$\\mathbb{R}$"], formula: "x - c \\ge 0", explain: "Radicand must be non-negative.", steps: [`$x \\ge ${c}$.`] }, zh: { q: `求 $f(x) = \\sqrt{x - ${c}}$ 的定义域。`, options: [`$(-\\infty, ${c}]$`, `$[${c}, +\\infty)$`, `$(${c}, +\\infty)$`, "$\\mathbb{R}$"], formula: "x - c \\ge 0", explain: "偶次根号下非负。", steps: [`$x \\ge ${c}$。`] } };
+        const mode = i % 5;
+        const c = (i % 5) + 1;
+        if (mode === 0) {
+          return qItem(1, `Find the domain of $f(x) = \\sqrt{${c+2} - x}$.`, [`$[${c+2}, +\\infty)$`, `$(-\\infty, ${c+2}]$`, `$(-\\infty, ${c+2})$`, "$\\mathbb{R}$"], "c - x \\ge 0", "Radicand must be non-negative.", [`$x \\le ${c+2}$.`], `求 $f(x)=\\sqrt{${c+2}-x}$ 的定义域。`, [`$[${c+2}, +\\infty)$`, `$(-\\infty, ${c+2}]$`, `$(-\\infty, ${c+2})$`, "$\\mathbb{R}$"], "偶次根号下非负。", [`$x \\le ${c+2}$。`]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: `Find the domain of $g(x) = \\frac{1}{x - ${c+1}}$.`, options: [`$(-\\infty, ${c+1}) \\cup (${c+1}, +\\infty)$`, `$[${c+1}, +\\infty)$`, "$\\mathbb{R}$", `$(${c+1}, +\\infty)$`], formula: "x - (c+1) \\ne 0", explain: "Denominator cannot be zero.", steps: [`Exclude $x = ${c+1}$.`] }, zh: { q: `求 $g(x) = \\frac{1}{x - ${c+1}}$ 的定义域。`, options: [`$(-\\infty, ${c+1}) \\cup (${c+1}, +\\infty)$`, `$[${c+1}, +\\infty)$`, "$\\mathbb{R}$", `$(${c+1}, +\\infty)$`], formula: "x - (c+1) \\ne 0", explain: "分母不为 0。", steps: [`排除 $x = ${c+1}$。`] } };
+        if (mode === 1) {
+          return qItem(0, `Find the domain of $g(x) = \\frac{1}{x - ${c}}$.`, [`$(-\\infty, ${c}) \\cup (${c}, +\\infty)$`, `$[${c}, +\\infty)$`, "$\\mathbb{R}$", `$(${c}, +\\infty)$`], "x - c \\ne 0", "Exclude zero denominator.", [`$x \\ne ${c}$.`], `求 $g(x)=\\frac{1}{x-${c}}$ 的定义域。`, [`$(-\\infty, ${c}) \\cup (${c}, +\\infty)$`, `$[${c}, +\\infty)$`, "$\\mathbb{R}$", `$(${c}, +\\infty)$`], "分母不为 0。", [`排除 $x = ${c}$。`]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: `Determine the parity of $f(x) = x^3 + ${c}x$.`, options: ["Even", "Neither", "Odd", "Constant"], formula: "f(-x) = -f(x)", explain: "Odd powers give odd parity.", steps: [`$f(-x) = -x^3 - ${c}x = -f(x)$.`] }, zh: { q: `判断 $f(x) = x^3 + ${c}x$ 的奇偶性。`, options: ["偶函数", "非奇非偶", "奇函数", "常函数"], formula: "f(-x) = -f(x)", explain: "奇次幂组合。", steps: [`满足 $f(-x) = -f(x)$。`] } };
+        if (mode === 2) {
+          return qItem(2, `Determine the parity of $f(x) = x^3 + ${c}x$.`, ["Even", "Neither", "Odd", "Constant"], "f(-x) = -f(x)", "Odd powers give odd parity.", [`$f(-x) = -f(x)$.`], `判断 $f(x)=x^3+${c}x$ 的奇偶性。`, ["偶函数", "非奇非偶", "奇函数", "常函数"], "奇次幂组合。", [`满足 $f(-x)=-f(x)$。`]);
         }
-        if (v === 3) {
-          const val = c * c + 1;
-          return { answer: 0, en: { q: `If $f(x)$ is even and $f(${c}) = ${val}$, find $f(-${c})$.`, options: [`$${val}$`, `$-${val}$`, "$0$", `$${c}$`], formula: "f(-x) = f(x)", explain: "Even functions are symmetric across the y-axis.", steps: [`$f(-${c}) = f(${c}) = ${val}$.`] }, zh: { q: `偶函数满足 $f(${c}) = ${val}$，求 $f(-${c})$。`, options: [`$${val}$`, `$-${val}$`, "$0$", `$${c}$`], formula: "f(-x) = f(x)", explain: "偶函数对称性。", steps: [`$f(-${c}) = ${val}$。`] } };
+        if (mode === 3) {
+          const val = c * c + 2;
+          return qItem(0, `If $f(x)$ is even and $f(${c}) = ${val}$, find $f(-${c})$.`, [`$${val}$`, `$-${val}$`, "$0$", `$${c}$`], "f(-x) = f(x)", "Symmetric across y-axis.", [`$f(-${c}) = ${val}$.`], `偶函数满足 $f(${c})=${val}$，求 $f(-${c})$。`, [`$${val}$`, `$-${val}$`, "$0$", `$${c}$`], "偶函数对称性。", [`得 $${val}$。`]);
         }
-        return { answer: 1, en: { q: `On $[1, +\\infty)$, is $f(x) = (x - ${c})^2 + 3$ increasing or decreasing?`, options: ["Decreasing", "Increasing", "Constant", "Periodic"], formula: "f'(x) = 2(x-c) > 0 \\text{ for } x > c", explain: "Right of the vertex, the parabola rises.", steps: [`Vertex is at $x = ${c}$; for $x \\ge 1$ with $c \\le 1$, it rises.`] }, zh: { q: `在 $[1, +\\infty)$ 上，$f(x) = (x - ${c})^2 + 3$ 的单调性为：`, options: ["单调递减", "单调递增", "常函数", "周期函数"], formula: "f'(x) = 2(x-c)", explain: "对称轴右侧递增。", steps: [`对称轴右侧函数值随 $x$ 增大而增大。`] } };
+        return qItem(1, `For $f(x) = \\frac{1}{x}$ on $(0, +\\infty)$, the function is:`, ["Increasing", "Decreasing", "Even", "Periodic"], "f'(x) = -\\frac{1}{x^2} < 0", "Reciprocal decreases on positive reals.", [`As $x$ increases, $1/x$ decreases.`], `函数 $f(x)=\\frac{1}{x}$ 在 $(0,+\\infty)$ 上：`, ["单调递增", "单调递减", "偶函数", "周期函数"], "反比例函数单调性。", [`在正半轴单调递减。`]);
       }
 
       case "elem_func": {
-        const p = 1 + (v % 4);
-        if (v === 0) {
-          return { answer: 1, en: { q: `Evaluate $\\log_2(${2**(p+1)})$.`, options: [`$${p}$`, `$${p+1}$`, `$${p+2}$`, `$${2*(p+1)}$`], formula: "\\log_a(a^k) = k", explain: "Rewrite as a power of 2.", steps: [`$\\log_2(2^{${p+1}}) = ${p+1}$.`] }, zh: { q: `计算 $\\log_2(${2**(p+1)})$。`, options: [`$${p}$`, `$${p+1}$`, `$${p+2}$`, `$${2*(p+1)}$`], formula: "\\log_a(a^k) = k", explain: "对数恒等式。", steps: [`结果为 $${p+1}$。`] } };
+        const mode = i % 5;
+        const p = (i % 4) + 2;
+        if (mode === 0) {
+          return qItem(1, `Evaluate $\\log_2(${2**p})$.`, [`$${p-1}$`, `$${p}$`, `$${p+1}$`, `$${2*p}$`], "\\log_a(a^p)=p", "Exponent identity.", [`$\\log_2(2^{${p}}) = ${p}$.`], `计算 $\\log_2(${2**p})$。`, [`$${p-1}$`, `$${p}$`, `$${p+1}$`, `$${2*p}$`], "对数恒等式。", [`结果为 $${p}$。`]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: `If $\\sin\\theta = \\frac{3}{5}$ and $\\theta \\in (0, \\frac{\\pi}{2})$, find $\\cos\\theta$.`, options: ["$\\frac{4}{5}$", "$-\\frac{4}{5}$", "$\\frac{3}{4}$", "$\\frac{5}{4}$"], formula: "\\cos^2\\theta = 1 - \\sin^2\\theta", explain: "Quadrant I cosine is positive.", steps: [`$\\cos\\theta = \\sqrt{1 - 9/25} = 4/5$.`] }, zh: { q: `若 $\\sin\\theta = \\frac{3}{5}$ 且 $\\theta \\in (0, \\frac{\\pi}{2})$，求 $\\cos\\theta$。`, options: ["$\\frac{4}{5}$", "$-\\frac{4}{5}$", "$\\frac{3}{4}$", "$\\frac{5}{4}$"], formula: "\\cos^2\\theta = 1 - \\sin^2\\theta", explain: "第一象限余弦为正。", steps: [`$\\cos\\theta = 4/5$。`] } };
+        if (mode === 1) {
+          return qItem(0, "If $\\sin\\theta = \\frac{3}{5}$ and $\\theta \\in (0, \\frac{\\pi}{2})$, find $\\cos\\theta$.", ["$\\frac{4}{5}$", "$-\\frac{4}{5}$", "$\\frac{3}{4}$", "$\\frac{5}{4}$"], "\\cos^2\\theta = 1 - \\sin^2\\theta", "Quadrant I cosine is positive.", ["$\\sqrt{1 - 9/25} = 4/5$."], "若 $\\sin\\theta=\\frac{3}{5}$ 且 $\\theta\\in(0,\\frac{\\pi}{2})$，求 $\\cos\\theta$。", ["$\\frac{4}{5}$", "$-\\frac{4}{5}$", "$\\frac{3}{4}$", "$\\frac{5}{4}$"], "第一象限余弦为正。", ["得 $4/5$。"]);
         }
-        if (v === 2) {
-          const w = step + 1;
-          return { answer: 2, en: { q: `Find the minimum positive period of $y = \\sin(${w}x)$.`, options: [`$${w}\\pi$`, `$\\frac{\\pi}{${w}}$`, `$\\frac{2\\pi}{${w}}$`, "$2\\pi$"], formula: "T = \\frac{2\\pi}{|\\omega|}", explain: "Divide $2\\pi$ by $\\omega$.", steps: [`$T = \\frac{2\\pi}{${w}}$.`] }, zh: { q: `求 $y = \\sin(${w}x)$ 的最小正周期。`, options: [`$${w}\\pi$`, `$\\frac{\\pi}{${w}}$`, `$\\frac{2\\pi}{${w}}$`, "$2\\pi$"], formula: "T = \\frac{2\\pi}{|\\omega|}", explain: "周期公式。", steps: [`$T = \\frac{2\\pi}{${w}}$。`] } };
+        if (mode === 2) {
+          return qItem(2, `Find the minimum positive period of $y = \\sin(${p}x)$.`, [`$${p}\\pi$`, `$\\frac{\\pi}{${p}}$`, `$\\frac{2\\pi}{${p}}$`, "$2\\pi$"], "T = \\frac{2\\pi}{|\\omega|}", "Divide $2\\pi$ by $\\omega$.", [`$T = \\frac{2\\pi}{${p}}$.`], `求 $y=\\sin(${p}x)$ 的最小正周期。`, [`$${p}\\pi$`, `$\\frac{\\pi}{${p}}$`, `$\\frac{2\\pi}{${p}}$`, "$2\\pi$"], "周期公式。", [`$T=\\frac{2\\pi}{${p}}$。`]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: `Evaluate $2^{-${p}} \\cdot 2^{${p+3}}$.`, options: ["$2$", "$8$", "$4$", "$16$"], formula: "a^m a^n = a^{m+n}", explain: "Add the exponents.", steps: [`$2^{-${p}+${p+3}} = 2^3 = 8$.`] }, zh: { q: `计算 $2^{-${p}} \\cdot 2^{${p+3}}$。`, options: ["$2$", "$8$", "$4$", "$16$"], formula: "a^m a^n = a^{m+n}", explain: "同底数幂相乘指数相加。", steps: [`$2^3 = 8$。`] } };
+        if (mode === 3) {
+          return qItem(1, `Solve $2^{x-1} = ${2**(p+1)}$.`, [`$${p}$`, `$${p+2}$`, `$${p+1}$`, `$${2*p}$`], "2^{x-1} = 2^k", "Equate exponents.", [`$x - 1 = ${p+1} \\implies x = ${p+2}$.`], `解方程 $2^{x-1}=${2**(p+1)}$。`, [`$${p}$`, `$${p+2}$`, `$${p+1}$`, `$${2*p}$`], "同底数幂。", [`$x=${p+2}$。`]);
         }
-        return { answer: 0, en: { q: `Evaluate $\\tan(\\frac{\\pi}{4})$.`, options: ["$1$", "$0$", "$\\sqrt{3}$", "$\\frac{\\sqrt{2}}{2}$"], formula: "\\tan(\\frac{\\pi}{4}) = 1", explain: "Sine and cosine are equal at $\\pi/4$.", steps: [`$\\frac{\\sin(\\pi/4)}{\\cos(\\pi/4)} = 1$.`] }, zh: { q: `计算 $\\tan(\\frac{\\pi}{4})$。`, options: ["$1$", "$0$", "$\\sqrt{3}$", "$\\frac{\\sqrt{2}}{2}$"], formula: "\\tan(\\frac{\\pi}{4}) = 1", explain: "特殊角三角函数值。", steps: [`结果为 $1$。`] } };
+        return qItem(0, "Evaluate $\\log_3 27 - \\log_3 3$.", ["$2$", "$3$", "$1$", "$9$"], "\\log_a(M/N)=\\log_a M-\\log_a N", "Quotient rule.", ["$3 - 1 = 2$."], "计算 $\\log_3 27 - \\log_3 3$。", ["$2$", "$3$", "$1$", "$9$"], "对数减法。", ["$3-1=2$。"]);
       }
 
       case "sequences": {
-        const a1 = step, d = 2;
-        if (v === 0) {
-          const a6 = a1 + 5 * d;
-          return { answer: 1, en: { q: `Arithmetic sequence: $a_1 = ${a1}$, $d = ${d}$. Find $a_6$.`, options: [`$${a6-2}$`, `$${a6}$`, `$${a6+2}$`, `$${a1*6}$`], formula: "a_n = a_1 + (n-1)d", explain: "Plug in $n = 6$.", steps: [`$${a1} + 5(2) = ${a6}$.`] }, zh: { q: `等差数列 $a_1 = ${a1}$，$d = ${d}$，求 $a_6$。`, options: [`$${a6-2}$`, `$${a6}$`, `$${a6+2}$`, `$${a1*6}$`], formula: "a_n = a_1 + (n-1)d", explain: "通项公式。", steps: [`$a_6 = ${a6}$。`] } };
+        const mode = i % 5;
+        const a1 = (i % 4) + 1, d = (i % 3) + 2;
+        if (mode === 0) {
+          const n = 4 + (i % 4);
+          const an = a1 + (n - 1) * d;
+          return qItem(1, `Arithmetic sequence: $a_1=${a1}$, $d=${d}$. Find $a_${n}$.`, [`$${an-d}$`, `$${an}$`, `$${an+d}$`, `$${a1*n}$`], "a_n = a_1 + (n-1)d", "General term.", [`$${a1} + ${n-1}(${d}) = ${an}$.`], `等差数列 $a_1=${a1}$，$d=${d}$，求 $a_${n}$。`, [`$${an-d}$`, `$${an}$`, `$${an+d}$`, `$${a1*n}$`], "通项公式。", [`$a_${n}=${an}$。`]);
         }
-        if (v === 1) {
+        if (mode === 1) {
           const s5 = 5 * a1 + 10 * d;
-          return { answer: 0, en: { q: `Arithmetic sequence: $a_1 = ${a1}$, $d = ${d}$. Find $S_5$.`, options: [`$${s5}$`, `$${s5+2}$`, `$${5*a1}$`, `$${10*d}$`], formula: "S_n = na_1 + \\frac{n(n-1)}{2}d", explain: "Sum of first 5 terms.", steps: [`$5(${a1}) + 10(2) = ${s5}$.`] }, zh: { q: `等差数列 $a_1 = ${a1}$，$d = ${d}$，求 $S_5$。`, options: [`$${s5}$`, `$${s5+2}$`, `$${5*a1}$`, `$${10*d}$`], formula: "S_n = na_1 + \\frac{n(n-1)}{2}d", explain: "前 5 项和。", steps: [`$S_5 = ${s5}$。`] } };
+          return qItem(0, `Arithmetic sequence: $a_1=${a1}$, $d=${d}$. Find $S_5$.`, [`$${s5}$`, `$${s5+d}$`, `$${5*a1}$`, `$${10*d}$`], "S_n = na_1 + \\frac{n(n-1)}{2}d", "Sum of first 5 terms.", [`$5(${a1}) + 10(${d}) = ${s5}$.`], `等差数列 $a_1=${a1}$，$d=${d}$，求 $S_5$。`, [`$${s5}$`, `$${s5+d}$`, `$${5*a1}$`, `$${10*d}$`], "前 5 项和。", [`$S_5=${s5}$。`]);
         }
-        if (v === 2) {
-          const a4 = a1 * 8;
-          return { answer: 2, en: { q: `Geometric sequence: $a_1 = ${a1}$, $q = 2$. Find $a_4$.`, options: [`$${a1*4}$`, `$${a1*16}$`, `$${a4}$`, `$${a1*2}$`], formula: "a_n = a_1 q^{n-1}", explain: "Multiply by $2^3 = 8$.", steps: [`$${a1} \\times 8 = ${a4}$.`] }, zh: { q: `等比数列 $a_1 = ${a1}$，$q = 2$，求 $a_4$。`, options: [`$${a1*4}$`, `$${a1*16}$`, `$${a4}$`, `$${a1*2}$`], formula: "a_n = a_1 q^{n-1}", explain: "等比通项。", steps: [`$a_4 = ${a4}$。`] } };
+        if (mode === 2) {
+          const q = 2;
+          const a4 = a1 * (q ** 3);
+          return qItem(2, `Geometric sequence: $a_1=${a1}$, $q=2$. Find $a_4$.`, [`$${a1*4}$`, `$${a1*16}$`, `$${a4}$`, `$${a1*2}$`], "a_n = a_1 q^{n-1}", "Multiply by $2^3$.", [`$${a1}\\times 8 = ${a4}$.`], `等比数列 $a_1=${a1}$，$q=2$，求 $a_4$。`, [`$${a1*4}$`, `$${a1*16}$`, `$${a4}$`, `$${a1*2}$`], "等比通项。", [`$a_4=${a4}$。`]);
         }
-        if (v === 3) {
+        if (mode === 3) {
           const s3 = a1 * 7;
-          return { answer: 1, en: { q: `Geometric sequence: $a_1 = ${a1}$, $q = 2$. Find $S_3$.`, options: [`$${a1*3}$`, `$${s3}$`, `$${a1*8}$`, `$${a1*15}$`], formula: "S_n = \\frac{a_1(q^n - 1)}{q - 1}", explain: "Sum of first 3 terms.", steps: [`$${a1}(1 + 2 + 4) = ${s3}$.`] }, zh: { q: `等比数列 $a_1 = ${a1}$，$q = 2$，求 $S_3$。`, options: [`$${a1*3}$`, `$${s3}$`, `$${a1*8}$`, `$${a1*15}$`], formula: "S_n = \\frac{a_1(q^n - 1)}{q - 1}", explain: "前 3 项和。", steps: [`$S_3 = ${s3}$。`] } };
+          return qItem(1, `Geometric sequence: $a_1=${a1}$, $q=2$. Find $S_3$.`, [`$${a1*3}$`, `$${s3}$`, `$${a1*8}$`, `$${a1*15}$`], "S_n = \\frac{a_1(q^n-1)}{q-1}", "Sum of first 3 terms.", [`$${a1}(1+2+4) = ${s3}$.`], `等比数列 $a_1=${a1}$，$q=2$，求 $S_3$。`, [`$${a1*3}$`, `$${s3}$`, `$${a1*8}$`, `$${a1*15}$`], "前 3 项和。", [`$S_3=${s3}$。`]);
         }
         const mid = a1 + 3 * d;
-        return { answer: 0, en: { q: `Arithmetic sequence: $a_1 = ${a1}$, $d = ${d}$. What is the arithmetic mean of $a_2$ and $a_6$?`, options: [`$${mid}$`, `$${mid-2}$`, `$${mid+2}$`, `$${2*mid}$`], formula: "a_2 + a_6 = 2a_4", explain: "Indices 2 and 6 average to 4.", steps: [`$\\frac{a_2 + a_6}{2} = a_4 = ${mid}$.`] }, zh: { q: `等差数列 $a_1 = ${a1}$，$d = ${d}$，求 $a_2$ 与 $a_6$ 的等差中项。`, options: [`$${mid}$`, `$${mid-2}$`, `$${mid+2}$`, `$${2*mid}$`], formula: "a_2 + a_6 = 2a_4", explain: "下标和相等。", steps: [`等于 $a_4 = ${mid}$。`] } };
+        return qItem(0, `Arithmetic sequence: $a_1=${a1}$, $d=${d}$. Find the arithmetic mean of $a_2$ and $a_6$.`, [`$${mid}$`, `$${mid-d}$`, `$${mid+d}$`, `$${2*mid}$`], "\\frac{a_2+a_6}{2} = a_4", "Equal index sum.", [`$a_4 = ${mid}$.`], `等差数列 $a_1=${a1}$，$d=${d}$，求 $a_2$ 与 $a_6$ 的等差中项。`, [`$${mid}$`, `$${mid-d}$`, `$${mid+d}$`, `$${2*mid}$`], "等差中项。", [`等于 $a_4=${mid}$。`]);
       }
 
       case "calculus": {
-        const a = step + 1, x0 = 1 + (v % 3);
-        if (v === 0) {
+        const mode = i % 5;
+        const a = (i % 4) + 2, x0 = (i % 3) + 1;
+        if (mode === 0) {
           const val = 2 * a * x0 + 3;
-          return { answer: 1, en: { q: `Let $f(x) = ${a}x^2 + 3x$. Find $f'(${x0})$.`, options: [`$${val-3}$`, `$${val}$`, `$${a*x0}$`, `$${2*a}$`], formula: "(ax^2+bx)' = 2ax+b", explain: "Differentiate then substitute.", steps: [`$f'(x) = ${2*a}x + 3$, so $f'(${x0}) = ${val}$.`] }, zh: { q: `设 $f(x) = ${a}x^2 + 3x$，求 $f'(${x0})$。`, options: [`$${val-3}$`, `$${val}$`, `$${a*x0}$`, `$${2*a}$`], formula: "(ax^2+bx)' = 2ax+b", explain: "求导后代入。", steps: [`$f'(${x0}) = ${val}$。`] } };
+          return qItem(1, `Let $f(x) = ${a}x^2 + 3x$. Find $f'(${x0})$.`, [`$${val-3}$`, `$${val}$`, `$${a*x0}$`, `$${2*a}$`], "(ax^2+bx)' = 2ax+b", "Differentiate then substitute.", [`$f'(${x0}) = ${val}$.`], `设 $f(x)=${a}x^2+3x$，求 $f'(${x0})$。`, [`$${val-3}$`, `$${val}$`, `$${a*x0}$`, `$${2*a}$`], "求导后代入。", [`得 $${val}$。`]);
         }
-        if (v === 1) {
+        if (mode === 1) {
           const m = 3 * x0 * x0;
-          return { answer: 0, en: { q: `Find the tangent slope of $y = x^3$ at $x = ${x0}$.`, options: [`$${m}$`, `$${x0*x0}$`, `$${x0**3}$`, `$${2*x0}$`], formula: "k = y'(x_0)", explain: "Derivative at $x_0$.", steps: [`$3(${x0})^2 = ${m}$.`] }, zh: { q: `求 $y = x^3$ 在 $x = ${x0}$ 处的切线斜率。`, options: [`$${m}$`, `$${x0*x0}$`, `$${x0**3}$`, `$${2*x0}$`], formula: "k = y'(x_0)", explain: "导数即斜率。", steps: [`$k = ${m}$。`] } };
+          return qItem(0, `Find the tangent slope of $y = x^3$ at $x = ${x0}$.`, [`$${m}$`, `$${x0*x0}$`, `$${x0**3}$`, `$${2*x0}$`], "k = y'(x_0)", "Derivative at $x_0$.", [`$3(${x0})^2 = ${m}$.`], `求 $y=x^3$ 在 $x=${x0}$ 处的切线斜率。`, [`$${m}$`, `$${x0*x0}$`, `$${x0**3}$`, `$${2*x0}$`], "导数即斜率。", [`$k=${m}$。`]);
         }
-        if (v === 2) {
+        if (mode === 2) {
           const area = a * a;
-          return { answer: 2, en: { q: `Evaluate $\\int_0^{${a}} 2x\\,dx$.`, options: [`$${a}$`, `$${2*a}$`, `$${area}$`, `$${area+1}$`], formula: "\\int_0^a 2x\\,dx = a^2", explain: "Fundamental theorem of calculus.", steps: [`$[x^2]_0^{${a}} = ${area}$.`] }, zh: { q: `计算 $\\int_0^{${a}} 2x\\,dx$。`, options: [`$${a}$`, `$${2*a}$`, `$${area}$`, `$${area+1}$`], formula: "\\int_0^a 2x\\,dx = a^2", explain: "定积分计算。", steps: [`结果为 $${area}$。`] } };
+          return qItem(2, `Evaluate $\\int_0^{${a}} 2x\\,dx$.`, [`$${a}$`, `$${2*a}$`, `$${area}$`, `$${area+1}$`], "\\int_0^a 2x\\,dx = a^2", "Fundamental theorem of calculus.", [`$[x^2]_0^{${a}} = ${area}$.`], `计算 $\\int_0^{${a}} 2x\\,dx$。`, [`$${a}$`, `$${2*a}$`, `$${area}$`, `$${area+1}$`], "定积分计算。", [`结果为 $${area}$。`]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: `Find the derivative of $f(x) = e^{2x}$.`, options: ["$e^{2x}$", "$2e^{2x}$", "$2x e^{2x-1}$", "$\\frac{1}{2}e^{2x}$"], formula: "(e^{kx})' = k e^{kx}", explain: "Chain rule multiplies by 2.", steps: [`$f'(x) = 2e^{2x}$.`] }, zh: { q: `求 $f(x) = e^{2x}$ 的导数。`, options: ["$e^{2x}$", "$2e^{2x}$", "$2x e^{2x-1}$", "$\\frac{1}{2}e^{2x}$"], formula: "(e^{kx})' = k e^{kx}", explain: "复合函数求导。", steps: [`$f'(x) = 2e^{2x}$。`] } };
+        if (mode === 3) {
+          return qItem(1, `Find the derivative of $f(x) = e^{${a}x}$.`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "(e^{kx})'=ke^{kx}", "Chain rule.", [`$f'(x) = ${a}e^{${a}x}$.`], `求 $f(x)=e^{${a}x}$ 的导数。`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "复合函数求导。", [`得 $${a}e^{${a}x}$。`]);
         }
-        return { answer: 0, en: { q: `Find the derivative of $f(x) = \\sin x$.`, options: ["$\\cos x$", "$-\\cos x$", "$\\sin x$", "$-\\sin x$"], formula: "(\\sin x)' = \\cos x", explain: "Standard derivative table.", steps: [`$(\\sin x)' = \\cos x$.`] }, zh: { q: `求 $f(x) = \\sin x$ 的导数。`, options: ["$\\cos x$", "$-\\cos x$", "$\\sin x$", "$-\\sin x$"], formula: "(\\sin x)' = \\cos x", explain: "基本求导公式。", steps: [`结果为 $\\cos x$。`] } };
+        return qItem(0, "Find the derivative of $f(x) = \\cos x$.", ["$-\\sin x$", "$\\sin x$", "$-\\cos x$", "$\\cos x$"], "(\\cos x)' = -\\sin x", "Standard derivative.", ["Derivative of cosine is negative sine."], "求 $f(x)=\\cos x$ 的导数。", ["$-\\sin x$", "$\\sin x$", "$-\\cos x$", "$\\cos x$"], "基本求导公式。", ["结果为 $-\\sin x$。"]);
       }
 
       case "analytic_geo": {
-        const r = step + 1;
-        if (v === 0) {
-          return { answer: 1, en: { q: `What is the radius of $x^2 + y^2 = ${r*r}$?`, options: [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], formula: "x^2+y^2=r^2", explain: "Square root of RHS.", steps: [`$r = ${r}$.`] }, zh: { q: `圆 $x^2 + y^2 = ${r*r}$ 的半径是？`, options: [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], formula: "x^2+y^2=r^2", explain: "开方得半径。", steps: [`$r = ${r}$。`] } };
+        const mode = i % 5;
+        const r = (i % 4) + 2;
+        if (mode === 0) {
+          return qItem(1, `What is the radius of $x^2 + y^2 = ${r*r}$?`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "x^2+y^2=r^2", "Square root of RHS.", [`$r = ${r}$.`], `圆 $x^2+y^2=${r*r}$ 的半径是？`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "开方得半径。", [`$r=${r}$。`]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: `Distance from $(0,0)$ to $3x + 4y - ${5*r} = 0$.`, options: [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], formula: "d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}", explain: "Divide by 5.", steps: [`$\\frac{${5*r}}{5} = ${r}$.`] }, zh: { q: `原点到直线 $3x + 4y - ${5*r} = 0$ 的距离。`, options: [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], formula: "d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}", explain: "点线距离。", steps: [`$d = ${r}$。`] } };
+        if (mode === 1) {
+          return qItem(0, `Distance from $(0,0)$ to $3x + 4y - ${5*r} = 0$.`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}", "Divide by 5.", [`$\\frac{${5*r}}{5} = ${r}$.`], `原点到直线 $3x+4y-${5*r}=0$ 的距离。`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "点线距离。", [`$d=${r}$。`]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: `Eccentricity of $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$.`, options: ["$\\frac{4}{5}$", "$\\frac{5}{4}$", "$\\frac{3}{5}$", "$\\frac{5}{3}$"], formula: "e = \\frac{\\sqrt{a^2-b^2}}{a}", explain: "$c = 3, a = 5$.", steps: [`$e = 3/5$.`] }, zh: { q: `椭圆 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$ 的离心率。`, options: ["$\\frac{4}{5}$", "$\\frac{5}{4}$", "$\\frac{3}{5}$", "$\\frac{5}{3}$"], formula: "e = \\frac{\\sqrt{a^2-b^2}}{a}", explain: "$c=3, a=5$。", steps: [`$e = 3/5$。`] } };
+        if (mode === 2) {
+          return qItem(2, "Eccentricity of $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$.", ["$\\frac{4}{5}$", "$\\frac{5}{4}$", "$\\frac{3}{5}$", "$\\frac{5}{3}$"], "e = \\frac{\\sqrt{a^2-b^2}}{a}", "$c=3, a=5$.", ["$e = 3/5$."], "椭圆 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 的离心率。", ["$\\frac{4}{5}$", "$\\frac{5}{4}$", "$\\frac{3}{5}$", "$\\frac{5}{3}$"], "$c=3, a=5$。", ["得 $3/5$。"]);
         }
-        if (v === 3) {
-          const p = step + 1;
-          return { answer: 1, en: { q: `Find the focus of the parabola $y^2 = ${4*p}x$.`, options: [`$(0, ${p})$`, `$(${p}, 0)$`, `$(-${p}, 0)$`, `$(${2*p}, 0)$`], formula: "y^2 = 2px \\implies F(\\frac{p}{2}, 0)", explain: "Here $2p = 4\\cdot ${p}$, so $p/2 = ${p}$.", steps: [`Focus is $(${p}, 0)$.`] }, zh: { q: `求抛物线 $y^2 = ${4*p}x$ 的焦点坐标。`, options: [`$(0, ${p})$`, `$(${p}, 0)$`, `$(-${p}, 0)$`, `$(${2*p}, 0)$`], formula: "y^2 = 2px \\implies F(\\frac{p}{2}, 0)", explain: "开口向右焦点在 x 轴正半轴。", steps: [`焦点为 $(${p}, 0)$。`] } };
+        if (mode === 3) {
+          return qItem(1, `Find the focus of the parabola $y^2 = ${4*r}x$.`, [`$(0, ${r})$`, `$(${r}, 0)$`, `$(-${r}, 0)$`, `$(${2*r}, 0)$`], "y^2 = 2px \\implies F(\\frac{p}{2}, 0)", "Focus lies on positive x-axis.", [`Focus is $(${r}, 0)$.`], `求抛物线 $y^2=${4*r}x$ 的焦点坐标。`, [`$(0, ${r})$`, `$(${r}, 0)$`, `$(-${r}, 0)$`, `$(${2*r}, 0)$`], "焦点在正半轴。", [`焦点为 $(${r},0)$。`]);
         }
-        return { answer: 0, en: { q: `Slope of the line $2x - y + ${r} = 0$?`, options: ["$2$", "$-2$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$"], formula: "y = kx + b", explain: "Rewrite as $y = 2x + ${r}$.", steps: [`Slope is $2$.`] }, zh: { q: `直线 $2x - y + ${r} = 0$ 的斜率是？`, options: ["$2$", "$-2$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$"], formula: "y = kx + b", explain: "化为斜截式。", steps: [`斜率为 $2$。`] } };
+        return qItem(1, `Slope of a line perpendicular to $y = ${r}x + 1$?`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "m_1 m_2 = -1", "Negative reciprocal.", [`$m_2 = -1/${r}$.`], `与直线 $y=${r}x+1$ 垂直的直线斜率是？`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "垂直斜率关系。", [`得 $-1/${r}$。`]);
       }
 
       case "vectors_complex": {
-        const a = step, b = 1 + (v % 3);
-        if (v === 0) {
+        const mode = i % 5;
+        const a = (i % 4) + 1, b = (i % 3) + 1;
+        if (mode === 0) {
           const dot = 2 * a - b;
-          return { answer: 1, en: { q: `If $\\vec{u}=(${a},${b})$ and $\\vec{v}=(2,-1)$, find $\\vec{u}\\cdot\\vec{v}$.`, options: [`$${dot+2}$`, `$${dot}$`, `$${dot-2}$`, "$0$"], formula: "x_1x_2+y_1y_2", explain: "Dot product.", steps: [`$2(${a}) - ${b} = ${dot}$.`] }, zh: { q: `若 $\\vec{u}=(${a},${b})$，$\\vec{v}=(2,-1)$，求 $\\vec{u}\\cdot\\vec{v}$。`, options: [`$${dot+2}$`, `$${dot}$`, `$${dot-2}$`, "$0$"], formula: "x_1x_2+y_1y_2", explain: "数量积。", steps: [`结果为 $${dot}$。`] } };
+          return qItem(1, `If $\\vec{u}=(${a},${b})$ and $\\vec{v}=(2,-1)$, find $\\vec{u}\\cdot\\vec{v}$.`, [`$${dot+2}$`, `$${dot}$`, `$${dot-2}$`, "$0$"], "x_1x_2+y_1y_2", "Dot product.", [`$2(${a}) - ${b} = ${dot}$.`], `若 $\\vec{u}=(${a},${b})$，$\\vec{v}=(2,-1)$，求 $\\vec{u}\\cdot\\vec{v}$。`, [`$${dot+2}$`, `$${dot}$`, `$${dot-2}$`, "$0$"], "数量积。", [`结果为 $${dot}$。`]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: `Find $|3 + 4i|$.`, options: ["$5$", "$7$", "$1$", "$12$"], formula: "\\sqrt{a^2+b^2}", explain: "3-4-5 modulus.", steps: [`$\\sqrt{9+16} = 5$.`] }, zh: { q: `求 $|3 + 4i|$。`, options: ["$5$", "$7$", "$1$", "$12$"], formula: "\\sqrt{a^2+b^2}", explain: "复数模长。", steps: [`$|3+4i| = 5$。`] } };
+        if (mode === 1) {
+          return qItem(0, "Find $|3 + 4i|$.", ["$5$", "$7$", "$1$", "$12$"], "\\sqrt{a^2+b^2}", "3-4-5 triangle.", ["$\\sqrt{9+16}=5$."], "求 $|3+4i|$。", ["$5$", "$7$", "$1$", "$12$"], "复数模长。", ["得 $5$。"]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: `Simplify $\\frac{1+i}{1-i}$.`, options: ["$1$", "$-i$", "$i$", "$-1$"], formula: "\\frac{(1+i)^2}{2} = i", explain: "Multiply by conjugate.", steps: [`$\\frac{2i}{2} = i$.`] }, zh: { q: `化简 $\\frac{1+i}{1-i}$。`, options: ["$1$", "$-i$", "$i$", "$-1$"], formula: "\\frac{(1+i)^2}{2} = i", explain: "共轭化简。", steps: [`得 $i$。`] } };
+        if (mode === 2) {
+          return qItem(2, "Simplify $\\frac{1+i}{1-i}$.", ["$1$", "$-i$", "$i$", "$-1$"], "\\frac{(1+i)^2}{2}=i", "Multiply by conjugate.", ["$\\frac{2i}{2}=i$."], "化简 $\\frac{1+i}{1-i}$。", ["$1$", "$-i$", "$i$", "$-1$"], "共轭化简。", ["得 $i$。"]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: `What is the conjugate of $z = ${a} - 2i$?`, options: [`$${a} - 2i$`, `$${a} + 2i$`, `$-${a} + 2i$`, `$2 - ${a}i$`], formula: "\\bar{a+bi} = a-bi", explain: "Flip the sign of the imaginary part.", steps: [`$\\bar{z} = ${a} + 2i$.`] }, zh: { q: `复数 $z = ${a} - 2i$ 的共轭复数是？`, options: [`$${a} - 2i$`, `$${a} + 2i$`, `$-${a} + 2i$`, `$2 - ${a}i$`], formula: "\\bar{a+bi} = a-bi", explain: "虚部取相反数。", steps: [`$\\bar{z} = ${a} + 2i$。`] } };
+        if (mode === 3) {
+          return qItem(1, `Conjugate of $z = ${a} - ${b}i$?`, [`$${a}-${b}i$`, `$${a}+${b}i$`, `$-${a}+${b}i$`, `$${b}-${a}i$`], "\\overline{a+bi}=a-bi", "Negate imaginary part.", [`$\\bar{z} = ${a} + ${b}i$.`], `复数 $z=${a}-${b}i$ 的共轭复数是？`, [`$${a}-${b}i$`, `$${a}+${b}i$`, `$-${a}+${b}i$`, `$${b}-${a}i$`], "虚部取反。", [`得 $${a}+${b}i$。`]);
         }
-        return { answer: 0, en: { q: `Evaluate $i^4$.`, options: ["$1$", "$-1$", "$i$", "$-i$"], formula: "i^2 = -1 \\implies i^4 = 1", explain: "Powers of $i$ cycle every 4.", steps: [`$(i^2)^2 = (-1)^2 = 1$.`] }, zh: { q: `计算 $i^4$。`, options: ["$1$", "$-1$", "$i$", "$-i$"], formula: "i^2 = -1 \\implies i^4 = 1", explain: "虚数单位周期性。", steps: [`结果为 $1$。`] } };
+        return qItem(0, "Evaluate $i^4$.", ["$1$", "$-1$", "$i$", "$-i$"], "i^2=-1 \\implies i^4=1", "Cycle of 4.", ["$(-1)^2 = 1$."], "计算 $i^4$。", ["$1$", "$-1$", "$i$", "$-i$"], "虚数单位周期。", ["结果为 $1$。"]);
       }
 
       case "solid_geo": {
-        const s = step + 1;
-        if (v === 0) {
-          return { answer: 1, en: { q: `Volume of a cube with edge $${s}$?`, options: [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], formula: "V = s^3", explain: "Cube the edge.", steps: [`$${s}^3 = ${s**3}$.`] }, zh: { q: `棱长为 $${s}$ 的正方体体积是？`, options: [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], formula: "V = s^3", explain: "体积公式。", steps: [`$V = ${s**3}$。`] } };
+        const mode = i % 5;
+        const s = (i % 4) + 2;
+        if (mode === 0) {
+          return qItem(1, `Volume of a cube with edge $${s}$?`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "V=s^3", "Cube edge length.", [`$${s}^3 = ${s**3}$.`], `棱长为 $${s}$ 的正方体体积是？`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "体积公式。", [`$V=${s**3}$。`]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: `Distance from $(0,0,0)$ to $(1,2,2)$.`, options: ["$3$", "$5$", "$9$", "$\\sqrt{5}$"], formula: "\\sqrt{x^2+y^2+z^2}", explain: "3D distance.", steps: [`$\\sqrt{1+4+4} = 3$.`] }, zh: { q: `空间点 $(0,0,0)$ 到 $(1,2,2)$ 的距离。`, options: ["$3$", "$5$", "$9$", "$\\sqrt{5}$"], formula: "\\sqrt{x^2+y^2+z^2}", explain: "空间距离。", steps: [`距离为 $3$。`] } };
+        if (mode === 1) {
+          return qItem(0, "Distance from $(0,0,0)$ to $(1,2,2)$.", ["$3$", "$5$", "$9$", "$\\sqrt{5}$"], "\\sqrt{x^2+y^2+z^2}", "3D distance.", ["$\\sqrt{1+4+4}=3$."], "空间点 $(0,0,0)$ 到 $(1,2,2)$ 的距离。", ["$3$", "$5$", "$9$", "$\\sqrt{5}$"], "空间距离。", ["距离为 $3$。"]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: `Surface area of a sphere with radius $${s}$?`, options: [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], formula: "S = 4\\pi r^2", explain: "Sphere area.", steps: [`$4\\pi(${s})^2 = ${4*s*s}\\pi$.`] }, zh: { q: `半径为 $${s}$ 的球表面积是？`, options: [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], formula: "S = 4\\pi r^2", explain: "球面积公式。", steps: [`$S = ${4*s*s}\\pi$。`] } };
+        if (mode === 2) {
+          return qItem(2, `Surface area of a sphere with radius $${s}$?`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "S=4\\pi r^2", "Sphere surface area.", [`$4\\pi(${s})^2 = ${4*s*s}\\pi$.`], `半径为 $${s}$ 的球表面积是？`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "球面积公式。", [`$S=${4*s*s}\\pi$。`]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: `Total surface area of a cube with edge $${s}$?`, options: [`$${s**3}$`, `$${6*s*s}$`, `$${4*s*s}$`, `$${12*s}$`], formula: "S = 6s^2", explain: "Six congruent square faces.", steps: [`$6(${s})^2 = ${6*s*s}$.`] }, zh: { q: `棱长为 $${s}$ 的正方体表面积是？`, options: [`$${s**3}$`, `$${6*s*s}$`, `$${4*s*s}$`, `$${12*s}$`], formula: "S = 6s^2", explain: "6 个面。", steps: [`$S = ${6*s*s}$。`] } };
+        if (mode === 3) {
+          return qItem(1, `Volume of a cone with base area $9\\pi$ and height $${s}$?`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "V=\\frac{1}{3}Sh", "One-third of prism.", [`$\\frac{1}{3}(9\\pi)(${s}) = ${3*s}\\pi$.`], `底面积 $9\\pi$、高 $${s}$ 的圆锥体积是？`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "锥体体积。", [`$V=${3*s}\\pi$。`]);
         }
-        return { answer: 0, en: { q: `Volume of a cylinder with base area $\\pi$ and height $${s}$?`, options: [`$${s}\\pi$`, `$\\frac{1}{3}${s}\\pi$`, `$2${s}\\pi$`, "$\\pi$"], formula: "V = Sh", explain: "Base area times height.", steps: [`$V = \\pi \\cdot ${s} = ${s}\\pi$.`] }, zh: { q: `底面积为 $\\pi$、高为 $${s}$ 的圆柱体积是？`, options: [`$${s}\\pi$`, `$\\frac{1}{3}${s}\\pi$`, `$2${s}\\pi$`, "$\\pi$"], formula: "V = Sh", explain: "底面积乘高。", steps: [`$V = ${s}\\pi$。`] } };
+        return qItem(0, "Midpoint of $(2, 4, 6)$ and $(4, 0, 2)$?", ["$(3, 2, 4)$", "$(6, 4, 8)$", "$(1, 2, 2)$", "$(2, 2, 4)$"], "(\\frac{x_1+x_2}{2},\\dots)", "Average coordinates.", ["$(3, 2, 4)$."], "$(2,4,6)$ 与 $(4,0,2)$ 的中点是？", ["$(3, 2, 4)$", "$(6, 4, 8)$", "$(1, 2, 2)$", "$(2, 2, 4)$"], "中点公式。", ["得 $(3,2,4)$。"]);
       }
 
       case "probability": {
-        if (v === 0) {
-          return { answer: 1, en: { q: "Probability of rolling an even number on a fair die.", options: ["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{5}{6}$"], formula: "P = 3/6 = 1/2", explain: "3 even faces out of 6.", steps: ["$\\{2,4,6\\}/6 = 1/2$."] }, zh: { q: "掷骰子出现偶数的概率。", options: ["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{5}{6}$"], formula: "P = 3/6 = 1/2", explain: "古典概型。", steps: ["$P = 1/2$。"] } };
+        const mode = i % 5;
+        if (mode === 0) {
+          return qItem(1, "Probability of rolling an even number on a fair die.", ["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{5}{6}$"], "P = 3/6 = 1/2", "3 even faces out of 6.", ["$\\{2,4,6\\}/6 = 1/2$."], "掷骰子出现偶数的概率。", ["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{5}{6}$"], "古典概型。", ["$P=1/2$。"]);
         }
-        if (v === 1) {
-          const p = (step % 4 + 2) / 10;
-          return { answer: 0, en: { q: `If $P(A) = ${p.toFixed(1)}$, find $P(\\bar{A})$.`, options: [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], formula: "P(\\bar{A}) = 1 - P(A)", explain: "Complement rule.", steps: [`$1 - ${p.toFixed(1)} = ${(1-p).toFixed(1)}$.`] }, zh: { q: `若 $P(A)=${p.toFixed(1)}$，求 $P(\\bar{A})$。`, options: [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], formula: "P(\\bar{A}) = 1 - P(A)", explain: "对立事件。", steps: [`$1 - ${p.toFixed(1)} = ${(1-p).toFixed(1)}$。`] } };
+        if (mode === 1) {
+          const p = ((i % 4) + 2) / 10;
+          return qItem(0, `If $P(A) = ${p.toFixed(1)}$, find $P(\\bar{A})$.`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "P(\\bar{A}) = 1 - P(A)", "Complement rule.", [`$1 - ${p.toFixed(1)} = ${(1-p).toFixed(1)}$.`], `若 $P(A)=${p.toFixed(1)}$，求 $P(\\bar{A})$。`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "对立事件。", [`得 ${(1-p).toFixed(1)}$。`]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: "Independent events: $P(A)=0.3, P(B)=0.5$. Find $P(A\\cap B)$.", options: ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], formula: "P(A)P(B)", explain: "Multiply probabilities.", steps: ["$0.3 \\times 0.5 = 0.15$."] }, zh: { q: "独立事件 $P(A)=0.3, P(B)=0.5$，求 $P(A\\cap B)$。", options: ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], formula: "P(A)P(B)", explain: "相乘得交集概率。", steps: ["$0.15$。"] } };
+        if (mode === 2) {
+          return qItem(2, "Independent events: $P(A)=0.3, P(B)=0.5$. Find $P(A\\cap B)$.", ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "P(A)P(B)", "Multiply probabilities.", ["$0.3 \\times 0.5 = 0.15$."], "独立事件 $P(A)=0.3, P(B)=0.5$，求 $P(A\\cap B)$。", ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "独立乘法。", ["得 $0.15$。"]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: "Two fair dice are rolled. How many outcomes sum to 7?", options: ["$5$", "$6$", "$7$", "$12$"], formula: "n(S) = 36", explain: "(1,6),(2,5),(3,4),(4,3),(5,2),(6,1).", steps: ["There are 6 pairs."] }, zh: { q: "掷两枚骰子，点数和为 7 的结果有多少种？", options: ["$5$", "$6$", "$7$", "$12$"], formula: "n(S) = 36", explain: "共 6 对。", steps: ["答案为 6。"] } };
+        if (mode === 3) {
+          return qItem(1, "Probability of at least one head in 2 fair coin flips?", ["$\\frac{1}{4}$", "$\\frac{3}{4}$", "$\\frac{1}{2}$", "$1$"], "1 - P(TT)", "Complement of no heads.", ["$1 - 1/4 = 3/4$."], "抛硬币 2 次，至少一次正面的概率是？", ["$\\frac{1}{4}$", "$\\frac{3}{4}$", "$\\frac{1}{2}$", "$1$"], "对立事件。", ["$1-1/4=3/4$。"]);
         }
-        return { answer: 0, en: { q: "A bag has 3 red and 7 blue balls. Probability of drawing a red ball?", options: ["$0.3$", "$0.7$", "$0.1$", "$0.5$"], formula: "P = \\frac{3}{10}", explain: "3 out of 10.", steps: ["$3/10 = 0.3$."] }, zh: { q: "袋中有 3 红 7 蓝球，摸到红球的概率是？", options: ["$0.3$", "$0.7$", "$0.1$", "$0.5$"], formula: "P = \\frac{3}{10}", explain: "古典概型。", steps: ["$3/10 = 0.3$。"] } };
+        return qItem(0, "Combinations of 2 items from 5 distinct items?", ["$10$", "$20$", "$25$", "$5$"], "C(5,2) = \\frac{5\\cdot 4}{2}", "Order does not matter.", ["$10$."], "从 5 个不同元素中任取 2 个的组合数是？", ["$10$", "$20$", "$25$", "$5$"], "组合数。", ["$C_5^2=10$。"]);
       }
 
       case "data_stats": {
-        if (v === 0) {
-          return { answer: 1, en: { q: "Mean of $\\{2, 4, 6, 8, 10\\}$?", options: ["$5$", "$6$", "$7$", "$8$"], formula: "\\bar{x} = \\frac{\\sum x_i}{n}", explain: "30 / 5 = 6.", steps: ["$30 / 5 = 6$."] }, zh: { q: "$\\{2, 4, 6, 8, 10\\}$ 的平均数是？", options: ["$5$", "$6$", "$7$", "$8$"], formula: "\\bar{x} = \\frac{\\sum x_i}{n}", explain: "总和除以个数。", steps: ["平均数为 $6$。"] } };
+        const mode = i % 5;
+        if (mode === 0) {
+          return qItem(1, "Mean of $\\{2, 4, 6, 8, 10\\}$?", ["$5$", "$6$", "$7$", "$8$"], "\\bar{x} = \\frac{\\sum x_i}{n}", "30 / 5 = 6.", ["$30/5 = 6$."], "$\\{2,4,6,8,10\\}$ 的平均数是？", ["$5$", "$6$", "$7$", "$8$"], "总和除以个数。", ["平均数为 $6$。"]);
         }
-        if (v === 1) {
-          return { answer: 0, en: { q: "Variance of $\\{2, 4, 4, 4, 6\\}$?", options: ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], formula: "\\sigma^2 = \\frac{\\sum(x_i-\\mu)^2}{N}", explain: "Mean is 4; sum of squares is 8.", steps: ["$8 / 5 = 1.6$."] }, zh: { q: "$\\{2, 4, 4, 4, 6\\}$ 的方差是？", options: ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], formula: "\\sigma^2 = \\frac{\\sum(x_i-\\mu)^2}{N}", explain: "均值为 4。", steps: ["$8/5 = 1.6$。"] } };
+        if (mode === 1) {
+          return qItem(0, "Variance of $\\{2, 4, 4, 4, 6\\}$?", ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "\\sigma^2 = \\frac{\\sum(x_i-\\mu)^2}{N}", "Mean is 4; sum of squares is 8.", ["$8/5 = 1.6$."], "$\\{2,4,4,4,6\\}$ 的方差是？", ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "均值为 4。", ["$8/5=1.6$。"]);
         }
-        if (v === 2) {
-          const c = step + 2;
-          return { answer: 2, en: { q: `Adding $${c}$ to every data value changes variance by:`, options: [`$+${c}$`, `$+${c*c}$`, "$0$ (unchanged)", `$\\times ${c}$`], formula: "\\text{Var}(X+c) = \\text{Var}(X)", explain: "Shift invariance.", steps: ["Spread is unchanged."] }, zh: { q: `每个数据加 $${c}$，方差变化为：`, options: [`$+${c}$`, `$+${c*c}$`, "$0$（不变）", `$\\times ${c}$`], formula: "\\text{Var}(X+c) = \\text{Var}(X)", explain: "平移不变性。", steps: ["方差不变。"] } };
+        if (mode === 2) {
+          return qItem(1, "If $\\text{Var}(X) = 3$, find $\\text{Var}(2X + 1)$.", ["$6$", "$12$", "$13$", "$7$"], "\\text{Var}(kX+b)=k^2\\text{Var}(X)", "Shift does not change variance.", ["$2^2 \\times 3 = 12$."], "若 $\\text{Var}(X)=3$，求 $\\text{Var}(2X+1)$。", ["$6$", "$12$", "$13$", "$7$"], "方差伸缩性质。", ["$4\\times 3=12$。"]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: "If variance is $9$, what is the standard deviation?", options: ["$81$", "$3$", "$4.5$", "$18$"], formula: "\\sigma = \\sqrt{\\sigma^2}", explain: "Square root of variance.", steps: ["$\\sqrt{9} = 3$."] }, zh: { q: "若方差为 $9$，标准差是？", options: ["$81$", "$3$", "$4.5$", "$18$"], formula: "\\sigma = \\sqrt{\\sigma^2}", explain: "方差开平方。", steps: ["$\\sqrt{9} = 3$。"] } };
+        if (mode === 3) {
+          return qItem(1, "If variance is $9$, what is the standard deviation?", ["$81$", "$3$", "$4.5$", "$18$"], "\\sigma = \\sqrt{\\sigma^2}", "Square root of variance.", ["$\\sqrt{9}=3$."], "若方差为 $9$，标准差是？", ["$81$", "$3$", "$4.5$", "$18$"], "方差开平方。", ["得 $3$。"]);
         }
-        return { answer: 0, en: { q: "Median of $\\{1, 3, 7, 9, 12\\}$?", options: ["$7$", "$3$", "$9$", "$6.8$"], formula: "\\text{Middle ordered value}", explain: "Third of five sorted numbers.", steps: ["Middle entry is $7$."] }, zh: { q: "$\\{1, 3, 7, 9, 12\\}$ 的中位数是？", options: ["$7$", "$3$", "$9$", "$6.8$"], formula: "\\text{Middle ordered value}", explain: "排序后居中的数。", steps: ["中位数为 $7$。"] } };
+        return qItem(0, "Median of $\\{12, 4, 9, 20, 7\\}$?", ["$9$", "$4$", "$7$", "$12$"], "Sort first", "Middle of sorted 4, 7, 9, 12, 20.", ["$9$."], "$\\{12,4,9,20,7\\}$ 的中位数是？", ["$9$", "$4$", "$7$", "$12$"], "排序取中。", ["中位数为 $9$。"]);
       }
 
       case "normal_dist":
       default: {
-        if (v === 0) {
-          return { answer: 1, en: { q: "Approx. share of $N(\\mu,\\sigma^2)$ within $\\mu\\pm\\sigma$?", options: ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], formula: "P(|X-\\mu|\\le\\sigma)\\approx 0.683", explain: "Empirical 1-sigma interval.", steps: ["$1\\sigma \\approx 68.3\\%$."] }, zh: { q: "正态分布 $\\mu\\pm\\sigma$ 内占比约为：", options: ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], formula: "P(|X-\\mu|\\le\\sigma)\\approx 0.683", explain: "区间概率常识。", steps: ["约 $68.3\\%$。"] } };
+        const mode = i % 5;
+        if (mode === 0) {
+          return qItem(1, "Approx. share of $N(\\mu,\\sigma^2)$ within $\\mu\\pm\\sigma$?", ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "P(|X-\\mu|\\le\\sigma)\\approx 0.683", "Empirical 1-sigma interval.", ["$1\\sigma \\approx 68.3\\%$."], "正态分布 $\\mu\\pm\\sigma$ 内占比约为：", ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "区间概率常识。", ["约 $68.3\\%$。"]);
         }
-        if (v === 1) {
+        if (mode === 1) {
+          const step = (i % 3) + 1;
           const x = 10 + 2 * step;
-          return { answer: 0, en: { q: `For $X \\sim N(10, 4)$, find $Z$ at $x = ${x}$.`, options: [`$${step}$`, "$1$", "$4$", `$-${step}$`], formula: "Z = (X-\\mu)/\\sigma", explain: "$\\sigma = 2$.", steps: [`$(${x}-10)/2 = ${step}$.`] }, zh: { q: `设 $X \\sim N(10, 4)$，求 $x = ${x}$ 处的 $Z$ 值。`, options: [`$${step}$`, "$1$", "$4$", `$-${step}$`], formula: "Z = (X-\\mu)/\\sigma", explain: "$\\sigma = 2$。", steps: [`$Z = ${step}$。`] } };
+          return qItem(0, `For $X \\sim N(10, 4)$, find $Z$ at $x = ${x}$.`, [`$${step}$`, "$1$", "$4$", `$-${step}$`], "Z=(X-\\mu)/\\sigma", "$\\sigma = 2$.", [`$(${x}-10)/2 = ${step}$.`], `设 $X\\sim N(10,4)$，求 $x=${x}$ 处的 $Z$ 值。`, [`$${step}$`, "$1$", "$4$", `$-${step}$`], "标准化公式。", [`得 $${step}$。`]);
         }
-        if (v === 2) {
-          return { answer: 2, en: { q: "If $P(X \\le \\mu - 2) = 0.2$, find $P(X \\ge \\mu + 2)$.", options: ["$0.8$", "$0.4$", "$0.2$", "$0.6$"], formula: "P(X\\le\\mu-c)=P(X\\ge\\mu+c)", explain: "Symmetry about $\\mu$.", steps: ["Equals $0.2$."] }, zh: { q: "若 $P(X \\le \\mu - 2) = 0.2$，求 $P(X \\ge \\mu + 2)$。", options: ["$0.8$", "$0.4$", "$0.2$", "$0.6$"], formula: "P(X\\le\\mu-c)=P(X\\ge\\mu+c)", explain: "对称性。", steps: ["为 $0.2$。"] } };
+        if (mode === 2) {
+          return qItem(2, "If $P(X \\le \\mu - 2) = 0.2$, find $P(X \\ge \\mu + 2)$.", ["$0.8$", "$0.4$", "$0.2$", "$0.6$"], "P(X\\le\\mu-c)=P(X\\ge\\mu+c)", "Symmetry about $\\mu$.", ["Equals $0.2$."], "若 $P(X\\le\\mu-2)=0.2$，求 $P(X\\ge\\mu+2)$。", ["$0.8$", "$0.4$", "$0.2$", "$0.6$"], "对称性。", ["为 $0.2$。"]);
         }
-        if (v === 3) {
-          return { answer: 1, en: { q: "For $X \\sim N(\\mu, \\sigma^2)$, what is $P(X > \\mu)$?", options: ["$0.25$", "$0.5$", "$0.75$", "$1$"], formula: "P(X > \\mu) = 0.5", explain: "Half the area lies above the mean.", steps: ["Symmetry splits total area $1$ in half."] }, zh: { q: "正态分布中 $P(X > \\mu)$ 等于：", options: ["$0.25$", "$0.5$", "$0.75$", "$1$"], formula: "P(X > \\mu) = 0.5", explain: "均值两侧面积各占一半。", steps: ["结果为 $0.5$。"] } };
+        if (mode === 3) {
+          return qItem(1, "For $Z \\sim N(0, 1)$, $P(Z \\le 0)$ equals:", ["$0.25$", "$0.5$", "$0.75$", "$1$"], "P(Z\\le 0)=0.5", "Half the area lies below 0.", ["Symmetry splits area 1 in half."], "标准正态分布中 $P(Z\\le 0)$ 等于：", ["$0.25$", "$0.5$", "$0.75$", "$1$"], "对称中心。", ["结果为 $0.5$。"]);
         }
-        return { answer: 0, en: { q: "Approx. share of $N(\\mu,\\sigma^2)$ within $\\mu\\pm 2\\sigma$?", options: ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], formula: "P(|X-\\mu|\\le 2\\sigma)\\approx 0.954", explain: "Empirical 2-sigma interval.", steps: ["$2\\sigma \\approx 95.4\\%$."] }, zh: { q: "正态分布 $\\mu\\pm 2\\sigma$ 内占比约为：", options: ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], formula: "P(|X-\\mu|\\le 2\\sigma)\\approx 0.954", explain: "2 倍标准差区间。", steps: ["约 $95.4\\%$。"] } };
+        return qItem(0, "Approx. share of $N(\\mu,\\sigma^2)$ within $\\mu\\pm 2\\sigma$?", ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "P(|X-\\mu|\\le 2\\sigma)\\approx 0.954", "Empirical 2-sigma interval.", ["$2\\sigma \\approx 95.4\\%$."], "正态分布 $\\mu\\pm 2\\sigma$ 内占比约为：", ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "2 倍标准差区间。", ["约 $95.4\\%$。"]);
       }
     }
   }
@@ -293,14 +336,15 @@ window.CSCA_MATH_BANK = (() => {
     for (let i = 0; i < 25; i++) {
       const diff = i < 9 ? "easy" : i < 19 ? "medium" : "hard";
       const base = makeQuestion(topicKey, i);
-      const enOpts = finalizeOptions(base.en.options, base.answer);
-      const zhOpts = finalizeOptions(base.zh.options, base.answer);
+      const enClean = ensureUnique(base.en.opts, base.ans);
+      const zhClean = ensureUnique(base.zh.opts, base.ans);
+      const { nextEn, nextZh, nextAnswer } = shuffleWithAnswer(enClean, zhClean, base.ans, `${topicKey}_${i}`);
       out.push({
         id: `${topicKey}_${i + 1}`,
         difficulty: diff,
-        answer: base.answer,
-        en: { ...base.en, options: enOpts },
-        zh: { ...base.zh, options: zhOpts }
+        answer: nextAnswer,
+        en: { q: base.en.q, options: nextEn, formula: base.en.f, explain: base.en.e, steps: base.en.s },
+        zh: { q: base.zh.q, options: nextZh, formula: base.zh.f, explain: base.zh.e, steps: base.zh.s }
       });
     }
     return out;
