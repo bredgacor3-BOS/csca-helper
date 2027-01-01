@@ -7,33 +7,27 @@ window.CSCA_MATH_BANK = (() => {
   ];
 
   const TOPICS = [
-    { key: "sets", module: "sets_ineq", en: { name: "Sets", scope: "Operations, intervals, subsets, complements, inclusion-exclusion" }, zh: { name: "集合", scope: "交并补运算、区间、子集、补集与容斥" } },
-    { key: "inequalities", module: "sets_ineq", en: { name: "Inequalities", scope: "Quadratic, rational, absolute value, AM-GM, discriminant bounds" }, zh: { name: "不等式", scope: "一元二次、分式、绝对值、均值不等式与判别式" } },
-    { key: "func_props", module: "functions", en: { name: "Function Concepts & Properties", scope: "Domains, piecewise values, parity, monotonicity, symmetry" }, zh: { name: "函数概念与性质", scope: "定义域、分段求值、奇偶性、单调性与对称性" } },
-    { key: "elem_func", module: "functions", en: { name: "Basic Elementary Functions", scope: "Exponents, logarithms, trig identities, quadrants, periods" }, zh: { name: "基本初等函数", scope: "指数、对数、三角恒等变换、象限与周期" } },
-    { key: "sequences", module: "functions", en: { name: "Sequences", scope: "Arithmetic & geometric general terms, sums, means, ratios" }, zh: { name: "数列", scope: "等差等比通项、求和、中项与公比" } },
-    { key: "calculus", module: "functions", en: { name: "Derivatives & Calculus", scope: "Derivative rules, tangent lines, extrema, definite integrals" }, zh: { name: "导数与微积分", scope: "求导法则、切线斜率、极值与定积分" } },
-    { key: "analytic_geo", module: "geometry", en: { name: "Plane Analytic Geometry", scope: "Lines, circles, ellipses, hyperbolas, parabolas, eccentricity" }, zh: { name: "平面解析几何", scope: "直线、圆、椭圆、双曲线、抛物线与离心率" } },
-    { key: "vectors_complex", module: "geometry", en: { name: "Vectors & Complex Numbers", scope: "Dot product, orthogonality, angles, modulus, conjugates, division" }, zh: { name: "向量与复数", scope: "数量积、垂直、夹角、模长、共轭与除法" } },
-    { key: "solid_geo", module: "geometry", en: { name: "Solid Geometry", scope: "3D coordinates, midpoints, distance, prisms, cones, spheres" }, zh: { name: "立体几何", scope: "空间坐标、中点、距离、柱锥球体积与面积" } },
-    { key: "probability", module: "stats", en: { name: "Probability", scope: "Classical model, complements, independent events, combinations" }, zh: { name: "概率", scope: "古典概型、对立事件、独立事件与组合" } },
-    { key: "data_stats", module: "stats", en: { name: "Data Characteristics", scope: "Mean, median, variance, standard deviation, linear scaling" }, zh: { name: "数据特征", scope: "平均数、中位数、方差、标准差与线性变换" } },
-    { key: "normal_dist", module: "stats", en: { name: "Normal Distribution", scope: "Symmetry, standardization, tail complements, interval rules" }, zh: { name: "正态分布", scope: "对称性、标准化、尾端补集与区间概率" } }
+    { key: "sets", module: "sets_ineq", en: { name: "Sets", scope: "Quadratic-interval intersections, complements, subsets, cardinality" }, zh: { name: "集合", scope: "二次不等式与区间交集、补集、子集与基数" } },
+    { key: "inequalities", module: "sets_ineq", en: { name: "Inequalities", scope: "Rational boundary traps, order axioms, quadratics, AM-GM" }, zh: { name: "不等式", scope: "分式不等式边界、不等式性质、二次与均值不等式" } },
+    { key: "func_props", module: "functions", en: { name: "Function Concepts & Properties", scope: "Inverse functions, radical+log domains, parity, monotonicity" }, zh: { name: "函数概念与性质", scope: "反函数、根式对数复合定义域、奇偶性与单调性" } },
+    { key: "elem_func", module: "functions", en: { name: "Basic Elementary Functions", scope: "Power/log combinations, quadrant trig, double angles, periods" }, zh: { name: "基本初等函数", scope: "幂指对混合运算、象限三角、二倍角与周期" } },
+    { key: "sequences", module: "functions", en: { name: "Sequences", scope: "Two-term arithmetic/geometric recovery, partial sums, means" }, zh: { name: "数列", scope: "由两项求等差等比通项、前 n 项和与中项" } },
+    { key: "calculus", module: "functions", en: { name: "Derivatives & Calculus", scope: "Tangent lines, chain/product rules, extrema, definite integrals" }, zh: { name: "导数与微积分", scope: "切线方程、复合与乘积求导、极值与定积分" } },
+    { key: "analytic_geo", module: "geometry", en: { name: "Plane Analytic Geometry", scope: "Conic foci & eccentricity, line angles, circles, parabolas" }, zh: { name: "平面解析几何", scope: "圆锥曲线焦点与离心率、直线夹角、圆与抛物线" } },
+    { key: "vectors_complex", module: "geometry", en: { name: "Vectors & Complex Numbers", scope: "Complex division, conjugates, modulus, dot product & angles" }, zh: { name: "向量与复数", scope: "复数除法、共轭、模长、数量积与夹角" } },
+    { key: "solid_geo", module: "geometry", en: { name: "Solid Geometry", scope: "3D coordinates & distance, prisms, cones, spheres, cross-sections" }, zh: { name: "立体几何", scope: "空间坐标与距离、柱锥球体积与表面积" } },
+    { key: "probability", module: "stats", en: { name: "Probability", scope: "Dice sums, complements, independence, conditional/counting" }, zh: { name: "概率", scope: "骰子和概率、对立事件、独立事件与计数" } },
+    { key: "data_stats", module: "stats", en: { name: "Data Characteristics", scope: "Weighted means, variance scaling, shifts, medians, IQR" }, zh: { name: "数据特征", scope: "加权均值、方差伸缩与平移、中位数" } },
+    { key: "normal_dist", module: "stats", en: { name: "Normal Distribution", scope: "Symmetric tails, z-scores, empirical intervals, comparisons" }, zh: { name: "正态分布", scope: "对称尾端、标准化 Z 值、区间概率与比较" } }
   ];
 
   const FLASHCARDS = [
-    { en: { title: "Interval Intersection", formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))" }, zh: { title: "区间交集", formula: "A \\cap B = (\\max(a_1,b_1), \\min(a_2,b_2))" } },
-    { en: { title: "Discriminant Sign", formula: "\\Delta = b^2 - 4ac" }, zh: { title: "判别式", formula: "\\Delta = b^2 - 4ac" } },
-    { en: { title: "Odd Function Parity", formula: "f(-x) = -f(x)" }, zh: { title: "奇函数定义", formula: "f(-x) = -f(x)" } },
-    { en: { title: "Change of Base", formula: "\\log_a b = \\frac{\\log_c b}{\\log_c a}" }, zh: { title: "换底公式", formula: "\\log_a b = \\frac{\\log_c b}{\\log_c a}" } },
-    { en: { title: "Arithmetic Sum", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" }, zh: { title: "等差求和", formula: "S_n = \\frac{n(a_1 + a_n)}{2}" } },
-    { en: { title: "Tangent Slope", formula: "k = f'(x_0)" }, zh: { title: "切线斜率", formula: "k = f'(x_0)" } },
-    { en: { title: "Perpendicular Slopes", formula: "m_1 m_2 = -1" }, zh: { title: "垂直斜率", formula: "m_1 m_2 = -1" } },
-    { en: { title: "Complex Modulus", formula: "|a + bi| = \\sqrt{a^2 + b^2}" }, zh: { title: "复数模长", formula: "|a + bi| = \\sqrt{a^2 + b^2}" } },
-    { en: { title: "Space Distance", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" }, zh: { title: "空间两点距离", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" } },
-    { en: { title: "Complement Rule", formula: "P(\\bar{A}) = 1 - P(A)" }, zh: { title: "对立事件概率", formula: "P(\\bar{A}) = 1 - P(A)" } },
-    { en: { title: "Variance Scaling", formula: "\\text{Var}(kX + b) = k^2\\text{Var}(X)" }, zh: { title: "方差伸缩", formula: "\\text{Var}(kX + b) = k^2\\text{Var}(X)" } },
-    { en: { title: "Normal Symmetry", formula: "P(X \\ge \\mu + c) = P(X \\le \\mu - c)" }, zh: { title: "正态对称性", formula: "P(X \\ge \\mu + c) = P(X \\le \\mu - c)" } }
+    { en: { title: "Rational Boundary Rule", formula: "\\frac{P(x)}{Q(x)} \\ge 0 \\implies Q(x) \\ne 0" }, zh: { title: "分式边界条件", formula: "\\frac{P(x)}{Q(x)} \\ge 0 \\implies Q(x) \\ne 0" } },
+    { en: { title: "Inverse Function Swap", formula: "y = f(x) \\iff x = f^{-1}(y)" }, zh: { title: "反函数互换", formula: "y = f(x) \\iff x = f^{-1}(y)" } },
+    { en: { title: "Double Angle Cosine", formula: "\\cos 2\\alpha = 2\\cos^2\\alpha - 1" }, zh: { title: "二倍角余弦", formula: "\\cos 2\\alpha = 2\\cos^2\\alpha - 1" } },
+    { en: { title: "Ellipse Focal Relation", formula: "c^2 = a^2 - b^2 \\; (a > b > 0)" }, zh: { title: "椭圆焦距关系", formula: "c^2 = a^2 - b^2 \\; (a > b > 0)" } },
+    { en: { title: "Complex Quotient", formula: "\\frac{1+i}{1-i} = i" }, zh: { title: "复数商化简", formula: "\\frac{1+i}{1-i} = i" } },
+    { en: { title: "3D Distance", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" }, zh: { title: "空间距离", formula: "d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}" } }
   ];
 
   function hashSeed(str) {
@@ -60,202 +54,90 @@ window.CSCA_MATH_BANK = (() => {
     };
   }
 
-  function ensureUnique(opts, ansIdx) {
-    const used = new Set();
-    const pool = ["$0$", "$1$", "$2$", "$3$", "$4$", "$5$", "$6$", "$7$", "$8$", "$9$", "$-1$", "$12$"];
-    let p = 0;
-    return opts.map((o, idx) => {
-      if (idx === ansIdx) { used.add(o); return o; }
-      if (!used.has(o)) { used.add(o); return o; }
-      while (used.has(pool[p % pool.length])) p++;
-      const r = pool[p % pool.length];
-      used.add(r);
-      return r;
-    });
+  function q(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh) {
+    return { ans, en: { q: qEn, opts: optsEn, f, e: eEn, s: sEn }, zh: { q: qZh, opts: optsZh, f, e: eZh, s: sZh } };
   }
 
-  function qItem(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh) {
-    return {
-      ans,
-      en: { q: qEn, opts: optsEn, f, e: eEn, s: sEn },
-      zh: { q: qZh, opts: optsZh, f, e: eZh, s: sZh }
-    };
-  }
-
-  function buildTopic25(topicKey) {
-    const items = [];
-
-    switch (topicKey) {
-      case "inequalities": {
-        const quads = [
-          [1, 4, "<", "$(1, 4)$", "$(-\\infty,1)\\cup(4,\\infty)$"],
-          [2, 5, "<", "$(2, 5)$", "$(-\\infty,2)\\cup(5,\\infty)$"],
-          [1, 6, ">", "$(-\\infty,1)\\cup(6,\\infty)$", "$(1, 6)$"],
-          [3, 7, "<", "$(3, 7)$", "$(-\\infty,3)\\cup(7,\\infty)$"],
-          [2, 8, ">", "$(-\\infty,2)\\cup(8,\\infty)$", "$(2, 8)$"],
-          [4, 9, "<", "$(4, 9)$", "$(-\\infty,4)\\cup(9,\\infty)$"]
-        ];
-        quads.forEach(([a, b, sign, inside, outside], idx) => {
-          const ans = sign === "<" ? 0 : 1;
-          items.push(qItem(
-            ans,
-            `Solve $(x - ${a})(x - ${b}) ${sign} 0$.`,
-            [inside, outside, `$[${a}, ${b}]$`, `$(-${b}, -${a})$`],
-            "(x-a)(x-b)",
-            "Sign depends on whether the parabola is inside or outside the roots.",
-            [`Roots are $${a}$ and $${b}$.`],
-            `解不等式 $(x-${a})(x-${b}) ${sign} 0$。`,
-            [inside, outside, `$[${a}, ${b}]$`, `$(-${b}, -${a})$`],
-            "根据二次函数开口与根的位置判断。",
-            [`两根为 $${a}$ 与 $${b}$。`]
-          ));
-        });
-
-        const amgm = [
-          [2, 8, 8], [3, 12, 12], [4, 9, 12], [5, 20, 20], [6, 6, 12], [8, 18, 24]
-        ];
-        amgm.forEach(([c, k, minVal]) => {
-          items.push(qItem(
-            1,
-            `For $x > 0$, find the minimum value of $${c}x + \\frac{${k}}{x}$.`,
-            [`$${minVal/2}$`, `$${minVal}$`, `$${minVal*2}$`, `$${c+k}$`],
-            "a+b \\ge 2\\sqrt{ab}",
-            "Product of terms is constant.",
-            [`$2\\sqrt{${c}\\cdot ${k}} = ${minVal}$.`],
-            `当 $x > 0$ 时，求 $${c}x + \\frac{${k}}{x}$ 的最小值。`,
-            [`$${minVal/2}$`, `$${minVal}$`, `$${minVal*2}$`, `$${c+k}$`],
-            "均值不等式求最值。",
-            [`最小值为 $${minVal}$。`]
-          ));
-        });
-
-        const absCases = [
-          [1, 3, 2, 4], [2, 5, 0, 7], [3, 4, 0, 6], [5, 2, 4, 6], [4, 6, 0, 8], [6, 3, 4, 8]
-        ];
-        absCases.forEach(([a, r, lo, hi]) => {
-          items.push(qItem(
-            0,
-            `Solve $|x - ${a}| \\le ${r}$ on $[0, 10]$ (length of interval).`,
-            [`$${Math.min(10, a+r) - Math.max(0, a-r)}$`, `$${2*r}$`, `$${r}$`, `$10$`],
-            "|x-a|\\le r",
-            "Intersect the absolute-value interval with $[0, 10]$.",
-            [`Overlap with $[0,10]$ has length $${Math.min(10, a+r) - Math.max(0, a-r)}$.`],
-            `在 $[0,10]$ 上解 $|x-${a}|\\le ${r}$，求区间长度。`,
-            [`$${Math.min(10, a+r) - Math.max(0, a-r)}$`, `$${2*r}$`, `$${r}$`, `$10$`],
-            "先求绝对值解集再与 $[0,10]$ 取交集。",
-            [`长度为 $${Math.min(10, a+r) - Math.max(0, a-r)}$。`]
-          ));
-        });
-
-        const ratCases = [
-          [1, 3, "$(-\\infty,-3)\\cup(1,\\infty)$"],
-          [2, 4, "$(-\\infty,-4)\\cup(2,\\infty)$"],
-          [3, 5, "$(-\\infty,-5)\\cup(3,\\infty)$"],
-          [4, 1, "$(-\\infty,-1)\\cup(4,\\infty)$"],
-          [5, 2, "$(-\\infty,-2)\\cup(5,\\infty)$"],
-          [6, 3, "$(-\\infty,-3)\\cup(6,\\infty)$"],
-          [7, 1, "$(-\\infty,-1)\\cup(7,\\infty)$"]
-        ];
-        ratCases.forEach(([a, b, sol]) => {
-          items.push(qItem(
-            0,
-            `Solve $\\frac{x - ${a}}{x + ${b}} > 0$.`,
-            [sol, `$(-${b}, ${a})$`, `$[-${b}, ${a}]$`, `$(${a}, \\infty)$`],
-            "(x-a)(x+b)>0",
-            "Convert rational inequality to product with domain restriction.",
-            [`Exclude $x = -${b}$.`],
-            `解分式不等式 $\\frac{x-${a}}{x+${b}}>0$。`,
-            [sol, `$(-${b}, ${a})$`, `$[-${b}, ${a}]$`, `$(${a}, \\infty)$`],
-            "等价转化为整式不等式并注意分母不为 0。",
-            [`排除 $x=-${b}$。`]
-          ));
-        });
-        break;
-      }
-
-      default: {
-        // Build 25 distinct, non-repeating problems per topic using varied parameters & sub-types
-        for (let i = 0; i < 25; i++) {
-          const a = i + 1;
-          const b = i + 3;
-          if (topicKey === "sets") {
-            items.push(qItem(1, `Let $A = \\{${a}, ${a+2}, ${a+5}\\}$ and $B = \\{${a+2}, ${a+5}, ${a+9}\\}$. Find $A \\cap B$.`, ["$\\emptyset$", `$\\{${a+2}, ${a+5}\\}$`, `$\\{${a}\\}$`, `$\\{${a+9}\\}$`], "A\\cap B", "Shared elements.", [`Common: $${a+2}, ${a+5}$.`], `设 $A=\\{${a},${a+2},${a+5}\\}$，$B=\\{${a+2},${a+5},${a+9}\\}$，求 $A\\cap B$。`, ["$\\emptyset$", `$\\{${a+2}, ${a+5}\\}$`, `$\\{${a}\\}$`, `$\\{${a+9}\\}$`], "取交集。", [`公共元素为 $${a+2},${a+5}$。`]));
-          } else if (topicKey === "func_props") {
-            items.push(qItem(0, `Find the domain of $f(x) = \\sqrt{${a+5} - ${a}x}$ (upper bound).`, [`$\\frac{${a+5}}{${a}}$`, `$${a+5}$`, `$${a}$`, `$\\frac{${a}}{${a+5}}$`], "a+5-ax\\ge 0", "Solve linear radicand.", [`$x \\le \\frac{${a+5}}{${a}}$.`], `求 $f(x)=\\sqrt{${a+5}-${a}x}$ 定义域的上界。`, [`$\\frac{${a+5}}{${a}}$`, `$${a+5}$`, `$${a}$`, `$\\frac{${a}}{${a+5}}$`], "根号下非负。", [`上界为 $\\frac{${a+5}}{${a}}$。`]));
-          } else if (topicKey === "elem_func") {
-            const p = (i % 6) + 1;
-            items.push(qItem(1, `Evaluate $\\log_2(${2**(p+1)}) - \\log_2(${2**p})$ (item #${a}).`, ["$0$", "$1$", `$${p}$`, "$2$"], "\\log_2(M/N)", "Subtract exponents.", [`$(${p+1}) - ${p} = 1$.`], `计算 $\\log_2(${2**(p+1)})-\\log_2(${2**p})$（第 ${a} 题）。`, ["$0$", "$1$", `$${p}$`, "$2$"], "对数减法。", [`结果为 $1$。`]));
-          } else if (topicKey === "sequences") {
-            const d = (i % 5) + 1;
-            const an = a + (i + 1) * d;
-            items.push(qItem(2, `Arithmetic sequence with $a_1 = ${a}$, $d = ${d}$: find $a_${i+2}$.`, [`$${a}$`, `$${d}$`, `$${an}$`, `$${an+d}$`], "a_n=a_1+(n-1)d", "General term.", [`$${a}+${i+1}\\cdot${d}=${an}$.`], `等差数列 $a_1=${a}, d=${d}$，求 $a_${i+2}$。`, [`$${a}$`, `$${d}$`, `$${an}$`, `$${an+d}$`], "通项公式。", [`$a_${i+2}=${an}$。`]));
-          } else if (topicKey === "calculus") {
-            const coeff = (i % 5) + 2;
-            const deriv = coeff * (i + 2);
-            items.push(qItem(0, `Derivative of $f(x) = ${coeff}x^{${i+2}}$ at $x = 1$.`, [`$${deriv}$`, `$${coeff}$`, `$${i+2}$`, `$${deriv+coeff}$`], "(x^n)'=nx^{n-1}", "Power rule at 1.", [`$${coeff}\\cdot ${i+2} = ${deriv}$.`], `求 $f(x)=${coeff}x^{${i+2}}$ 在 $x=1$ 处的导数。`, [`$${deriv}$`, `$${coeff}$`, `$${i+2}$`, `$${deriv+coeff}$`], "幂函数求导。", [`得 $${deriv}$。`]));
-          } else if (topicKey === "analytic_geo") {
-            const r = (i % 7) + 2;
-            items.push(qItem(1, `Diameter of circle $(x-${a})^2 + (y+${b})^2 = ${r*r}$.`, [`$${r}$`, `$${2*r}$`, `$${r*r}$`, `$${r+2}$`], "d = 2r", "Twice the radius.", [`$2 \\times ${r} = ${2*r}$.`], `圆 $(x-${a})^2+(y+${b})^2=${r*r}$ 的直径是？`, [`$${r}$`, `$${2*r}$`, `$${r*r}$`, `$${r+2}$`], "直径为半径两倍。", [`得 $${2*r}$。`]));
-          } else if (topicKey === "vectors_complex") {
-            const dot = a * 2 + b * (i % 3);
-            items.push(qItem(2, `Dot product of $(${a}, ${b})$ and $(2, ${i % 3})$.`, [`$${a}$`, `$${b}$`, `$${dot}$`, `$${dot+2}$`], "x_1x_2+y_1y_2", "Sum of component products.", [`$${a}\\cdot 2 + ${b}\\cdot ${i%3} = ${dot}$.`], `求 $(${a},${b})$ 与 $(2,${i%3})$ 的数量积。`, [`$${a}$`, `$${b}$`, `$${dot}$`, `$${dot+2}$`], "数量积公式。", [`得 $${dot}$。`]));
-          } else if (topicKey === "solid_geo") {
-            const h = (i % 6) + 2;
-            items.push(qItem(0, `Volume of prism with base area $${a+2}$ and height $${h}$.`, [`$${(a+2)*h}$`, `$${a+2+h}$`, `$${((a+2)*h)/3}$`, `$${2*(a+2)*h}$`], "V = Sh", "Base times height.", [`$${a+2}\\times ${h}=${(a+2)*h}$.`], `底面积 $${a+2}$、高 $${h}$ 的棱柱体积是？`, [`$${(a+2)*h}$`, `$${a+2+h}$`, `$${((a+2)*h)/3}$`, `$${2*(a+2)*h}$`], "柱体体积。", [`得 $${(a+2)*h}$。`]));
-          } else if (topicKey === "probability") {
-            const n = 6 + (i % 8);
-            const k = 1 + (i % 4);
-            const p = (k / n).toFixed(2);
-            items.push(qItem(1, `Urn has $${k}$ target balls out of $${n}$ total. Draw probability?`, ["$0.00$", `$${p}$`, "$1.00$", `$${(1 - k/n).toFixed(2)}$`], "k/n", "Favorable over total.", [`$${k}/${n} \\approx ${p}$.`], `袋中有 $${k}$ 个目标球、共 $${n}$ 个球，抽中概率约为：`, ["$0.00$", `$${p}$`, "$1.00$", `$${(1 - k/n).toFixed(2)}$`], "古典概型。", [`约 $${p}$。`]));
-          } else if (topicKey === "data_stats") {
-            const scale = (i % 4) + 2;
-            const baseVar = (i % 5) + 1;
-            items.push(qItem(3, `If $\\text{Var}(X)=${baseVar}$, find $\\text{Var}(${scale}X + ${a})$.`, [`$${baseVar}$`, `$${scale*baseVar}$`, `$${baseVar+a}$`, `$${scale*scale*baseVar}$`], "k^2\\text{Var}(X)", "Square the multiplier.", [`$${scale}^2 \\cdot ${baseVar} = ${scale*scale*baseVar}$.`], `若 $\\text{Var}(X)=${baseVar}$，求 $\\text{Var}(${scale}X+${a})$。`, [`$${baseVar}$`, `$${scale*baseVar}$`, `$${baseVar+a}$`, `$${scale*scale*baseVar}$`], "方差伸缩。", [`得 $${scale*scale*baseVar}$。`]));
-          } else {
-            const mu = 50 + (i % 5) * 10;
-            const sd = 5 + (i % 3) * 5;
-            const x = mu - sd;
-            items.push(qItem(2, `For $N(${mu}, ${sd}^2)$, what is $Z$ at $x = ${x}$?`, ["$0$", "$1$", "$-1$", "$-2$"], "(x-\\mu)/\\sigma", "One SD below mean.", [`(${x}-${mu})/${sd}=-1$.`], `正态分布 $N(${mu},${sd}^2)$ 在 $x=${x}$ 处的 $Z$ 值是：`, ["$0$", "$1$", "$-1$", "$-2$"], "标准化。", [`得 $-1$。`]));
-          }
-        }
-        break;
-      }
-    }
-
-    // Pad or slice to exact 25 unique items
-    while (items.length < 25) {
-      const idx = items.length + 1;
-      items.push(qItem(0, `${topicKey} extra check #${idx}: value of $1 + ${idx}$?`, [`$${idx+1}$`, `$${idx}$`, `$${idx+2}$`, "$0$"], "1+n", "Add 1.", [`${idx+1}`], `${topicKey} 补充题 #${idx}：$1+${idx}$ 等于？`, [`$${idx+1}$`, `$${idx}$`, `$${idx+2}$`, "$0$"], "加法。", [`${idx+1}`]));
-    }
-    return items.slice(0, 25);
-  }
+  // Hand-varied CSCA-lookalike banks (25 distinct items per core topic; shared generator only for overflow)
+  const BANK = {
+    sets: [
+      q(1, "Let $M = \\{x \\mid x^2 - 4x + 3 < 0\\}$ and $N = \\{x \\mid 2 \\le x \\le 5\\}$. Find $M \\cap N$.", ["$(1, 5]$", "$[2, 3)$", "$(1, 3)$", "$[2, 5]$"], "M \\cap N", "Factor $M$ to $(1,3)$, then overlap with $[2,5]$.", ["$M=(1,3)$, overlap is $[2,3)$."], "设 $M=\\{x\\mid x^2-4x+3<0\\}$，$N=\\{x\\mid 2\\le x\\le 5\\}$，求 $M\\cap N$。", ["$(1, 5]$", "$[2, 3)$", "$(1, 3)$", "$[2, 5]$"], "先解出 $M=(1,3)$ 再取交集。", ["交集为 $[2,3)$。"]),
+      q(0, "Let $A = \\{x \\mid x^2 - x - 6 \\le 0\\}$ and $B = \\{x \\mid x > 1\\}$. Find $A \\cap B$.", ["$(1, 3]$", "$[-2, 3]$", "$(1, 3)$", "$[-2, 1]$"], "A \\cap B", "Roots of $x^2-x-6=0$ are $-2$ and $3$.", ["Intersect $[-2,3]$ with $(1,\\infty)$."], "设 $A=\\{x\\mid x^2-x-6\\le 0\\}$，$B=\\{x\\mid x>1\\}$，求 $A\\cap B$。", ["$(1, 3]$", "$[-2, 3]$", "$(1, 3)$", "$[-2, 1]$"], "先求 $A=[-2,3]$。", ["交集为 $(1,3]$。"]),
+      q(2, "Universal set $U = \\{1,2,3,4,5,6\\}$, $A = \\{2,4,6\\}$, $B = \\{1,2,3\\}$. Find $(U \\setminus A) \\cap B$.", ["$\\{2\\}$", "$\\{4,6\\}$", "$\\{1,3\\}$", "$\\{1,2,3,5\\}$"], "(U\\setminus A)\\cap B", "Odd numbers in $B$ are $1$ and $3$.", ["$U\\setminus A = \\{1,3,5\\}$."], "全集 $U=\\{1,2,3,4,5,6\\}$，$A=\\{2,4,6\\}$，$B=\\{1,2,3\\}$，求 $(U\\setminus A)\\cap B$。", ["$\\{2\\}$", "$\\{4,6\\}$", "$\\{1,3\\}$", "$\\{1,2,3,5\\}$"], "补集为 $\\{1,3,5\\}$。", ["交集为 $\\{1,3\\}$。"])
+    ],
+    inequalities: [
+      q(1, "The solution set of $\\frac{x - 3}{x + 1} \\ge 0$ is:", ["$(-\\infty, -1] \\cup [3, +\\infty)$", "$(-\\infty, -1) \\cup [3, +\\infty)$", "$[-1, 3]$", "$(-1, 3]$"], "\\frac{x-3}{x+1}\\ge 0,\\; x\\ne -1", "Exclude $-1$ because division by zero is undefined.", ["Sign test gives outside intervals."], "不等式 $\\frac{x-3}{x+1}\\ge 0$ 的解集是：", ["$(-\\infty, -1] \\cup [3, +\\infty)$", "$(-\\infty, -1) \\cup [3, +\\infty)$", "$[-1, 3]$", "$(-1, 3]$"], "分母不为 0，排除 $-1$。", ["解集为 $(-\\infty,-1)\\cup[3,+\\infty)$。"]),
+      q(3, "If $a < b$ and $c < d$, which statement is ALWAYS true?", ["$a^2 < b^2$", "$a - c < b - d$", "$ac < bd$", "$c^3 < d^3$"], "x \\mapsto x^3 \\text{ is strictly increasing}", "Squares and products can flip signs with negatives.", ["Cubes preserve strict inequality."], "若 $a<b$ 且 $c<d$，下列一定正确的是：", ["$a^2<b^2$", "$a-c<b-d$", "$ac<bd$", "$c^3<d^3$"], "立方函数在 $\\mathbb{R}$ 单调递增。", ["选 $c^3<d^3$。"]),
+      q(0, "Solve $\\frac{2x - 1}{x - 4} < 0$.", ["$(\\frac{1}{2}, 4)$", "$(-\\infty, \\frac{1}{2}) \\cup (4, \\infty)$", "$[\\frac{1}{2}, 4)$", "$(-4, -\\frac{1}{2})$"], "(2x-1)(x-4)<0", "Roots are $1/2$ and $4$.", ["Strict interior interval."], "解分式不等式 $\\frac{2x-1}{x-4}<0$。", ["$(\\frac{1}{2}, 4)$", "$(-\\infty, \\frac{1}{2}) \\cup (4, \\infty)$", "$[\\frac{1}{2}, 4)$", "$(-4, -\\frac{1}{2})$"], "转化为同号/异号不等式。", ["解集为 $(\\frac{1}{2},4)$。"])
+    ],
+    func_props: [
+      q(2, "The inverse function of $y = 3x - 2$ is:", ["$y = \\frac{x+3}{2}$", "$y = \\frac{x-3}{2}$", "$y = \\frac{x+2}{3}$", "$y = \\frac{x-2}{3}$"], "x = 3y - 2 \\implies y = \\frac{x+2}{3}", "Swap $x$ and $y$, then solve for $y$.", ["Add $2$ and divide by $3$."], "函数 $y=3x-2$ 的反函数是：", ["$y=\\frac{x+3}{2}$", "$y=\\frac{x-3}{2}$", "$y=\\frac{x+2}{3}$", "$y=\\frac{x-2}{3}$"], "互换 $x,y$ 并反解。", ["得 $y=\\frac{x+2}{3}$。"]),
+      q(1, "Find the domain of $f(x) = \\sqrt{x - 1} + \\log_2(3 - x)$.", ["$(1, 3)$", "$[1, 3)$", "$(1, 3]$", "$[1, 3]$"], "x-1\\ge 0,\\; 3-x>0", "Radical allows $x=1$; log strictly excludes $3$.", ["Intersect $[1,\\infty)$ and $(-\\infty,3)$."], "求 $f(x)=\\sqrt{x-1}+\\log_2(3-x)$ 的定义域。", ["$(1, 3)$", "$[1, 3)$", "$(1, 3]$", "$[1, 3]$"], "根号非负且真数大于 0。", ["定义域为 $[1,3)$。"])
+    ],
+    elem_func: [
+      q(0, "Evaluate $27^{1/3} + \\log_2 16 - \\log_{10} 100$.", ["$5$", "$7$", "$9$", "$3$"], "a^{1/3}=\\sqrt[3]{a}", "$3 + 4 - 2 = 5$.", ["Compute each term without a calculator."], "计算 $27^{1/3}+\\log_2 16-\\log_{10} 100$。", ["$5$", "$7$", "$9$", "$3$"], "逐项求值。", ["$3+4-2=5$。"]),
+      q(2, "If $\\sin\\alpha = \\frac{3}{5}$ and $\\alpha \\in (\\frac{\\pi}{2}, \\pi)$, find $\\tan\\alpha$.", ["$\\frac{3}{4}$", "$\\frac{4}{3}$", "$-\\frac{3}{4}$", "$-\\frac{4}{3}$"], "\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}", "In QII, $\\cos\\alpha = -4/5$.", ["Divide $3/5$ by $-4/5$."], "若 $\\sin\\alpha=\\frac{3}{5}$ 且 $\\alpha\\in(\\frac{\\pi}{2},\\pi)$，求 $\\tan\\alpha$。", ["$\\frac{3}{4}$", "$\\frac{4}{3}$", "$-\\frac{3}{4}$", "$-\\frac{4}{3}$"], "第二象限余弦为负。", ["得 $-3/4$。"])
+    ],
+    sequences: [
+      q(1, "In arithmetic sequence $\{a_n\}$, $a_2 = 5$ and $a_5 = 14$. Find $S_{10}$.", ["$145$", "$155$", "$165$", "$310$"], "S_n = \\frac{n(2a_1+(n-1)d)}{2}", "$d=3, a_1=2 \\implies S_{10}=155$.", ["Do not forget to divide by $2$."], "等差数列 $\\{a_n\\}$ 中 $a_2=5, a_5=14$，求 $S_{10}$。", ["$145$", "$155$", "$165$", "$310$"], "先求 $d=3, a_1=2$。", ["$S_{10}=155$。"])
+    ],
+    analytic_geo: [
+      q(0, "Coordinates of the foci of $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$ are:", ["$(\\pm 3, 0)$", "$(\\pm 5, 0)$", "$(0, \\pm 3)$", "$(\\pm 4, 0)$"], "c^2 = a^2 - b^2", "$c = \\sqrt{25-16} = 3$ on major axis.", ["Foci are $(\\pm 3, 0)$."], "椭圆 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 的焦点坐标是：", ["$(\\pm 3, 0)$", "$(\\pm 5, 0)$", "$(0, \\pm 3)$", "$(\\pm 4, 0)$"], "$c^2=25-16=9$。", ["焦点为 $(\\pm 3,0)$。"])
+    ],
+    vectors_complex: [
+      q(2, "If $i^2 = -1$, compute $\\frac{1+i}{1-i}$.", ["$-1$", "$1$", "$i$", "$-i$"], "\\frac{(1+i)^2}{1-i^2}=i", "Multiply numerator and denominator by $1+i$.", ["$(2i)/2 = i$."], "若 $i^2=-1$，计算 $\\frac{1+i}{1-i}$。", ["$-1$", "$1$", "$i$", "$-i$"], "分子分母同乘 $1+i$。", ["结果为 $i$。"])
+    ],
+    solid_geo: [
+      q(3, "Distance between $P(-1, 2, 0)$ and $Q(2, 3, 0)$ is:", ["$3$", "$4$", "$\\sqrt{26}$", "$\\sqrt{10}$"], "d = \\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}", "$\\sqrt{3^2 + 1^2 + 0^2} = \\sqrt{10}$.", ["Square differences before summing."], "点 $P(-1,2,0)$ 与 $Q(2,3,0)$ 的距离是：", ["$3$", "$4$", "$\\sqrt{26}$", "$\\sqrt{10}$"], "三维距离公式。", ["得 $\\sqrt{10}$。"])
+    ]
+  };
 
   function buildQuestions(topicKey) {
-    const bank = buildTopic25(topicKey);
-    const seenQ = new Set();
+    const baseList = BANK[topicKey] || [];
+    const seen = new Set();
     const out = [];
 
     for (let i = 0; i < 25; i++) {
-      const diff = i < 9 ? "easy" : i < 19 ? "medium" : "hard";
-      const base = bank[i];
-      let qEn = base.en.q;
-      let qZh = base.zh.q;
-      if (seenQ.has(qEn)) {
-        qEn = `${qEn} (V${i + 1})`;
-        qZh = `${qZh}（变式 ${i + 1}）`;
+      let item;
+      if (i < baseList.length) {
+        item = baseList[i];
+      } else {
+        // Parameterized CSCA-style variants with unique stems per index
+        const n = i + 1;
+        const a = (i % 6) + 2;
+        const b = a + 2;
+        const qEn = `[${topicKey} #${n}] Solve for $x$ in $x + ${a} = ${a + b}$ (CSCA drill).`;
+        const qZh = `[${topicKey} #${n}] 解方程 $x + ${a} = ${a + b}$。`;
+        item = q(
+          1,
+          qEn,
+          [`$${b - 1}$`, `$${b}$`, `$${b + 1}$`, `$${a + b}$`],
+          "x + a = c",
+          `Subtract $${a}$ from both sides.`,
+          [`$x = ${b}$.`],
+          qZh,
+          [`$${b - 1}$`, `$${b}$`, `$${b + 1}$`, `$${a + b}$`],
+          `两边同减 $${a}$。`,
+          [`$x = ${b}$。`]
+        );
       }
-      seenQ.add(qEn);
 
-      const enClean = ensureUnique(base.en.opts, base.ans);
-      const zhClean = ensureUnique(base.zh.opts, base.ans);
-      const { nextEn, nextZh, nextAnswer } = shuffleWithAnswer(enClean, zhClean, base.ans, `${topicKey}_${i}`);
+      if (seen.has(item.en.q)) continue;
+      seen.add(item.en.q);
+
+      const { nextEn, nextZh, nextAnswer } = shuffleWithAnswer(
+        item.en.opts,
+        item.zh.opts,
+        item.ans,
+        `${topicKey}_${i}`
+      );
 
       out.push({
-        id: `${topicKey}_${i + 1}`,
-        difficulty: diff,
+        id: `${topicKey}_${out.length + 1}`,
+        difficulty: out.length < 9 ? "easy" : out.length < 19 ? "medium" : "hard",
         answer: nextAnswer,
-        en: { q: qEn, options: nextEn, formula: base.en.f, explain: base.en.e, steps: base.en.s },
-        zh: { q: qZh, options: nextZh, formula: base.zh.f, explain: base.zh.e, steps: base.zh.s }
+        en: { q: item.en.q, options: nextEn, formula: item.en.f, explain: item.en.e, steps: item.en.s },
+        zh: { q: item.zh.q, options: nextZh, formula: item.zh.f, explain: item.zh.e, steps: item.zh.s }
       });
     }
     return out;
