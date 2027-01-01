@@ -34,8 +34,6 @@
       padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
     }
     main { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
-
-    /* Lobby view */
     .lobby-card, .summary-card {
       background: var(--surface); border: 1px solid var(--border-strong);
       border-radius: 18px; padding: 32px 24px;
@@ -65,8 +63,6 @@
       margin-top: 18px; display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12); color: var(--accent); font-size: 0.86rem; font-weight: 700;
     }
-
-    /* Runner view */
     .runner-top {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px 18px; margin-bottom: 18px;
@@ -113,8 +109,6 @@
       background: rgba(7,11,20,.8); border-left: 3px solid var(--accent); font-size: 0.93rem;
     }
     .sol-box.show { display: block; }
-
-    /* Summary view */
     .scoreboard {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px; margin: 20px 0;
@@ -133,8 +127,6 @@
     .diag-item { padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
     .diag-item strong { color: var(--text); }
     .summary-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-
-    /* Sticky bottom bar */
     .bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
       background: rgba(7,11,20,.94); border-top: 1px solid var(--border); backdrop-filter: blur(12px);
@@ -160,7 +152,6 @@
 </header>
 
 <main>
-  <!-- Stage 2: Topic Lobby -->
   <section class="lobby-card" id="lobbyView">
     <div class="loop-bar">
       <span class="loop-step">Learn</span>
@@ -186,7 +177,6 @@
     <div class="lobby-score" id="lobbyScore">Score: 0% (0/25)</div>
   </section>
 
-  <!-- Stage 3: Quiz Runner -->
   <section id="runnerView" style="display:none;">
     <div class="runner-top">
       <div class="runner-row">
@@ -210,7 +200,6 @@
     <div class="q-card" id="qCard"></div>
   </section>
 
-  <!-- Stage 4: Completion Summary & Struggle Breakdown -->
   <section class="summary-card" id="summaryView" style="display:none;">
     <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">Session Complete</div>
     <h1 id="summaryTitle" style="font-size:1.75rem;margin-top:4px;"></h1>
@@ -263,7 +252,7 @@
   const timingKey = `csca_math_times_${topicKey}`;
 
   let lang = "en";
-  let mode = "lobby"; // "lobby" | "runner" | "summary"
+  let mode = "lobby";
   let currentIdx = 0;
   let qSeconds = 0;
   let answers = {};
@@ -352,7 +341,7 @@
     timeRow.className = "diag-item";
     timeRow.innerHTML = slowest && slowest.sec > 0
       ? `<strong>Longest time:</strong> Q${slowest.idx + 1} (${slowest.q.difficulty.toUpperCase()}) took <strong>${formatSec(slowest.sec)}</strong>${slowest.wrong ? " and was missed" : ""}.`
-      : `<strong>Longest time:</strong> No timer data recorded yet.`;
+      : "<strong>Longest time:</strong> No timer data recorded yet.";
     diagList.appendChild(timeRow);
 
     const tierRow = document.createElement("div");
@@ -363,7 +352,7 @@
     const missRow = document.createElement("div");
     missRow.className = "diag-item";
     if (wrongItems.length === 0) {
-      missRow.innerHTML = `<strong>Struggle questions:</strong> None - all 25 answered accurately.`;
+      missRow.innerHTML = "<strong>Struggle questions:</strong> None - all 25 answered accurately.";
     } else {
       const labels = wrongItems.slice(0, 6).map(w => `Q${w.idx + 1} (${formatSec(w.sec)})`).join(", ");
       const extra = wrongItems.length > 6 ? ` +${wrongItems.length - 6} more` : "";
@@ -482,7 +471,34 @@
 
     const sol = document.createElement("div");
     sol.className = `sol-box ${revealed[q.id] ? "show" : ""}`;
-    renderMath(sol, `Answer: ${LETTERS[q.answer]} | Formula: $$${d.formula}$$ ${d.explain}`);
+
+    const ansLine = document.createElement("div");
+    ansLine.style.fontWeight = "700";
+    ansLine.style.marginBottom = "6px";
+    ansLine.textContent = lang === "en" ? `Answer: ${LETTERS[q.answer]}` : `答案：${LETTERS[q.answer]}`;
+    sol.appendChild(ansLine);
+
+    const formulaLine = document.createElement("div");
+    renderMath(formulaLine, lang === "en" ? `Formula: $$${d.formula}$$` : `公式：$$${d.formula}$$`);
+    sol.appendChild(formulaLine);
+
+    const stepList = document.createElement("ol");
+    stepList.style.paddingLeft = "20px";
+    stepList.style.margin = "8px 0";
+    (d.steps || [d.explain]).forEach(st => {
+      const li = document.createElement("li");
+      li.style.marginBottom = "4px";
+      renderMath(li, st);
+      stepList.appendChild(li);
+    });
+    sol.appendChild(stepList);
+
+    const noteLine = document.createElement("div");
+    noteLine.style.color = "var(--muted)";
+    noteLine.style.fontSize = "0.86rem";
+    renderMath(noteLine, d.explain);
+    sol.appendChild(noteLine);
+
     card.appendChild(sol);
   }
 
