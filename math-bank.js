@@ -54,6 +54,20 @@ window.CSCA_MATH_BANK = (() => {
     };
   }
 
+  function ensureUnique(opts, ansIdx) {
+    const used = new Set();
+    const pool = ["$0$", "$1$", "$2$", "$3$", "$4$", "$5$", "$6$", "$7$", "$8$", "$9$", "$-1$", "$12$"];
+    let p = 0;
+    return opts.map((o, idx) => {
+      if (idx === ansIdx) { used.add(o); return o; }
+      if (!used.has(o)) { used.add(o); return o; }
+      while (used.has(pool[p % pool.length])) p++;
+      const r = pool[p % pool.length];
+      used.add(r);
+      return r;
+    });
+  }
+
   function q(ans, qEn, optsEn, f, eEn, sEn, qZh, optsZh, eZh, sZh) {
     return {
       ans,
@@ -62,90 +76,198 @@ window.CSCA_MATH_BANK = (() => {
     };
   }
 
-  // Interleaved, non-cloning CSCA-style banks (no back-to-back identical templates)
-  const BANKS = {
-    inequalities: [
-      q(0, "Solve $x^2 - 5x + 6 < 0$.", ["$(2, 3)$", "$(-\\infty, 2) \\cup (3, \\infty)$", "$[2, 3]$", "$(-3, -2)$"], "(x-2)(x-3)<0", "Roots are $2$ and $3$; interior is negative.", ["Factor and test $x=2.5$."], "解不等式 $x^2-5x+6<0$。", ["$(2, 3)$", "$(-\\infty, 2) \\cup (3, \\infty)$", "$[2, 3]$", "$(-3, -2)$"], "两根为 2 与 3，开口向上取内部。", ["因式分解后取两根之间。"]),
-      q(1, "Find the solution set of $\\frac{x - 3}{x + 1} \\ge 0$.", ["$(-\\infty, -1] \\cup [3, \\infty)$", "$(-\\infty, -1) \\cup [3, \\infty)$", "$[-1, 3]$", "$(-1, 3]$"], "Q(x)\\ne 0", "Denominator cannot be $0$, so exclude $-1$.", ["Sign chart splits at $-1$ and $3$."], "解分式不等式 $\\frac{x-3}{x+1}\\ge 0$。", ["$(-\\infty, -1] \\cup [3, \\infty)$", "$(-\\infty, -1) \\cup [3, \\infty)$", "$[-1, 3]$", "$(-1, 3]$"], "分母不能为 0，排除 $-1$。", ["两边区间并集。"]),
-      q(2, "Solve $|2x - 5| \\le 9$.", ["$[-7, 7]$", "$(-2, 7)$", "$[-2, 7]$", "$[-7, 2]$"], "-9 \\le 2x-5 \\le 9", "Add $5$, then divide by $2$.", ["$-4 \\le 2x \\le 14$."], "解不等式 $|2x-5|\\le 9$。", ["$[-7, 7]$", "$(-2, 7)$", "$[-2, 7]$", "$[-7, 2]$"], "去绝对值后移项除 2。", ["得 $[-2, 7]$。"]),
-      q(3, "For $x > 0$, find the minimum value of $4x + \\frac{64}{x}$.", ["$16$", "$64$", "$24$", "$32$"], "2\\sqrt{ab}", "Product is $256$, so minimum is $2\\cdot 16 = 32$.", ["Equality at $x = 4$."], "当 $x>0$ 时，求 $4x+\\frac{64}{x}$ 的最小值。", ["$16$", "$64$", "$24$", "$32$"], "乘积为 256，最小值为 32。", ["$x=4$ 时取等号。"]),
-      q(0, "For what values of $k$ does $x^2 - 6x + k > 0$ hold for all $x \\in \\mathbb{R}$?", ["$k > 9$", "$k < 9$", "$k \\ge 9$", "$k > 36$"], "\\Delta = b^2 - 4ac < 0", "Need $36 - 4k < 0$.", ["Divide by $4$: $k > 9$."], "对一切实数 $x$，$x^2-6x+k>0$ 恒成立的条件是？", ["$k > 9$", "$k < 9$", "$k \\ge 9$", "$k > 36$"], "判别式小于 0。", ["$36-4k<0 \\implies k>9$。"]),
-      q(1, "Solve $-x^2 + 2x + 8 \\ge 0$.", ["$(-\\infty, -2] \\cup [4, \\infty)$", "$[-2, 4]$", "$(-2, 4)$", "$[2, 4]$"], "-(x+2)(x-4)\\ge 0", "Multiply by $-1$ to flip the inequality.", ["$(x+2)(x-4)\\le 0$."], "解不等式 $-x^2+2x+8\\ge 0$。", ["$(-\\infty, -2] \\cup [4, \\infty)$", "$[-2, 4]$", "$(-2, 4)$", "$[2, 4]$"], "二次项为负需变号。", ["得 $[-2, 4]$。"]),
-      q(2, "If $a < b < 0$, which inequality is ALWAYS true?", ["$a^2 < b^2$", "$\\frac{1}{a} < \\frac{1}{b}$", "$a^2 > b^2$", "$ab < 0$"], "x^2 \\text{ decreases on } (-\\infty,0)", "Test $a=-3, b=-1$: $9 > 1$.", ["Squares reverse order for negatives."], "若 $a<b<0$，下列一定正确的是：", ["$a^2<b^2$", "$\\frac{1}{a}<\\frac{1}{b}$", "$a^2>b^2$", "$ab<0$"], "负半轴上平方递减。", ["代 $a=-3,b=-1$ 验证。"]),
-      q(3, "Solve $\\frac{x + 2}{x - 5} < 0$.", ["$(-\\infty, -2) \\cup (5, \\infty)$", "$[-2, 5)$", "$(-5, 2)$", "$(-2, 5)$"], "(x+2)(x-5)<0", "Opposite signs between the roots $-2$ and $5$.", ["Exclude $5$."], "解分式不等式 $\\frac{x+2}{x-5}<0$。", ["$(-\\infty, -2) \\cup (5, \\infty)$", "$[-2, 5)$", "$(-5, 2)$", "$(-2, 5)$"], "分子分母异号。", ["解集为 $(-2,5)$。"]),
-      q(0, "Solve $|x - 4| > 3$.", ["$(-\\infty, 1) \\cup (7, \\infty)$", "$(1, 7)$", "$[1, 7]$", "$(-7, -1)$"], "x-4>3 \\text{ or } x-4<-3", "Distance from $4$ exceeds $3$.", ["$x > 7$ or $x < 1$."], "解不等式 $|x-4|>3$。", ["$(-\\infty, 1) \\cup (7, \\infty)$", "$(1, 7)$", "$[1, 7]$", "$(-7, -1)$"], "绝对值大于常数取两侧。", ["$x<1$ 或 $x>7$。"]),
-      q(1, "For $x > 0$, find the minimum value of $3x + \\frac{147}{x}$.", ["$21$", "$42$", "$84$", "$150$"], "2\\sqrt{ab}", "Product is $441 = 21^2$, so min is $2\\cdot 21 = 42$.", ["Equality at $x = 7$."], "当 $x>0$ 时，求 $3x+\\frac{147}{x}$ 的最小值。", ["$21$", "$42$", "$84$", "$150$"], "乘积为 441，最小值为 42。", ["$x=7$ 时取等号。"]),
-      q(2, "How many integers satisfy $x^2 - 3x - 10 \\le 0$?", ["$7$", "$6$", "$8$", "$5$"], "-2 \\le x \\le 5", "Integers are $-2,-1,0,1,2,3,4,5$.", ["Count is $8$."], "不等式 $x^2-3x-10\\le 0$ 的整数解个数是？", ["$7$", "$6$", "$8$", "$5$"], "解集为 $[-2,5]$。", ["共 8 个整数。"]),
-      q(3, "Solve $\\frac{2x - 1}{x + 3} > 0$.", ["$(-3, \\frac{1}{2})$", "$[-3, \\frac{1}{2})$", "$(-\\infty, -3)$", "$(-\\infty, -3) \\cup (\\frac{1}{2}, \\infty)$"], "(2x-1)(x+3)>0", "Same sign outside the critical points.", ["Exclude $-3$."], "解分式不等式 $\\frac{2x-1}{x+3}>0$。", ["$(-3, \\frac{1}{2})$", "$[-3, \\frac{1}{2})$", "$(-\\infty, -3)$", "$(-\\infty, -3) \\cup (\\frac{1}{2}, \\infty)$"], "同号取两侧。", ["排除 $-3$。"]),
-      q(0, "If $x > 0$ and $y > 0$ with $x + y = 10$, what is the maximum of $xy$?", ["$25$", "$10$", "$20$", "$100$"], "xy \\le (\\frac{x+y}{2})^2", "Equality at $x = y = 5$.", ["$5 \\times 5 = 25$."], "若 $x,y>0$ 且 $x+y=10$，则 $xy$ 的最大值是？", ["$25$", "$10$", "$20$", "$100$"], "和定积最大。", ["$5\\times 5=25$。"]),
-      q(1, "Solve $2x^2 - 7x + 3 \\le 0$.", ["$(-\\infty, \\frac{1}{2}] \\cup [3, \\infty)$", "$[\\frac{1}{2}, 3]$", "$(\\frac{1}{2}, 3)$", "$[-3, -\\frac{1}{2}]$"], "(2x-1)(x-3)\\le 0", "Roots are $1/2$ and $3$.", ["Closed interior interval."], "解不等式 $2x^2-7x+3\\le 0$。", ["$(-\\infty, \\frac{1}{2}] \\cup [3, \\infty)$", "$[\\frac{1}{2}, 3]$", "$(\\frac{1}{2}, 3)$", "$[-3, -\\frac{1}{2}]$"], "因式分解得两根。", ["取闭区间 $[\frac{1}{2},3]$。"]),
-      q(2, "Which inequality is equivalent to $x^2 + 1 > 0$ over $\\mathbb{R}$?", ["$\\emptyset$", "$(-1, 1)$", "$\\mathbb{R}$", "$(0, \\infty)$"], "x^2+1 \\ge 1", "Always strictly positive for all real $x$.", ["No real roots."], "在 $\\mathbb{R}$ 上，$x^2+1>0$ 的解集是？", ["$\\emptyset$", "$(-1, 1)$", "$\\mathbb{R}$", "$(0, \\infty)$"], "平方加 1 恒大于 0。", ["解集为 $\\mathbb{R}$。"]),
-      q(3, "Solve $|x + 2| + |x - 2| < 4$.", ["$(-2, 2)$", "$[-2, 2]$", "$\\mathbb{R}$", "$\\emptyset$"], "|x+2|+|x-2|\\ge 4", "Triangle inequality minimum is $4$.", ["Strict $<$ has no solution."], "解 $|x+2|+|x-2|<4$。", ["$(-2, 2)$", "$[-2, 2]$", "$\\mathbb{R}$", "$\\emptyset$"], "最小值为 4，不可能小于 4。", ["解集为空集。"]),
-      q(0, "For $x > 0$, find the minimum value of $9x + \\frac{16}{x}$.", ["$24$", "$12$", "$144$", "$25$"], "2\\sqrt{ab}", "Product is $144$, so min is $2\\cdot 12 = 24$.", ["Equality at $x = 4/3$."], "当 $x>0$ 时，求 $9x+\\frac{16}{x}$ 的最小值。", ["$24$", "$12$", "$144$", "$25$"], "乘积为 144，最小值为 24。", ["$2\\sqrt{144}=24$。"]),
-      q(1, "Find the smallest integer $m$ such that $x^2 - 4x + m \\ge 0$ for all $x \\in \\mathbb{R}$.", ["$3$", "$4$", "$5$", "$8$"], "\\Delta \\le 0", "$16 - 4m \\le 0 \\implies m \\ge 4$.", ["Smallest integer is $4$."], "使 $x^2-4x+m\\ge 0$ 恒成立的最小整数 $m$ 是？", ["$3$", "$4$", "$5$", "$8$"], "判别式小于等于 0。", ["最小整数为 4。"]),
-      q(2, "Solve $\\frac{x - 6}{2 - x} \\ge 0$.", ["$[2, 6]$", "$(2, 6)$", "$(2, 6]$", "$[-6, -2)$"], "(x-6)(x-2)\\le 0,\\; x\\ne 2", "Include $6$, exclude denominator root $2$.", ["Half-open interval."], "解不等式 $\\frac{x-6}{2-x}\\ge 0$。", ["$[2, 6]$", "$(2, 6)$", "$(2, 6]$", "$[-6, -2)$"], "闭 6 开 2。", ["得 $(2,6]$。"]),
-      q(3, "If $x < 0$, what is the maximum value of $x + \\frac{9}{x}$?", ["$6$", "$3$", "$-3$", "$-6$"], "x+\\frac{9}{x} = -(|x|+\\frac{9}{|x|})", "By symmetry from positive case, max is $-6$.", ["Equality at $x = -3$."], "当 $x<0$ 时，求 $x+\\frac{9}{x}$ 的最大值。", ["$6$", "$3$", "$-3$", "$-6$"], "负半轴取相反数得最大值。", ["最大值为 $-6$。"]),
-      q(0, "Solve $x^2 - 8x + 15 > 0$.", ["$(-\\infty, 3) \\cup (5, \\infty)$", "$(3, 5)$", "$[3, 5]$", "$(-5, -3)$"], "(x-3)(x-5)>0", "Outside the roots $3$ and $5$.", ["Factor as $(x-3)(x-5)$. "], "解不等式 $x^2-8x+15>0$。", ["$(-\\infty, 3) \\cup (5, \\infty)$", "$(3, 5)$", "$[3, 5]$", "$(-5, -3)$"], "开口向上取两侧。", ["得 $(-\infty,3)\cup(5,\infty)$。"]),
-      q(1, "Solve $|3x - 1| \\ge 8$.", ["$[-\\frac{7}{3}, 3]$", "$(-\\infty, -\\frac{7}{3}] \\cup [3, \\infty)$", "$(-\\frac{7}{3}, 3)$", "$[-3, \\frac{7}{3}]$"], "3x-1\\ge 8 \\text{ or } 3x-1\\le -8", "Split into two linear inequalities.", ["$x \\ge 3$ or $x \\le -7/3$."], "解不等式 $|3x-1|\\ge 8$。", ["$[-\\frac{7}{3}, 3]$", "$(-\\infty, -\\frac{7}{3}] \\cup [3, \\infty)$", "$(-\\frac{7}{3}, 3)$", "$[-3, \\frac{7}{3}]$"], "拆为两个一次不等式。", ["得 $(-\infty,-\frac{7}{3}]\cup[3,\infty)$。"]),
-      q(2, "For $x > 0$, simplify $\\frac{x^2 + 4}{x}$ minimum.", ["$2$", "$8$", "$4$", "$1$"], "x + \\frac{4}{x} \\ge 4", "Split fraction into $x + 4/x$.", ["Equality at $x = 2$."], "当 $x>0$ 时，求 $\\frac{x^2+4}{x}$ 的最小值。", ["$2$", "$8$", "$4$", "$1$"], "拆分为 $x+4/x$。", ["最小值为 4。"]),
-      q(3, "Solve $\\frac{1}{x} < \\frac{1}{2}$ for $x \\ne 0$.", ["$(2, \\infty)$", "$(-\\infty, 2)$", "$(0, 2)$", "$(-\\infty, 0) \\cup (2, \\infty)$"], "\\frac{2-x}{2x} < 0", "Never multiply by $x$ without sign cases.", ["Critical points $0$ and $2$."], "解 $\\frac{1}{x}<\\frac{1}{2}$（$x\\ne 0$）。", ["$(2, \\infty)$", "$(-\\infty, 2)$", "$(0, 2)$", "$(-\\infty, 0) \\cup (2, \\infty)$"], "移项通分后标根。", ["得 $(-\infty,0)\cup(2,\infty)$。"]),
-      q(0, "Solve $(x + 1)(x - 2)(x - 4) > 0$.", ["$(-1, 2) \\cup (4, \\infty)$", "$(-\\infty, -1) \\cup (2, 4)$", "$(-1, 4)$", "$[ -1, 2 ] \\cup [4, \\infty)$"], "\\text{Sign alternation}", "Test intervals with roots $-1, 2, 4$.", ["Positive on $(-1,2)$ and $(4,\\infty)$."], "解 $(x+1)(x-2)(x-4)>0$。", ["$(-1, 2) \\cup (4, \\infty)$", "$(-\\infty, -1) \\cup (2, 4)$", "$(-1, 4)$", "$[ -1, 2 ] \\cup [4, \\infty)$"], "穿针引线法判断符号。", ["得 $(-1,2)\cup(4,\infty)$。"])
-    ]
-  };
-
-  function buildFallback25(topicKey) {
-    // 25 distinct stems per remaining topic (no loop-cloning of identical formulas)
-    const specs = {
-      sets: [
-        ["$A=\\{1,2,3\\}, B=\\{2,3,4\\} \\implies A\\cap B$", ["$\\{2,3\\}$", "$\\{1,4\\}$", "$\\{1,2,3,4\\}$", "$\\emptyset$"], 0],
-        ["$A=\\{1,2,3\\}, B=\\{2,3,4\\} \\implies A\\cup B$", ["$\\{2,3\\}$", "$\\{1,2,3,4\\}$", "$\\{1\\}$", "$\\{4\\}$"], 1],
-        ["Number of subsets of $\\{a,b,c,d\\}$", ["$8$", "$12$", "$16$", "$4$"], 2],
-        ["Number of proper subsets of $\\{1,2,3\\}$", ["$8$", "$6$", "$3$", "$7$"], 3],
-        ["$U=\\{1..6\\}, A=\\{1,3,5\\} \\implies \\complement_U A$", ["$\\{2,4,6\\}$", "$\\{1,3,5\\}$", "$\\{1,2,3\\}$", "$\\emptyset$"], 0]
-      ],
-      func_props: [
-        ["Domain of $\\sqrt{x-2}$", ["$[2,\\infty)$", "$(2,\\infty)$", "$(-\\infty,2]$", "$\\mathbb{R}$"], 0],
-        ["Domain of $\\frac{1}{x-5}$", ["$x\\ne 0$", "$x\\ne 5$", "$x>5$", "$\\mathbb{R}$"], 1],
-        ["Parity of $f(x)=x^3-x$", ["Even", "Neither", "Odd", "Constant"], 2],
-        ["Inverse of $y=2x+3$", ["$y=\\frac{x+3}{2}$", "$y=2x-3$", "$y=\\frac{x}{2}-3$", "$y=\\frac{x-3}{2}$"], 3],
-        ["$f(x)=x^2+1 \\implies f(-3)$", ["$10$", "$-8$", "$8$", "$4$"], 0]
-      ]
-    };
-    const base = specs[topicKey] || specs.sets;
-    const out = [];
-    for (let i = 0; i < 25; i++) {
-      const [stem, opts, ans] = base[i % base.length];
-      const suffix = i < base.length ? "" : ` — verify ${i + 1}`;
-      out.push(q(
-        ans,
-        `${stem}${suffix}.`,
-        opts,
-        "f(x)",
-        "Apply the definition directly.",
-        [stem],
-        `${stem}${suffix}。`,
-        opts,
-        "按定义直接求解。",
-        [stem]
-      ));
-    }
-    return out;
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) [a, b] = [b, a % b];
+    return a || 1;
   }
 
+  function fracTex(n, d) {
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    n /= g; d /= g;
+    if (d === 1) return `$${n}$`;
+    return n < 0 ? `$-\\frac{${-n}}{${d}}$` : `$\\frac{${n}}{${d}}$`;
+  }
+
+  const GENERATORS = {
+    sets: (i) => {
+      const t = i % 5;
+      const base = Math.floor(i / 5) + 1;
+      if (t === 0) {
+        const a = base, b = base + 2, c = base + 4;
+        return q(1, `Let $A = \\{${a}, ${b}, ${c}\\}$ and $B = \\{${b}, ${c}, ${c + 2}\\}$. Find $A \\cap B$.`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "A \\cap B", "Shared elements.", [`Common elements: $${b}, ${c}$.`], `设 $A=\\{${a},${b},${c}\\}$，$B=\\{${b},${c},${c+2}\\}$，求 $A\\cap B$。`, ["$\\emptyset$", `$\\{${b}, ${c}\\}$`, `$\\{${a}\\}$`, `$\\{${a}, ${b}, ${c}, ${c + 2}\\}$`], "取交集。", [`公共元素为 $${b}, ${c}$。`]);
+      }
+      if (t === 1) {
+        const r1 = base, r2 = base + 2, lo = base + 1, hi = base + 4;
+        return q(0, `Let $M = \\{x \\mid x^2 - ${r1 + r2}x + ${r1 * r2} < 0\\}$ and $N = \\{x \\mid ${lo} \\le x \\le ${hi}\\}$. Find $M \\cap N$.`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "M \\cap N", "Intersect quadratic solution with interval.", [`$M=(${r1},${r2})$, overlap is $[${lo},${r2})$`], `设 $M=\\{x\\mid x^2-${r1+r2}x+${r1*r2}<0\\}$，$N=\\{x\\mid ${lo}\\le x\\le ${hi}\\}$，求 $M\\cap N$。`, [`$[${lo}, ${r2})$`, `$(${r1}, ${hi}]$`, `$(${r1}, ${r2})$`, `$[${lo}, ${hi}]$`], "先解不等式再取交集。", [`交集为 $[${lo},${r2})$。`]);
+      }
+      if (t === 2) {
+        const n = 3 + base;
+        const total = 2 ** n;
+        return q(2, `How many proper subsets does a set of cardinality $${n}$ have?`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "2^n - 1", "Exclude the full set.", [`$2^{${n}}-1=${total-1}$.`], `基数为 $${n}$ 的集合有多少个真子集？`, [`$${total}$`, `$${2 * n}$`, `$${total - 1}$`, `$${n * n}$`], "真子集公式。", [`总子集数减 1 得 $${total-1}$。`]);
+      }
+      if (t === 3) {
+        const a = 8 + base, b = 6 + base, inter = 1 + (base % 3), u = a + b - inter;
+        return q(3, `Given $|A|=${a}$, $|B|=${b}$, and $|A\\cap B|=${inter}$, find $|A\\cup B|$.`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "|A\\cup B|=|A|+|B|-|A\\cap B|", "Inclusion-exclusion.", [`$${a}+${b}-${inter}=${u}$.`], `若 $|A|=${a}$，$|B|=${b}$，$|A\\cap B|=${inter}$，求 $|A\\cup B|$。`, [`$${a + b}$`, `$${inter}$`, `$${a - inter}$`, `$${u}$`], "容斥原理。", [`得 $${u}$。`]);
+      }
+      const cut = base + 3;
+      return q(1, `If $U = \\mathbb{R}$ and $A = (-\\infty, ${cut}]$, what is $\\complement_U A$?`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "\\complement_U A = U \\setminus A", "Flip boundary bracket for complement.", [`Complement is $(${cut},+\\infty)$.`], `全集 $U=\\mathbb{R}$，$A=(-\\infty,${cut}]$，求 $\\complement_U A$。`, [`$(-\\infty, ${cut})$`, `$(${cut}, +\\infty)$`, `$[${cut}, +\\infty)$`, "$\\emptyset$"], "补集开闭反转。", [`得 $(${cut},+\\infty)$。`]);
+    },
+
+    inequalities: (i) => {
+      const t = i % 5;
+      const b = Math.floor(i / 5) + 1;
+      if (t === 0) {
+        const r1 = b, r2 = b + 3;
+        return q(0, `Solve $x^2 - ${r1 + r2}x + ${r1 * r2} < 0$.`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "(x-r_1)(x-r_2)<0", "Interior between roots.", [`Roots: $${r1}, ${r2}$.`], `解不等式 $x^2-${r1+r2}x+${r1*r2}<0$。`, [`$(${r1}, ${r2})$`, `$(-\\infty,${r1})\\cup(${r2},\\infty)$`, `$[${r1},${r2}]$`, `$(-${r2},-${r1})$`], "两根之间。", [`解集为 $(${r1},${r2})$。`]);
+      }
+      if (t === 1) {
+        const num = b + 2, den = b;
+        return q(1, `Solve $\\frac{x - ${num}}{x + ${den}} \\ge 0$.`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "Q(x)\\ne 0", "Exclude denominator root.", [`$x \\ne -${den}$.`], `解分式不等式 $\\frac{x-${num}}{x+${den}}\\ge 0$。`, [`$[-${den}, ${num}]$`, `$(-\\infty, -${den}) \\cup [${num}, +\\infty)$`, `$(-${den}, ${num}]$`, `$[-${den}, ${num})$`], "分母不为 0。", [`排除 $-${den}$。`]);
+      }
+      if (t === 2) {
+        const c = b + 1, rad = (b + 2) ** 2;
+        return q(3, `For $x > 0$, find the minimum value of $${c}x + \\frac{${rad * c}}{x}$.`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${2 * c * rad}$`], "2\\sqrt{ab}", "AM-GM minimum.", [`$2\\sqrt{${c*c*rad}}=${2*c*rad}$`], `当 $x>0$ 时，求 $${c}x+\\frac{${rad*c}}{x}$ 的最小值。`, [`$${rad * c}$`, `$${c}$`, `$${rad}$`, `$${2 * c * rad}$`], "均值不等式。", [`最小值为 $${2*c*rad}$。`]);
+      }
+      if (t === 3) {
+        const center = b + 2, rad = b + 1;
+        return q(2, `Solve $|x - ${center}| \\le ${rad}$.`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "-r \\le x-a \\le r", "Closed interval around center.", [`$[${center-rad},${center+rad}]$.`], `解不等式 $|x-${center}|\\le ${rad}$。`, [`$[-${rad}, ${rad}]$`, `$(${center - rad}, ${center + rad})$`, `$[${center - rad}, ${center + rad}]$`, `$(-\\infty, ${center - rad}]$`], "绝对值不等式。", [`得 $[${center-rad},${center+rad}]$。`]);
+      }
+      const m = b + 1;
+      return q(0, `When does $x^2 - ${2 * m}x + k > 0$ hold for all $x \\in \\mathbb{R}$?`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "\\Delta < 0", "Discriminant strictly negative.", [`$k > ${m * m}$.`], `对一切 $x\\in\\mathbb{R}$，$x^2-${2*m}x+k>0$ 恒成立的条件是：`, [`$k > ${m * m}$`, `$k < ${m * m}$`, `$k \\ge ${m * m}$`, `$k = ${m * m}$`], "判别式小于 0。", [`得 $k>${m*m}$。`]);
+    },
+
+    func_props: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1;
+      if (t === 0) return q(1, `Domain of $f(x) = \\sqrt{x - ${b}} + \\log_2(${b + 4} - x)$?`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "x-a\\ge 0,\\; c-x>0", "Radical allows left endpoint; log excludes right.", [`$[${b},${b+4})$`], `求 $f(x)=\\sqrt{x-${b}}+\\log_2(${b+4}-x)$ 的定义域。`, [`$(${b}, ${b + 4})$`, `$[${b}, ${b + 4})$`, `$[${b}, ${b + 4}]$`, `$(${b}, ${b + 4}]$`], "根号非负且真数大于 0。", [`得 $[${b},${b+4})$。`]);
+      if (t === 1) {
+        const m = b + 1, c = b, x0 = 10 + b;
+        return q(2, `If $f(x) = ${m}x - ${c}$, find $f^{-1}(${x0})$.`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], "f^{-1}(y)=\\frac{y+c}{m}", "Invert linear function.", [`$f^{-1}(${x0})$`], `若 $f(x)=${m}x-${c}$，求 $f^{-1}(${x0})$。`, [fracTex(x0 - c, m), fracTex(m * x0 + c, 1), fracTex(x0 + c, m), fracTex(x0, m)], "反解自变量。", [`得反函数值。`]);
+      }
+      if (t === 2) {
+        const x = -(b + 1);
+        return q(0, `Evaluate $\\sqrt{x^2} + \\sqrt[3]{x^3}$ at $x = ${x}$.`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "\\sqrt{x^2}=|x|", "Even root gives $|x|$; odd root keeps sign.", [`$${-2*x}$`], `当 $x=${x}$ 时，求 $\\sqrt{x^2}+\\sqrt[3]{x^3}$。`, [`$${-2 * x}$`, "$0$", `$${2 * x}$`, `$${-x}$`], "根式等价性。", [`得 ${-2*x}$。`]);
+      }
+      if (t === 3) return q(2, `Determine the parity of $f(x) = x^3 - ${b}x$.`, ["Even", "Neither", "Odd", "Constant"], "f(-x)=-f(x)", "Odd powers.", ["Odd parity."], `判断 $f(x)=x^3-${b}x$ 的奇偶性。`, ["偶函数", "非奇非偶", "奇函数", "常函数"], "奇次幂。", ["为奇函数。"]);
+      const val = b * b + 3;
+      return q(0, `Even function $f$ satisfies $f(${b}) = ${val}$. Find $f(-${b})$.`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "f(-x)=f(x)", "Symmetric about y-axis.", [`$${val}$`], `偶函数满足 $f(${b})=${val}$，求 $f(-${b})$。`, [`$${val}$`, `$-${val}$`, "$0$", `$${b}$`], "对称性。", [`得 $${val}$。`]);
+    },
+
+    elem_func: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1;
+      const triples = [[3, 5, 4], [5, 13, 12], [8, 17, 15], [7, 25, 24], [3, 5, 4]];
+      const [opp, hyp, adj] = triples[t];
+      if (t === 0) return q(2, `If $\\sin\\alpha = \\frac{${opp}}{${hyp}}$ and $\\alpha \\in (\\frac{\\pi}{2}, \\pi)$, find $\\tan\\alpha$ (v${b}).`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}", "QII cosine is negative.", ["Divide $\\sin$ by $\\cos$."], `若 $\\sin\\alpha=\\frac{${opp}}{${hyp}}$ 且 $\\alpha\\in(\\frac{\\pi}{2},\\pi)$，求 $\\tan\\alpha$（${b}）。`, [fracTex(opp, adj), fracTex(adj, opp), fracTex(-opp, adj), fracTex(-adj, opp)], "第二象限余弦为负。", [`得 ${fracTex(-opp, adj).replace(/\$/g,"")}。`]);
+      if (t === 1) return q(0, `Evaluate $\\log_2(${2 ** (b + 2)}) - \\log_2(${2 ** b})$.`, ["$2$", "$1$", `$${b}$`, "$4$"], "\\log_2(M/N)", "Subtract exponents.", ["$2$."], `计算 $\\log_2(${2**(b+2)})-\\log_2(${2**b})$。`, ["$2$", "$1$", `$${b}$`, "$4$"], "对数减法。", ["得 $2$。"]);
+      if (t === 2) return q(1, `Period of $y = \\cos(${b + 1}x - \\frac{\\pi}{3})$?`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "T=\\frac{2\\pi}{|\\omega|}", "Shift does not change period.", [`$2\\pi/${b+1}$`], `求 $y=\\cos(${b+1}x-\\frac{\\pi}{3})$ 的周期。`, [`$${b + 1}\\pi$`, `$\\frac{2\\pi}{${b + 1}}$`, `$\\frac{\\pi}{${b + 1}}$`, "$2\\pi$"], "平移不改变周期。", [`得 $2\\pi/${b+1}$。`]);
+      if (t === 3) return q(3, `Solve $2^{x - ${b}} = ${2 ** (b + 2)}$.`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "2^{x-b}=2^k", "Match exponents.", [`$x=${2*b+2}$`], `解方程 $2^{x-${b}}=${2**(b+2)}$。`, [`$${b}$`, `$${b + 1}$`, `$${2 * b}$`, `$${2 * b + 2}$`], "同底数幂。", [`$x=${2*b+2}$。`]);
+      return q(1, `Evaluate $27^{1/3} + \\log_${b + 1}(1)$?`, [`$0$`, "$3$", "$4$", "$9$"], "\\log_a 1 = 0", "$3 + 0 = 3$.", ["$3$."], `计算 $27^{1/3}+\\log_${b+1}(1)$。`, [`$0$`, "$3$", "$4$", "$9$"], "对数 1 为 0。", ["得 $3$。"]);
+    },
+
+    sequences: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1;
+      const d = 1 + (b % 4), a1 = b, n = 4 + t, an = a1 + (n - 1) * d;
+      if (t === 0) return q(1, `Arithmetic sequence: $a_1=${a1}, d=${d}$. Find $a_${n}$.`, [`$${an - d}$`, `$${an}$`, `$${an + d}$`, `$${a1 * n}$`], "a_n=a_1+(n-1)d", "General term.", [`$${an}$`], `等差数列 $a_1=${a1}, d=${d}$，求 $a_${n}$。`, [`$${an - d}$`, `$${an}$`, `$${an + d}$`, `$${a1 * n}$`], "通项公式。", [`$a_${n}=${an}$。`]);
+      if (t === 1) {
+        const s5 = 5 * a1 + 10 * d;
+        return q(0, `Arithmetic sequence: $a_1=${a1}, d=${d}$. Find $S_5$.`, [`$${s5}$`, `$${s5 + d}$`, `$${5 * a1}$`, `$${10 * d}$`], "S_5=5a_1+10d", "Sum of first 5 terms.", [`$${s5}$`], `等差数列 $a_1=${a1}, d=${d}$，求 $S_5$。`, [`$${s5}$`, `$${s5 + d}$`, `$${5 * a1}$`, `$${10 * d}$`], "前 5 项和。", [`$S_5=${s5}$。`]);
+      }
+      if (t === 2) return q(2, `Geometric sequence: $a_1=${a1}, q=2$. Find $a_4$.`, [`$${a1 * 4}$`, `$${a1 * 16}$`, `$${a1 * 8}$`, `$${a1 * 2}$`], "a_n=a_1 q^{n-1}", "Multiply by 8.", [`$${a1*8}$`], `等比数列 $a_1=${a1}, q=2$，求 $a_4$。`, [`$${a1 * 4}$`, `$${a1 * 16}$`, `$${a1 * 8}$`, `$${a1 * 2}$`], "等比通项。", [`$a_4=${a1*8}$。`]);
+      if (t === 3) return q(1, `Geometric sequence: $a_1=${a1}, q=2$. Find $S_3$.`, [`$${a1 * 3}$`, `$${a1 * 7}$`, `$${a1 * 8}$`, `$${a1 * 15}$`], "S_3=7a_1", "1+2+4=7.", [`$${a1*7}$`], `等比数列 $a_1=${a1}, q=2$，求 $S_3$。`, [`$${a1 * 3}$`, `$${a1 * 7}$`, `$${a1 * 8}$`, `$${a1 * 15}$`], "前 3 项和。", [`$S_3=${a1*7}$。`]);
+      return q(0, `Arithmetic mean of $a_2$ and $a_6$ when $a_1=${a1}, d=${d}$?`, [`$${a1 + 3 * d}$`, `$${a1 + 2 * d}$`, `$${a1 + 4 * d}$`, `$${2 * (a1 + 3 * d)}$`], "\\frac{a_2+a_6}{2}=a_4", "Equal index sum.", [`$a_4$`], `等差数列 $a_1=${a1}, d=${d}$，$a_2$ 与 $a_6$ 的等差中项是？`, [`$${a1 + 3 * d}$`, `$${a1 + 2 * d}$`, `$${a1 + 4 * d}$`, `$${2 * (a1 + 3 * d)}$`], "等差中项。", [`得 $a_4$。`]);
+    },
+
+    calculus: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1, x0 = 1 + (b % 3), a = b + 1;
+      if (t === 0) return q(1, `For $f(x)=${a}x^2+3x$, find $f'(${x0})$.`, [`$${2 * a * x0}$`, `$${2 * a * x0 + 3}$`, `$${a * x0}$`, `$${2 * a}$`], "f'(x)=2ax+3", "Differentiate then substitute.", [`$${2*a*x0+3}$`], `设 $f(x)=${a}x^2+3x$，求 $f'(${x0})$。`, [`$${2 * a * x0}$`, `$${2 * a * x0 + 3}$`, `$${a * x0}$`, `$${2 * a}$`], "求导代入。", [`得 ${2*a*x0+3}$。`]);
+      if (t === 1) return q(0, `Tangent slope of $y=x^3$ at $x=${x0}$?`, [`$${3 * x0 * x0}$`, `$${x0 * x0}$`, `$${x0 ** 3}$`, `$${2 * x0}$`], "k=3x_0^2", "Power rule.", [`$${3*x0*x0}$`], `求 $y=x^3$ 在 $x=${x0}$ 处的切线斜率。`, [`$${3 * x0 * x0}$`, `$${x0 * x0}$`, `$${x0 ** 3}$`, `$${2 * x0}$`], "导数即斜率。", [`$k=${3*x0*x0}$`]);
+      if (t === 2) return q(2, `Evaluate $\\int_0^{${a}} 2x\\,dx$.`, [`$${a}$`, `$${2 * a}$`, `$${a * a}$`, `$${a * a + 1}$`], "\\int_0^a 2x\\,dx=a^2", "FTC.", [`$${a*a}$`], `计算 $\\int_0^{${a}} 2x\\,dx$。`, [`$${a}$`, `$${2 * a}$`, `$${a * a}$`, `$${a * a + 1}$`], "定积分。", [`得 ${a*a}$。`]);
+      if (t === 3) return q(1, `Derivative of $f(x)=e^{${a}x}$?`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "(e^{kx})'=ke^{kx}", "Chain rule.", [`$${a}e^{${a}x}$`], `求 $f(x)=e^{${a}x}$ 的导数。`, [`$e^{${a}x}$`, `$${a}e^{${a}x}$`, `$${a}x e^{${a}x-1}$`, `$\\frac{1}{${a}}e^{${a}x}$`], "复合求导。", [`得 ${a}e^{${a}x}$。`]);
+      return q(0, `Derivative of $f(x)=\\cos(${b}x)$ at $x=0$?`, ["$0$", `$${b}$`, `$-${b}$`, "$1$"], "(-b\\sin(bx))|_{x=0}=0", "Sine of 0 is 0.", ["$0$."], `求 $f(x)=\\cos(${b}x)$ 在 $x=0$ 处的导数。`, ["$0$", `$${b}$`, `$-${b}$`, "$1$"], "求导代入 0。", ["得 $0$。"]);
+    },
+
+    analytic_geo: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1, r = b + 1;
+      if (t === 0) return q(1, `Radius of $(x-${b})^2+(y+${b})^2=${r*r}$?`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "r^2", "Take square root.", [`$${r}$`], `圆 $(x-${b})^2+(y+${b})^2=${r*r}$ 的半径是？`, [`$${r*r}$`, `$${r}$`, `$${2*r}$`, "$1$"], "开方。", [`$r=${r}$`]);
+      if (t === 1) return q(0, `Distance from $(0,0)$ to $3x+4y-${5*r}=0$?`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "d=\\frac{|C|}{5}", "Divide by 5.", [`$${r}$`], `原点到 $3x+4y-${5*r}=0$ 的距离？`, [`$${r}$`, `$${5*r}$`, `$${r+1}$`, "$0$"], "点线距离。", [`$d=${r}$`]);
+      if (t === 2) return q(2, `For ellipse $\\frac{x^2}{25}+\\frac{y^2}{16}=1$, find $c^2$ (v${b}).`, ["$41$", "$25$", "$9$", "$16$"], "c^2=a^2-b^2", "25-16=9.", ["$9$."], `椭圆 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 的 $c^2$（${b}）。`, ["$41$", "$25$", "$9$", "$16$"], "焦距平方。", ["得 $9$。"]);
+      if (t === 3) return q(1, `Focus of parabola $y^2=${4*r}x$?`, [`$(0,${r})$`, `$(${r},0)$`, `$(-${r},0)$`, `$(${2*r},0)$`], "F(\\frac{p}{2},0)", "On positive x-axis.", [`$(${r},0)$`], `抛物线 $y^2=${4*r}x$ 的焦点？`, [`$(0,${r})$`, `$(${r},0)$`, `$(-${r},0)$`, `$(${2*r},0)$`], "焦点坐标。", [`$(${r},0)$`]);
+      return q(1, `Slope perpendicular to $y=${r}x+1$?`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "m_1m_2=-1", "Negative reciprocal.", [`$-1/${r}$`], `与 $y=${r}x+1$ 垂直的斜率？`, [`$${r}$`, `$-\\frac{1}{${r}}$`, `$\\frac{1}{${r}}$`, `$-${r}$`], "垂直斜率。", [`$-1/${r}$`]);
+    },
+
+    vectors_complex: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1, a = b;
+      if (t === 0) return q(1, `Dot product of $(${a},${b})$ and $(2,-1)$?`, [`$${2*a+b}$`, `$${2*a-b}$`, `$${a-b}$`, "$0$"], "x_1x_2+y_1y_2", "Component product sum.", [`$${2*a-b}$`], `求 $(${a},${b})$ 与 $(2,-1)$ 的数量积。`, [`$${2*a+b}$`, `$${2*a-b}$`, `$${a-b}$`, "$0$"], "数量积。", [`得 ${2*a-b}$`]);
+      if (t === 1) return q(0, `Modulus of $${3*b} + ${4*b}i$?`, [`$${5*b}$`, `$${7*b}$`, `$${b}$`, `$${12*b}$`], "\\sqrt{a^2+b^2}", "Scaled 3-4-5.", [`$${5*b}$`], `求 $${3*b}+${4*b}i$ 的模。`, [`$${5*b}$`, `$${7*b}$`, `$${b}$`, `$${12*b}$`], "模长。", [`得 ${5*b}$`]);
+      if (t === 2) return q(2, `Simplify $\\frac{1+i}{1-i}$ (item ${b}).`, ["$-1$", "$-i$", "$i$", "$1$"], "\\frac{(1+i)^2}{2}=i", "Multiply by conjugate.", ["$i$."], `化简 $\\frac{1+i}{1-i}$（${b}）。`, ["$-1$", "$-i$", "$i$", "$1$"], "共轭化简。", ["得 $i$。"]);
+      if (t === 3) return q(1, `Conjugate of $z=${a}-${b+1}i$?`, [`$${a}-${b+1}i$`, `$${a}+${b+1}i$`, `$-${a}+${b+1}i$`, `$${b+1}-${a}i$`], "\\overline{a+bi}=a-bi", "Flip imaginary sign.", [`$${a}+${b+1}i$`], `复数 $z=${a}-${b+1}i$ 的共轭？`, [`$${a}-${b+1}i$`, `$${a}+${b+1}i$`, `$-${a}+${b+1}i$`, `$${b+1}-${a}i$`], "虚部取反。", [`得 ${a}+${b+1}i$`]);
+      return q(0, `Evaluate $i^{${4*b}}$.`, ["$1$", "$-1$", "$i$", "$-i$"], "i^4=1", "Cycle of 4.", ["$1$."], `计算 $i^{${4*b}}$。`, ["$1$", "$-1$", "$i$", "$-i$"], "周期性。", ["得 $1$。"]);
+    },
+
+    solid_geo: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1, s = b + 1;
+      if (t === 0) return q(1, `Volume of cube with edge $${s}$?`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "V=s^3", "Cube edge.", [`$${s**3}$`], `棱长 $${s}$ 的正方体体积？`, [`$${6*s*s}$`, `$${s**3}$`, `$${s*s}$`, `$${4*s}$`], "体积公式。", [`${s**3}`]);
+      if (t === 1) return q(0, `Distance from $(0,0,0)$ to $(${b},${2*b},${2*b})$?`, [`$${3*b}$`, `$${5*b}$`, `$${9*b}$`, `$${b}$`], "\\sqrt{x^2+y^2+z^2}", "3D distance.", [`$${3*b}$`], `原点到 $(${b},${2*b},${2*b})$ 的距离？`, [`$${3*b}$`, `$${5*b}$`, `$${9*b}$`, `$${b}$`], "空间距离。", [`${3*b}`]);
+      if (t === 2) return q(2, `Surface area of sphere with radius $${s}$?`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "S=4\\pi r^2", "Sphere area.", [`$${4*s*s}\\pi$`], `半径 $${s}$ 的球表面积？`, [`$2\\pi ${s}$`, `$\\frac{4}{3}\\pi ${s**3}$`, `$${4*s*s}\\pi$`, `$${s*s}\\pi$`], "球面积。", [`${4*s*s}\\pi`]);
+      if (t === 3) return q(1, `Volume of cone with base $9\\pi$ and height $${s}$?`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "V=\\frac{1}{3}Sh", "One-third of prism.", [`$${3*s}\\pi$`], `底面积 $9\\pi$、高 $${s}$ 的圆锥体积？`, [`$${9*s}\\pi$`, `$${3*s}\\pi$`, `$${18*s}\\pi$`, "$9\\pi$"], "锥体体积。", [`${3*s}\\pi`]);
+      return q(0, `Midpoint x-coordinate of $(${b},0,0)$ and $(${b+4},2,2)$?`, [`$${b+2}$`, `$${2*b+4}$`, `$${b}$`, `$${b+4}$`], "\\frac{x_1+x_2}{2}", "Average x.", [`$${b+2}$`], `$(${b},0,0)$ 与 $(${b+4},2,2)$ 中点横坐标？`, [`$${b+2}$`, `$${2*b+4}$`, `$${b}$`, `$${b+4}$`], "中点公式。", [`${b+2}`]);
+    },
+
+    probability: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1;
+      const target = 2 + ((i + b) % 11);
+      const ways = target <= 7 ? target - 1 : 13 - target;
+      if (t === 0) return q(0, `Two fair dice: outcomes summing to ${target} (set ${b})?`, [`$${ways}$`, "$6$", "$12$", "$36$"], "n(S)=36", "Count pairs.", [`${ways}`], `掷两骰子，和为 ${target} 的结果数（${b}）？`, [`$${ways}$`, "$6$", "$12$", "$36$"], "枚举数对。", [`${ways}`]);
+      if (t === 1) {
+        const p = ((b % 4) + 2) / 10;
+        return q(0, `If $P(A)=${p.toFixed(1)}$, find $P(\\bar{A})$.`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "1-P(A)", "Complement.", [`${(1-p).toFixed(1)}`], `若 $P(A)=${p.toFixed(1)}$，求 $P(\\bar{A})$。`, [`$${(1-p).toFixed(1)}$`, `$${p.toFixed(1)}$`, "$1.0$", "$0.0$"], "对立事件。", [`${(1-p).toFixed(1)}`]);
+      }
+      if (t === 2) return q(2, `Independent $P(A)=0.3, P(B)=0.5$: $P(A\\cap B)$?`, ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "P(A)P(B)", "Multiply.", ["$0.15$."], `独立事件 $P(A)=0.3, P(B)=0.5$，求交集概率。`, ["$0.8$", "$0.2$", "$0.15$", "$0.65$"], "独立乘法。", ["$0.15$。"]);
+      if (t === 3) return q(1, `At least one head in 2 fair coin flips (v${b})?`, ["$0.25$", "$0.75$", "$0.5$", "$1$"], "1-P(TT)", "Complement.", ["$0.75$."], `抛硬币 2 次至少一次正面的概率（${b}）。`, ["$0.25$", "$0.75$", "$0.5$", "$1$"], "对立事件。", ["$0.75$。"]);
+      return q(0, `Combinations $C(${4+b}, 2)$?`, [`$${((4+b)*(3+b))/2}$`, `$${(4+b)*(3+b)}$`, `$${4+b}$`, "$2$"], "\\frac{n(n-1)}{2}", "Combination.", [`${((4+b)*(3+b))/2}`], `组合数 $C(${4+b},2)$ 等于？`, [`$${((4+b)*(3+b))/2}$`, `$${(4+b)*(3+b)}$`, `$${4+b}$`, "$2$"], "组合公式。", [`${((4+b)*(3+b))/2}`]);
+    },
+
+    data_stats: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1;
+      if (t === 0) return q(1, `Mean of $\\{${b}, ${b+2}, ${b+4}, ${b+6}, ${b+8}\\}$?`, [`$${b+3}$`, `$${b+4}$`, `$${b+5}$`, `$${b+6}$`], "\\bar{x}", "Middle of symmetric 5.", [`$${b+4}$`], `求 $\\{${b},${b+2},${b+4},${b+6},${b+8}\\}$ 的均值。`, [`$${b+3}$`, `$${b+4}$`, `$${b+5}$`, `$${b+6}$`], "对称均值。", [`${b+4}`]);
+      if (t === 1) return q(0, `Variance of $\\{2, 4, 4, 4, 6\\}$ (check ${b})?`, ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "\\sigma^2", "Sum of squares 8 / 5.", ["$1.6$."], `求 $\\{2,4,4,4,6\\}$ 的方差（${b}）。`, ["$1.6$", "$2.0$", "$4.0$", "$0.8$"], "方差定义。", ["$1.6$。"]);
+      if (t === 2) return q(1, `If $\\text{Var}(X)=${b+1}$, find $\\text{Var}(2X+${b})$.`, [`$${2*(b+1)}$`, `$${4*(b+1)}$`, `$${4*(b+1)+b}$`, `$${b+1}$`], "k^2\\text{Var}(X)", "Square multiplier 2.", [`$${4*(b+1)}$`], `若 $\\text{Var}(X)=${b+1}$，求 $\\text{Var}(2X+${b})$。`, [`$${2*(b+1)}$`, `$${4*(b+1)}$`, `$${4*(b+1)+b}$`, `$${b+1}$`], "方差伸缩。", [`${4*(b+1)}`]);
+      if (t === 3) return q(1, `Standard deviation if variance is $${(b+1)**2}$?`, [`$${(b+1)**4}$`, `$${b+1}$`, `$${2*(b+1)}$`, "$1$"], "\\sigma=\\sqrt{\\sigma^2}", "Square root.", [`$${b+1}$`], `方差为 $${(b+1)**2}$ 时标准差是？`, [`$${(b+1)**4}$`, `$${b+1}$`, `$${2*(b+1)}$`, "$1$"], "开方。", [`${b+1}`]);
+      return q(0, `Median of $\\{${b}, ${b+9}, ${b+3}, ${b+12}, ${b+6}\\}$?`, [`$${b+6}$`, `$${b+3}$`, `$${b+9}$`, `$${b+12}$`], "Sort first", "Third of 5 sorted.", [`$${b+6}$`], `求中位数（第 ${b} 组）。`, [`$${b+6}$`, `$${b+3}$`, `$${b+9}$`, `$${b+12}$`], "排序取中。", [`${b+6}`]);
+    },
+
+    normal_dist: (i) => {
+      const t = i % 5, b = Math.floor(i / 5) + 1, mu = 40 + b * 5, sd = 5;
+      if (t === 0) return q(1, `Share of $N(${mu},${sd}^2)$ within $\\mu\\pm\\sigma$?`, ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "1\\sigma", "Empirical 1-sigma.", ["$68.3\\%$."], `正态分布 $\\mu\\pm\\sigma$ 内占比约？`, ["$50\\%$", "$68.3\\%$", "$95.4\\%$", "$99.7\\%$"], "经验法则。", ["约 $68.3\\%$。"]);
+      if (t === 1) return q(0, `For $N(${mu},${sd}^2)$, $Z$ at $x=${mu+2*sd}$?`, ["$2$", "$1$", "$4$", "$-2$"], "(x-\\mu)/\\sigma", "2 SD above mean.", ["$2$."], `正态分布 $x=${mu+2*sd}$ 的 $Z$ 值？`, ["$2$", "$1$", "$4$", "$-2$"], "标准化。", ["得 $2$。"]);
+      if (t === 2) return q(2, `If $P(X\\le ${mu-10})=0.15$, find $P(X\\ge ${mu+10})$.`, ["$0.85$", "$0.30$", "$0.15$", "$0.50$"], "Symmetry", "Equal tails.", ["$0.15$."], `若 $P(X\\le ${mu-10})=0.15$，求 $P(X\\ge ${mu+10})$。`, ["$0.85$", "$0.30$", "$0.15$", "$0.50$"], "对称性。", ["得 $0.15$。"]);
+      if (t === 3) return q(1, `For $Z\\sim N(0,1)$, $P(Z\\le 0)$ (v${b})?`, ["$0.25$", "$0.5$", "$0.75$", "$1$"], "0.5", "Half area.", ["$0.5$."], `标准正态 $P(Z\\le 0)$（${b}）。`, ["$0.25$", "$0.5$", "$0.75$", "$1$"], "对称中心。", ["$0.5$。"]);
+      return q(0, `Share of $N(${mu},${sd}^2)$ within $\\mu\\pm 2\\sigma$?`, ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "2\\sigma", "Empirical 2-sigma.", ["$95.4\\%$."], `正态分布 $\\mu\\pm 2\\sigma$ 内占比约？`, ["$95.4\\%$", "$68.3\\%$", "$50\\%$", "$99.7\\%$"], "2 倍标准差。", ["约 $95.4\\%$。"]);
+    }
+  };
+
   function buildQuestions(topicKey) {
-    const raw = BANKS[topicKey] || buildFallback25(topicKey);
-    const seen = new Set();
+    const gen = GENERATORS[topicKey];
+    if (!gen) {
+      console.warn(`[CSCA_MATH_BANK] Unknown topicKey: ${topicKey}`);
+      return [];
+    }
+
+    const seenQ = new Set();
     const out = [];
 
-    for (let i = 0; i < raw.length && out.length < 25; i++) {
-      const item = raw[i];
-      if (seen.has(item.en.q)) continue;
-      seen.add(item.en.q);
+    for (let i = 0; i < 25; i++) {
+      const base = gen(i);
+      if (seenQ.has(base.en.q)) continue;
+      seenQ.add(base.en.q);
 
+      const enClean = ensureUnique(base.en.opts, base.ans);
+      const zhClean = ensureUnique(base.zh.opts, base.ans);
       const { nextEn, nextZh, nextAnswer } = shuffleWithAnswer(
-        item.en.opts,
-        item.zh.opts,
-        item.ans,
+        enClean,
+        zhClean,
+        base.ans,
         `${topicKey}_${out.length}`
       );
 
@@ -153,8 +275,8 @@ window.CSCA_MATH_BANK = (() => {
         id: `${topicKey}_${out.length + 1}`,
         difficulty: out.length < 9 ? "easy" : out.length < 19 ? "medium" : "hard",
         answer: nextAnswer,
-        en: { q: item.en.q, options: nextEn, formula: item.en.f, explain: item.en.e, steps: item.en.s },
-        zh: { q: item.zh.q, options: nextZh, formula: item.zh.f, explain: item.zh.e, steps: item.zh.s }
+        en: { q: base.en.q, options: nextEn, formula: base.en.f, explain: base.en.e, steps: base.en.s },
+        zh: { q: base.zh.q, options: nextZh, formula: base.zh.f, explain: base.zh.e, steps: base.zh.s }
       });
     }
     return out;
