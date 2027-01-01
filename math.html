@@ -3,545 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSCA Math Quiz & Syllabus — CSCA Helper</title>
-  <meta name="description" content="CSCA Mathematics practice by syllabus topic and difficulty, 0-100% scoring, instant solutions, and EN/ZH toggle." />
+  <title>CSCA Mathematics - Syllabus &amp; Practice Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #273549;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
+      --bg: #070b14; --surface: #0f172a; --surface-2: #162036;
+      --border: #1e293b; --border-strong: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --bad: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 64px;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 64px;
     }
     header {
-      background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.85); border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1040px; margin: 0 auto; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .logo { font-size: 1.2rem; font-weight: 700; color: var(--accent); text-decoration: none; }
-    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+    .logo { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .nav-links a.active, .nav-links a:hover { color: var(--text); }
     .lang-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600;
     }
-    main { max-width: 980px; margin: 0 auto; padding: 28px 20px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 22px; margin-bottom: 24px;
     }
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .stat {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--muted); }
-    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
-    .filter-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 14px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .topics { display: flex; gap: 8px; flex-wrap: wrap; }
-    .topic-btn {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .topic-btn.active, .topic-btn:hover {
-      background: var(--accent-dark);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    .badge.easy { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
-    .badge.medium { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
-    .badge.hard { background: rgba(239, 68, 68, 0.15); color: var(--bad); }
-    .q-text { font-size: 1.06rem; font-weight: 600; margin-bottom: 12px; }
-    .options { display: grid; gap: 9px; }
+    .opts { display: grid; gap: 9px; margin: 12px 0; }
     .opt-btn {
-      text-align: left;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.95rem;
+      text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 0.95rem;
     }
-    .opt-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-    .opt-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.15); }
-    .opt-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.15); }
-    .solution {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: rgba(15, 23, 42, 0.75);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-    .solution.show { display: block; }
-    .empty-msg { color: var(--muted); text-align: center; padding: 24px 0; }
-    .paper-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
+    .opt-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
     .btn {
-      background: var(--accent-dark);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
+      background: #0284c7; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
     }
+    .btn.ghost { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
+    .sol-box {
+      display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(7, 11, 20, 0.75); border-left: 3px solid var(--accent); font-size: 0.92rem;
+    }
+    .sol-box.show { display: block; }
+    .flashcard {
+      min-height: 150px; background: var(--bg); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 24px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; cursor: pointer; margin-bottom: 12px;
+    }
+    .flash-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .module-block { margin-bottom: 24px; }
+    .module-title { font-size: 1.15rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .topic-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-decoration: none; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .topic-card p { color: var(--muted); font-size: 0.88rem; }
+    .topic-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--accent); font-weight: 600; }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-inner">
-    <a href="index.html" class="logo">CSCA Helper</a>
+    <a class="logo" href="index.html">CSCA Helper</a>
     <nav class="nav-links">
-      <a href="index.html" id="navHome">Hub</a>
+      <a href="index.html" id="navHub">Hub</a>
       <a href="math.html" class="active" id="navMath">Math</a>
       <a href="physics.html" id="navPhysics">Physics</a>
       <a href="chemistry.html" id="navChemistry">Chemistry</a>
       <a href="humanities.html" id="navHumanities">Humanities</a>
     </nav>
-    <button class="lang-btn" id="langBtn">中文 / EN</button>
+    <button type="button" class="lang-btn" id="langBtn">中文 / EN</button>
   </div>
 </header>
 
 <main>
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+  <section class="card">
+    <div class="card-head">
       <div>
-        <h1 id="titleEl">📐 CSCA Mathematics (v2)</h1>
-        <p id="subEl" style="color:var(--muted); font-size:0.94rem;">25 syllabus-mapped questions with difficulty tags, live 0–100% grading, and instant solutions.</p>
+        <h1 id="pageTitle">CSCA Mathematics</h1>
+        <p id="pageSub" style="color:var(--muted);font-size:0.94rem;">12 syllabus knowledge points, 25 questions each (300 total), with formula-backed solutions.</p>
       </div>
-      <button class="btn" id="resetBtn">Reset Quiz</button>
+      <span class="badge" id="overallScoreBadge">0 / 12 Mastered</span>
     </div>
+  </section>
 
-    <div class="score-grid">
-      <div class="stat">
-        <div class="stat-label" id="lblScore">Score</div>
-        <div class="stat-val" id="scorePct">0%</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label" id="lblCorrect">Correct</div>
-        <div class="stat-val" id="correctCount">0 / 0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label" id="lblGrade">Grade Tier</div>
-        <div class="stat-val" id="gradeTier">—</div>
-      </div>
+  <section class="card">
+    <div class="card-head">
+      <h2 id="dailyTitle">Daily Quiz</h2>
+      <span class="badge" id="dailyDate"></span>
     </div>
+    <div id="dailyBox"></div>
+  </section>
 
-    <div class="filter-label" id="lblDiffFilter">Difficulty</div>
-    <div class="topics" id="diffBar"></div>
-
-    <div class="filter-label" id="lblTopicFilter">Syllabus Topic</div>
-    <div class="topics" id="topicBar"></div>
-  </div>
-
-  <div id="questionsContainer"></div>
-
-  <div class="card">
-    <div class="badges">
-      <span class="badge" id="pastBadge">Past Papers</span>
+  <section class="card">
+    <div class="card-head">
+      <h2 id="flashTitle">Formula Flashcards</h2>
+      <span class="badge" id="flashCounter">1 / 12</span>
     </div>
-    <div class="paper-row">
-      <div>
-        <div style="font-weight:600;" id="pastTitle">CSCA Mathematics Past Papers</div>
-        <div style="font-size:0.86rem; color:var(--muted);" id="pastSub">Placeholder for upcoming official past paper PDFs and answer keys.</div>
-      </div>
-      <span class="badge" id="pastStatus">Coming Soon</span>
+    <div class="flashcard" id="flashcard" role="button" tabindex="0">
+      <div id="flashFront" style="font-weight:700;font-size:1.1rem;"></div>
+      <div id="flashBack" style="display:none;margin-top:10px;color:var(--accent);"></div>
     </div>
-  </div>
+    <div class="flash-controls">
+      <button type="button" class="btn ghost" id="prevFlash">Prev</button>
+      <button type="button" class="btn ghost" id="flipFlash">Flip</button>
+      <button type="button" class="btn" id="nextFlash">Next</button>
+    </div>
+  </section>
+
+  <div id="modulesContainer"></div>
 </main>
 
+<script src="math-bank.js"></script>
 <script>
-  const STORAGE_KEY = "csca_helper_math_v2_answers";
   let lang = "en";
-  let activeTopic = "All Math";
-  let activeDiff = "all";
-  const userAnswers = loadAnswers();
+  let flashIdx = 0;
+  let flashFlipped = false;
+  let dailyChosen = null;
+  let dailyRevealed = false;
 
-  function loadAnswers() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch {
-      return {};
-    }
-  }
-
-  function saveAnswers() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
-    } catch {
-      // Ignore storage quota / private mode errors
-    }
-  }
-
-  const DIFF_LEVELS = ["all", "easy", "medium", "hard"];
-  const DIFF_LABELS = {
-    en: { all: "All Levels", easy: "Easy", medium: "Medium", hard: "Hard" },
-    zh: { all: "全部难度", easy: "简单", medium: "中等", hard: "困难" }
-  };
-
-  const MATH_TOPICS = [
-    "All Math", "Sets", "Inequalities", "Function Concepts & Properties",
-    "Basic Elementary Functions", "Sequences", "Derivatives & Calculus",
-    "Plane Analytic Geometry", "Vectors & Complex Numbers", "Solid Geometry",
-    "Probability", "Data Characteristics", "Normal Distribution"
-  ];
-
-  const TOPIC_LABELS = {
-    en: {
-      "All Math": "All Math", "Sets": "Sets", "Inequalities": "Inequalities",
-      "Function Concepts & Properties": "Function Concepts & Properties",
-      "Basic Elementary Functions": "Basic Elementary Functions", "Sequences": "Sequences",
-      "Derivatives & Calculus": "Derivatives & Calculus",
-      "Plane Analytic Geometry": "Plane Analytic Geometry",
-      "Vectors & Complex Numbers": "Vectors & Complex Numbers",
-      "Solid Geometry": "Solid Geometry", "Probability": "Probability",
-      "Data Characteristics": "Data Characteristics", "Normal Distribution": "Normal Distribution"
-    },
-    zh: {
-      "All Math": "全部数学", "Sets": "集合", "Inequalities": "不等式",
-      "Function Concepts & Properties": "函数概念与性质",
-      "Basic Elementary Functions": "基本初等函数", "Sequences": "数列",
-      "Derivatives & Calculus": "导数与微积分",
-      "Plane Analytic Geometry": "平面解析几何",
-      "Vectors & Complex Numbers": "向量与复数",
-      "Solid Geometry": "立体几何", "Probability": "概率",
-      "Data Characteristics": "数据特征", "Normal Distribution": "正态分布"
-    }
-  };
-
-  const mathQuestions = [
-    { id: "m1", topic: "Sets", difficulty: "easy", answer: 1,
-      en: { q: "If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, what is A ∩ B?", options: ["{1, 2, 5, 6}", "{3, 4}", "{1, 2, 3, 4, 5, 6}", "∅"], explain: "Intersection (∩) contains elements in both A and B: 3 and 4." },
-      zh: { q: "若 A = {1, 2, 3, 4}，B = {3, 4, 5, 6}，则 A ∩ B 为？", options: ["{1, 2, 5, 6}", "{3, 4}", "{1, 2, 3, 4, 5, 6}", "∅"], explain: "交集表示同时属于 A 和 B 的元素，即 {3, 4}。" } },
-    { id: "m2", topic: "Sets", difficulty: "medium", answer: 2,
-      en: { q: "How many subsets does a set with 4 elements have?", options: ["4", "8", "16", "32"], explain: "A set with n elements has 2^n subsets; 2^4 = 16." },
-      zh: { q: "含 4 个元素的集合共有多少个子集？", options: ["4", "8", "16", "32"], explain: "n 个元素的集合子集数为 2^n，2^4 = 16。" } },
-    { id: "m3", topic: "Sets", difficulty: "easy", answer: 0,
-      en: { q: "If U = {1,2,3,4,5} and A = {2,4}, what is the complement A'?", options: ["{1, 3, 5}", "{2, 4}", "{1, 2, 3, 4, 5}", "∅"], explain: "Elements in U that are not in A are 1, 3, and 5." },
-      zh: { q: "全集 U = {1,2,3,4,5}，A = {2,4}，则补集 A' 为？", options: ["{1, 3, 5}", "{2, 4}", "{1, 2, 3, 4, 5}", "∅"], explain: "U 中不属于 A 的元素为 1, 3, 5。" } },
-    { id: "m4", topic: "Inequalities", difficulty: "medium", answer: 1,
-      en: { q: "Solve for x: x² - 5x + 6 < 0.", options: ["x < 2 or x > 3", "2 < x < 3", "x ≤ 2", "All real x"], explain: "Factor as (x - 2)(x - 3) < 0; negative between roots 2 and 3." },
-      zh: { q: "解不等式 x² - 5x + 6 < 0。", options: ["x < 2 或 x > 3", "2 < x < 3", "x ≤ 2", "全体实数"], explain: "因式分解得 (x - 2)(x - 3) < 0，解集在两根 2 与 3 之间。" } },
-    { id: "m5", topic: "Inequalities", difficulty: "hard", answer: 2,
-      en: { q: "Which inequality holds for all positive real numbers a, b by AM-GM?", options: ["a + b < 2√(ab)", "a + b ≤ √(ab)", "a + b ≥ 2√(ab)", "ab ≥ (a+b)²"], explain: "AM-GM states (a + b)/2 ≥ √(ab), so a + b ≥ 2√(ab)." },
-      zh: { q: "对正实数 a, b，由均值不等式必有？", options: ["a + b < 2√(ab)", "a + b ≤ √(ab)", "a + b ≥ 2√(ab)", "ab ≥ (a+b)²"], explain: "算术平均数大于等于几何平均数，即 (a+b)/2 ≥ √(ab)。" } },
-    { id: "m6", topic: "Function Concepts & Properties", difficulty: "easy", answer: 0,
-      en: { q: "What is the domain of f(x) = √(x - 3)?", options: ["[3, ∞)", "(-∞, 3]", "(3, ∞)", "All real numbers"], explain: "The radicand must be ≥ 0, so x - 3 ≥ 0 ⇒ x ≥ 3." },
-      zh: { q: "函数 f(x) = √(x - 3) 的定义域是？", options: ["[3, ∞)", "(-∞, 3]", "(3, ∞)", "全体实数"], explain: "根号内须非负，x - 3 ≥ 0 即 x ≥ 3。" } },
-    { id: "m7", topic: "Function Concepts & Properties", difficulty: "medium", answer: 1,
-      en: { q: "Is f(x) = x³ - x even, odd, or neither?", options: ["Even", "Odd", "Neither", "Both"], explain: "f(-x) = -x³ + x = -f(x), so it is odd." },
-      zh: { q: "函数 f(x) = x³ - x 的奇偶性是？", options: ["偶函数", "奇函数", "非奇非偶", "既奇又偶"], explain: "f(-x) = -f(x)，满足奇函数定义。" } },
-    { id: "m8", topic: "Basic Elementary Functions", difficulty: "easy", answer: 2,
-      en: { q: "If log₁₀(x) = 3, what is x?", options: ["30", "100", "1000", "3000"], explain: "log₁₀(x) = 3 means x = 10³ = 1000." },
-      zh: { q: "若 log₁₀(x) = 3，则 x 为？", options: ["30", "100", "1000", "3000"], explain: "由对数定义得 x = 10³ = 1000。" } },
-    { id: "m9", topic: "Basic Elementary Functions", difficulty: "medium", answer: 1,
-      en: { q: "What is the period of y = sin(2x)?", options: ["2π", "π", "π/2", "4π"], explain: "Period of sin(bx) is 2π/|b| = 2π/2 = π." },
-      zh: { q: "函数 y = sin(2x) 的最小正周期是？", options: ["2π", "π", "π/2", "4π"], explain: "周期 T = 2π/ω = 2π/2 = π。" } },
-    { id: "m10", topic: "Basic Elementary Functions", difficulty: "easy", answer: 0,
-      en: { q: "Simplify 2³ · 2⁻¹", options: ["4", "2", "8", "1/4"], explain: "Add exponents: 3 + (-1) = 2, and 2² = 4." },
-      zh: { q: "化简 2³ · 2⁻¹ 的结果是？", options: ["4", "2", "8", "1/4"], explain: "同底数幂相乘指数相加：2^(3-1) = 2² = 4。" } },
-    { id: "m11", topic: "Sequences", difficulty: "easy", answer: 2,
-      en: { q: "In an arithmetic sequence with a₁ = 2 and d = 3, what is a₅?", options: ["11", "12", "14", "17"], explain: "a₅ = 2 + 4×3 = 14." },
-      zh: { q: "等差数列首项 a₁ = 2，公差 d = 3，则 a₅ 为？", options: ["11", "12", "14", "17"], explain: "通项公式 a_n = a₁ + (n-1)d，a₅ = 2 + 12 = 14。" } },
-    { id: "m12", topic: "Sequences", difficulty: "medium", answer: 1,
-      en: { q: "What is the sum of the first 4 terms of 1 + 2 + 4 + 8 + ...?", options: ["14", "15", "16", "31"], explain: "1 + 2 + 4 + 8 = 15." },
-      zh: { q: "等比数列 1 + 2 + 4 + 8 + ... 前 4 项的和是？", options: ["14", "15", "16", "31"], explain: "1 + 2 + 4 + 8 = 15。" } },
-    { id: "m13", topic: "Derivatives & Calculus", difficulty: "easy", answer: 0,
-      en: { q: "What is the derivative of f(x) = x² + 5x?", options: ["2x + 5", "x + 5", "2x", "x² + 5"], explain: "Power rule gives d/dx(x²) = 2x and d/dx(5x) = 5." },
-      zh: { q: "函数 f(x) = x² + 5x 的导数是？", options: ["2x + 5", "x + 5", "2x", "x² + 5"], explain: "求导得 f'(x) = 2x + 5。" } },
-    { id: "m14", topic: "Derivatives & Calculus", difficulty: "medium", answer: 2,
-      en: { q: "Find the derivative of f(x) = e^(3x).", options: ["e^(3x)", "3e^x", "3e^(3x)", "x·e^(2x)"], explain: "Chain rule: d/dx(e^(3x)) = 3e^(3x)." },
-      zh: { q: "求导数 f'(x)，其中 f(x) = e^(3x)。", options: ["e^(3x)", "3e^x", "3e^(3x)", "x·e^(2x)"], explain: "复合函数求导：e^(3x)·(3x)' = 3e^(3x)。" } },
-    { id: "m15", topic: "Derivatives & Calculus", difficulty: "hard", answer: 1,
-      en: { q: "Evaluate ∫₀² 3x² dx.", options: ["6", "8", "12", "24"], explain: "Antiderivative is x³; F(2) - F(0) = 8." },
-      zh: { q: "计算定积分 ∫₀² 3x² dx。", options: ["6", "8", "12", "24"], explain: "原函数为 x³，代入上下限得 2³ - 0³ = 8。" } },
-    { id: "m16", topic: "Plane Analytic Geometry", difficulty: "easy", answer: 1,
-      en: { q: "What is the slope of the line y = 3x - 4?", options: ["-4", "3", "4", "1/3"], explain: "In y = mx + b, the slope m is 3." },
-      zh: { q: "直线 y = 3x - 4 的斜率是？", options: ["-4", "3", "4", "1/3"], explain: "斜截式 y = kx + b 中斜率为 3。" } },
-    { id: "m17", topic: "Plane Analytic Geometry", difficulty: "medium", answer: 0,
-      en: { q: "What is the center of (x - 2)² + (y + 1)² = 9?", options: ["(2, -1)", "(-2, 1)", "(2, 1)", "(-2, -1)"], explain: "Standard form gives center (h, k) = (2, -1)." },
-      zh: { q: "圆 (x - 2)² + (y + 1)² = 9 的圆心坐标是？", options: ["(2, -1)", "(-2, 1)", "(2, 1)", "(-2, -1)"], explain: "标准方程圆心为 (h, k) = (2, -1)。" } },
-    { id: "m18", topic: "Plane Analytic Geometry", difficulty: "hard", answer: 2,
-      en: { q: "For the parabola y² = 8x, what is the focus?", options: ["(0, 2)", "(4, 0)", "(2, 0)", "(-2, 0)"], explain: "2p = 8 ⇒ p/2 = 2, so focus is (2, 0)." },
-      zh: { q: "抛物线 y² = 8x 的焦点坐标是？", options: ["(0, 2)", "(4, 0)", "(2, 0)", "(-2, 0)"], explain: "2p = 8 ⇒ p/2 = 2，焦点为 (2, 0)。" } },
-    { id: "m19", topic: "Vectors & Complex Numbers", difficulty: "easy", answer: 1,
-      en: { q: "Compute u · v for u = (1, 2) and v = (3, -1).", options: ["5", "1", "7", "-1"], explain: "1×3 + 2×(-1) = 1." },
-      zh: { q: "计算向量 u = (1, 2) 与 v = (3, -1) 的数量积。", options: ["5", "1", "7", "-1"], explain: "1×3 + 2×(-1) = 1。" } },
-    { id: "m20", topic: "Vectors & Complex Numbers", difficulty: "medium", answer: 0,
-      en: { q: "What is the modulus |3 + 4i|?", options: ["5", "7", "1", "25"], explain: "√(3² + 4²) = 5." },
-      zh: { q: "复数 3 + 4i 的模 |3 + 4i| 是？", options: ["5", "7", "1", "25"], explain: "√(3² + 4²) = 5。" } },
-    { id: "m21", topic: "Solid Geometry", difficulty: "medium", answer: 2,
-      en: { q: "Volume of a cylinder with radius 3 and height 5?", options: ["15π", "30π", "45π", "75π"], explain: "V = πr²h = π × 9 × 5 = 45π." },
-      zh: { q: "底面半径为 3、高为 5 的圆柱体积是？", options: ["15π", "30π", "45π", "75π"], explain: "V = πr²h = π × 9 × 5 = 45π。" } },
-    { id: "m22", topic: "Solid Geometry", difficulty: "hard", answer: 1,
-      en: { q: "Distance from (0,0,0) to (1, 2, 2)?", options: ["5", "3", "9", "√5"], explain: "√(1 + 4 + 4) = 3." },
-      zh: { q: "空间中点 (1, 2, 2) 到原点的距离是？", options: ["5", "3", "9", "√5"], explain: "√(1 + 4 + 4) = 3。" } },
-    { id: "m23", topic: "Probability", difficulty: "easy", answer: 0,
-      en: { q: "Probability of rolling an even number on a fair die?", options: ["1/2", "1/3", "1/6", "2/3"], explain: "3/6 = 1/2." },
-      zh: { q: "掷一枚均匀六面骰子，出现偶数的概率是？", options: ["1/2", "1/3", "1/6", "2/3"], explain: "偶数有 3 种可能，共 6 种，概率为 1/2。" } },
-    { id: "m24", topic: "Data Characteristics", difficulty: "easy", answer: 1,
-      en: { q: "Arithmetic mean of {2, 4, 6, 8, 10}?", options: ["5", "6", "7", "8"], explain: "30 / 5 = 6." },
-      zh: { q: "数据 {2, 4, 6, 8, 10} 的算术平均数是？", options: ["5", "6", "7", "8"], explain: "总和 30 除以 5 等于 6。" } },
-    { id: "m25", topic: "Normal Distribution", difficulty: "medium", answer: 2,
-      en: { q: "Mean of standard normal distribution N(0, 1)?", options: ["-1", "1", "0", "0.5"], explain: "By definition, μ = 0." },
-      zh: { q: "标准正态分布 N(0, 1) 的均值是？", options: ["-1", "1", "0", "0.5"], explain: "标准正态分布均值为 0，方差为 1。" } }
-  ];
-
-  function getGrade(pct) {
-    if (pct >= 90) return lang === "en" ? "A (90–100%)" : "A 等 (90–100%)";
-    if (pct >= 80) return lang === "en" ? "B (80–89%)" : "B 等 (80–89%)";
-    if (pct >= 70) return lang === "en" ? "C (70–79%)" : "C 等 (70–79%)";
-    if (pct >= 60) return lang === "en" ? "D (60–69%)" : "D 等 (60–69%)";
-    return lang === "en" ? "F (<60%)" : "F 等 (<60%)";
-  }
-
-  function getFilteredQuestions() {
-    return mathQuestions.filter(q => {
-      const matchTopic = activeTopic === "All Math" || q.topic === activeTopic;
-      const matchDiff = activeDiff === "all" || q.difficulty === activeDiff;
-      return matchTopic && matchDiff;
+  function renderMathText(el, text) {
+    el.innerHTML = "";
+    const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
+    parts.forEach(part => {
+      if (!part) return;
+      if (part.startsWith("$$") && part.endsWith("$$") && window.katex) {
+        const span = document.createElement("div");
+        span.style.margin = "6px 0";
+        katex.render(part.slice(2, -2), span, { throwOnError: false });
+        el.appendChild(span);
+      } else if (part.startsWith("$") && part.endsWith("$") && window.katex) {
+        const span = document.createElement("span");
+        katex.render(part.slice(1, -1), span, { throwOnError: false });
+        el.appendChild(span);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
     });
   }
 
-  function selectAnswer(qid, idx) {
-    userAnswers[qid] = idx;
-    saveAnswers();
-    render();
+  function getTopicStats(key) {
+    const bank = CSCA_MATH_BANK.buildQuestions(key);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(`csca_math_${key}`) || "{}"); } catch {}
+    const answered = Object.keys(saved).length;
+    const correct = bank.filter(q => saved[q.id] === q.answer).length;
+    const pct = Math.round((correct / bank.length) * 100);
+    return { answered, correct, total: bank.length, pct };
   }
 
-  function resetQuiz() {
-    Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
-    saveAnswers();
-    render();
-  }
+  function renderDaily() {
+    const allTopics = CSCA_MATH_BANK.TOPICS;
+    const dayNum = Math.floor(Date.now() / 86400000);
+    const topic = allTopics[dayNum % allTopics.length];
+    const bank = CSCA_MATH_BANK.buildQuestions(topic.key);
+    const q = bank[dayNum % bank.length];
+    const d = q[lang];
 
-  function render() {
-    const list = getFilteredQuestions();
-    const correct = list.filter(q => userAnswers[q.id] === q.answer).length;
-    const pct = list.length ? Math.round((correct / list.length) * 100) : 0;
+    document.getElementById("dailyDate").textContent = new Date().toISOString().slice(0, 10);
+    const box = document.getElementById("dailyBox");
+    box.innerHTML = "";
 
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.getElementById("navHome").textContent = lang === "en" ? "Hub" : "主页";
-    document.getElementById("navMath").textContent = lang === "en" ? "Math" : "数学";
-    document.getElementById("navPhysics").textContent = lang === "en" ? "Physics" : "物理";
-    document.getElementById("navChemistry").textContent = lang === "en" ? "Chemistry" : "化学";
-    document.getElementById("navHumanities").textContent = lang === "en" ? "Humanities" : "人文";
+    const meta = document.createElement("div");
+    meta.className = "badge";
+    meta.style.marginBottom = "8px";
+    meta.textContent = `${topic[lang].name} - ${q.difficulty.toUpperCase()}`;
+    box.appendChild(meta);
 
-    document.getElementById("titleEl").textContent = lang === "en" ? "📐 CSCA Mathematics (v2)" : "📐 CSCA 数学专区 (v2)";
-    document.getElementById("subEl").textContent = lang === "en"
-      ? "25 syllabus-mapped questions with difficulty tags, live 0–100% grading, and instant solutions."
-      : "覆盖考纲的 25 道数学题，含难度标签、0–100% 实时评分与错题解析。";
-    document.getElementById("resetBtn").textContent = lang === "en" ? "Reset Quiz" : "重新作答";
-    document.getElementById("lblScore").textContent = lang === "en" ? "Score" : "得分率";
-    document.getElementById("lblCorrect").textContent = lang === "en" ? "Correct" : "答对";
-    document.getElementById("lblGrade").textContent = lang === "en" ? "Grade Tier" : "等级";
-    document.getElementById("lblDiffFilter").textContent = lang === "en" ? "Difficulty" : "难度筛选";
-    document.getElementById("lblTopicFilter").textContent = lang === "en" ? "Syllabus Topic" : "考纲知识点";
-    document.getElementById("scorePct").textContent = `${pct}%`;
-    document.getElementById("correctCount").textContent = `${correct} / ${list.length}`;
-    document.getElementById("gradeTier").textContent = list.length ? getGrade(pct) : "—";
+    const qEl = document.createElement("div");
+    qEl.style.fontWeight = "700";
+    qEl.style.marginBottom = "10px";
+    renderMathText(qEl, d.q);
+    box.appendChild(qEl);
 
-    document.getElementById("pastBadge").textContent = lang === "en" ? "Past Papers" : "历年真题";
-    document.getElementById("pastTitle").textContent = lang === "en" ? "CSCA Mathematics Past Papers" : "CSCA 数学历年真题";
-    document.getElementById("pastSub").textContent = lang === "en"
-      ? "Placeholder for upcoming official past paper PDFs and answer keys."
-      : "后续将在此添加官方历年真题 PDF 与答案解析。";
-    document.getElementById("pastStatus").textContent = lang === "en" ? "Coming Soon" : "即将上线";
-
-    const diffBar = document.getElementById("diffBar");
-    diffBar.innerHTML = "";
-    DIFF_LEVELS.forEach(lvl => {
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    d.options.forEach((opt, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `topic-btn ${lvl === activeDiff ? "active" : ""}`;
-      btn.textContent = DIFF_LABELS[lang][lvl];
+      btn.className = "opt-btn";
+      if (dailyChosen !== null) {
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === dailyChosen) btn.classList.add("wrong");
+      }
+      renderMathText(btn, opt);
       btn.addEventListener("click", () => {
-        activeDiff = lvl;
-        render();
+        dailyChosen = idx;
+        renderDaily();
       });
-      diffBar.appendChild(btn);
+      opts.appendChild(btn);
     });
+    box.appendChild(opts);
 
-    const topicBar = document.getElementById("topicBar");
-    topicBar.innerHTML = "";
-    MATH_TOPICS.forEach(t => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `topic-btn ${t === activeTopic ? "active" : ""}`;
-      btn.textContent = TOPIC_LABELS[lang][t] || t;
-      btn.addEventListener("click", () => {
-        activeTopic = t;
-        render();
+    if (dailyChosen !== null) {
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.className = "btn";
+      viewBtn.textContent = dailyRevealed
+        ? (lang === "en" ? "Hide Answer & Formula" : "隐藏答案与公式")
+        : (lang === "en" ? "View Answer & Formula" : "查看答案与公式");
+      viewBtn.addEventListener("click", () => {
+        dailyRevealed = !dailyRevealed;
+        renderDaily();
       });
-      topicBar.appendChild(btn);
-    });
+      box.appendChild(viewBtn);
+    }
 
-    const container = document.getElementById("questionsContainer");
+    const sol = document.createElement("div");
+    sol.className = `sol-box ${dailyRevealed ? "show" : ""}`;
+    renderMathText(sol, `${lang === "en" ? "Answer & Formula: " : "答案与公式："}${d.formula} - ${d.explain}`);
+    box.appendChild(sol);
+  }
+
+  function renderFlashcard() {
+    const cards = CSCA_MATH_BANK.FLASHCARDS;
+    const item = cards[flashIdx % cards.length][lang];
+    const front = document.getElementById("flashFront");
+    const back = document.getElementById("flashBack");
+    front.textContent = item.title;
+    renderMathText(back, item.formula);
+    back.style.display = flashFlipped ? "block" : "none";
+    document.getElementById("flashCounter").textContent = `${(flashIdx % cards.length) + 1} / ${cards.length}`;
+  }
+
+  function renderModules() {
+    const container = document.getElementById("modulesContainer");
     container.innerHTML = "";
+    let mastered = 0;
 
-    if (!list.length) {
-      const empty = document.createElement("div");
-      empty.className = "card empty-msg";
-      empty.textContent = lang === "en"
-        ? "No questions match this topic and difficulty filter."
-        : "当前知识点与难度组合下暂无题目。";
-      container.appendChild(empty);
-      return;
-    }
+    CSCA_MATH_BANK.MODULES.forEach(mod => {
+      const block = document.createElement("section");
+      block.className = "module-block";
 
-    list.forEach((q, i) => {
-      const d = q[lang];
-      const chosen = userAnswers[q.id];
-      const answered = chosen !== undefined;
-      const isWrong = answered && chosen !== q.answer;
-      const solTitle = isWrong
-        ? (lang === "en" ? "Wrong — Solution:" : "答错了 — 解析：")
-        : (lang === "en" ? "Solution:" : "解析：");
+      const h2 = document.createElement("h2");
+      h2.className = "module-title";
+      h2.textContent = mod[lang];
+      block.appendChild(h2);
 
-      const card = document.createElement("div");
-      card.className = "card";
+      const grid = document.createElement("div");
+      grid.className = "topic-grid";
 
-      const badges = document.createElement("div");
-      badges.className = "badges";
+      CSCA_MATH_BANK.TOPICS.filter(t => t.module === mod.key).forEach(t => {
+        const stats = getTopicStats(t.key);
+        if (stats.pct >= 80 && stats.answered === stats.total) mastered++;
 
-      const topicBadge = document.createElement("span");
-      topicBadge.className = "badge";
-      topicBadge.textContent = `${TOPIC_LABELS[lang][q.topic] || q.topic} • #${i + 1}`;
-      badges.appendChild(topicBadge);
+        const a = document.createElement("a");
+        a.className = "topic-card";
+        a.href = `math-topic.html?topic=${encodeURIComponent(t.key)}`;
 
-      const diffBadge = document.createElement("span");
-      diffBadge.className = `badge ${q.difficulty}`;
-      diffBadge.textContent = DIFF_LABELS[lang][q.difficulty];
-      badges.appendChild(diffBadge);
+        const top = document.createElement("div");
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.style.fontSize = "1.05rem";
+        title.textContent = t[lang].name;
+        const desc = document.createElement("p");
+        desc.textContent = t[lang].scope;
+        top.appendChild(title);
+        top.appendChild(desc);
 
-      card.appendChild(badges);
+        const meta = document.createElement("div");
+        meta.className = "topic-meta";
+        meta.textContent = lang === "en"
+          ? `25 Qs | Best: ${stats.pct}% (${stats.correct}/25)`
+          : `25 题 | 得分：${stats.pct}% (${stats.correct}/25)`;
 
-      const qText = document.createElement("div");
-      qText.className = "q-text";
-      qText.textContent = d.q;
-      card.appendChild(qText);
-
-      const optionsDiv = document.createElement("div");
-      optionsDiv.className = "options";
-      d.options.forEach((opt, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "opt-btn";
-        if (answered) {
-          if (idx === q.answer) optBtn.classList.add("correct");
-          else if (idx === chosen) optBtn.classList.add("wrong");
-        }
-        optBtn.textContent = opt;
-        optBtn.addEventListener("click", () => selectAnswer(q.id, idx));
-        optionsDiv.appendChild(optBtn);
+        a.appendChild(top);
+        a.appendChild(meta);
+        grid.appendChild(a);
       });
-      card.appendChild(optionsDiv);
 
-      const solDiv = document.createElement("div");
-      solDiv.className = `solution ${answered ? "show" : ""}`;
-      const strong = document.createElement("strong");
-      strong.textContent = solTitle;
-      solDiv.appendChild(strong);
-      solDiv.appendChild(document.createTextNode(` ${d.explain}`));
-      card.appendChild(solDiv);
-
-      container.appendChild(card);
+      block.appendChild(grid);
+      container.appendChild(block);
     });
+
+    document.getElementById("overallScoreBadge").textContent = lang === "en"
+      ? `${mastered} / 12 Mastered (>=80%)`
+      : `已掌握 ${mastered} / 12 知识点 (>=80%)`;
+  }
+
+  function renderAll() {
+    document.getElementById("pageTitle").textContent = lang === "en" ? "CSCA Mathematics" : "CSCA 数学";
+    document.getElementById("pageSub").textContent = lang === "en"
+      ? "12 syllabus knowledge points, 25 questions each (300 total), with formula-backed solutions."
+      : "共 12 个考纲知识点，每个 25 题（共 300 题），附真实公式解析。";
+    document.getElementById("dailyTitle").textContent = lang === "en" ? "Daily Quiz" : "每日一题";
+    document.getElementById("flashTitle").textContent = lang === "en" ? "Formula Flashcards" : "公式闪卡";
+    document.getElementById("prevFlash").textContent = lang === "en" ? "Prev" : "上一张";
+    document.getElementById("flipFlash").textContent = lang === "en" ? "Flip" : "翻转";
+    document.getElementById("nextFlash").textContent = lang === "en" ? "Next" : "下一张";
+    renderDaily();
+    renderFlashcard();
+    renderModules();
   }
 
   document.getElementById("langBtn").addEventListener("click", () => {
     lang = lang === "en" ? "zh" : "en";
-    render();
+    renderAll();
   });
-  document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+  document.getElementById("flashcard").addEventListener("click", () => {
+    flashFlipped = !flashFlipped;
+    renderFlashcard();
+  });
+  document.getElementById("flipFlash").addEventListener("click", () => {
+    flashFlipped = !flashFlipped;
+    renderFlashcard();
+  });
+  document.getElementById("prevFlash").addEventListener("click", () => {
+    const len = CSCA_MATH_BANK.FLASHCARDS.length;
+    flashIdx = (flashIdx - 1 + len) % len;
+    flashFlipped = false;
+    renderFlashcard();
+  });
+  document.getElementById("nextFlash").addEventListener("click", () => {
+    flashIdx = (flashIdx + 1) % CSCA_MATH_BANK.FLASHCARDS.length;
+    flashFlipped = false;
+    renderFlashcard();
+  });
 
-  render();
+  window.addEventListener("load", renderAll);
 </script>
 </body>
 </html>
