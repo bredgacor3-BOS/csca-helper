@@ -47,6 +47,9 @@
       flex-wrap: wrap;
     }
     .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .lang-btn {
       background: var(--surface);
       color: var(--text);
@@ -81,6 +84,7 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.96rem;
+      text-decoration: none;
       transition: 0.15s;
     }
     .tab.active, .tab:hover {
@@ -144,7 +148,6 @@
     }
     .explanation.show { display: block; }
 
-    /* Past Papers List */
     .paper-item {
       display: flex;
       justify-content: space-between;
@@ -226,6 +229,13 @@
 <header>
   <div class="nav-inner">
     <a href="index.html" class="logo">CSCA Helper</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active" id="navHub">Hub</a>
+      <a href="math.html" id="navMath">Math</a>
+      <a href="physics.html" id="navPhysics">Physics</a>
+      <a href="chemistry.html" id="navChemistry">Chemistry</a>
+      <a href="humanities.html" id="navHumanities">Humanities</a>
+    </nav>
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">中文 / EN</button>
   </div>
 </header>
@@ -233,16 +243,16 @@
 <main>
   <section class="hero">
     <h1 id="heroTitle">CSCA Helper — Free Practice & Study Hub</h1>
-    <p id="heroSub">Pick a subject below to switch everything—daily quiz, practice questions, flashcards, and past papers—to that subject.</p>
+    <p id="heroSub">Tap Math to open the dedicated 25-question Math page, or filter the hub feed below.</p>
   </section>
 
   <!-- GLOBAL SUBJECT SWITCHER -->
   <div class="subject-bar" id="subjectTabs">
-    <button class="tab active" data-subj="all" onclick="filterSubject('all')">All</button>
-    <button class="tab" data-subj="Math" onclick="filterSubject('Math')">Math</button>
-    <button class="tab" data-subj="Physics" onclick="filterSubject('Physics')">Physics</button>
-    <button class="tab" data-subj="Chemistry" onclick="filterSubject('Chemistry')">Chemistry</button>
-    <button class="tab" data-subj="Humanities" onclick="filterSubject('Humanities')">Humanities</button>
+    <button type="button" class="tab active" data-subj="all" onclick="filterSubject('all')">All</button>
+    <a class="tab" href="math.html" id="tabMath">Math</a>
+    <a class="tab" href="physics.html" id="tabPhysics">Physics</a>
+    <a class="tab" href="chemistry.html" id="tabChemistry">Chemistry</a>
+    <a class="tab" href="humanities.html" id="tabHumanities">Humanities</a>
   </div>
 
   <!-- 1. DAILY QUESTION -->
@@ -267,8 +277,8 @@
       </div>
     </div>
     <div class="flash-controls">
-      <button class="btn secondary" onclick="changeCard(-1)" id="prevCardBtn">← Prev</button>
-      <button class="btn" onclick="changeCard(1)" id="nextCardBtn">Next →</button>
+      <button type="button" class="btn secondary" onclick="changeCard(-1)" id="prevCardBtn">← Prev</button>
+      <button type="button" class="btn" onclick="changeCard(1)" id="nextCardBtn">Next →</button>
     </div>
   </section>
 
@@ -300,7 +310,7 @@
     </p>
     <div class="ai-box">
       <input class="ai-input" id="aiInput" placeholder="e.g. Explain Newton's 2nd Law in simple terms..." />
-      <button class="btn" onclick="askAiPlaceholder()" id="aiSendBtn">Ask</button>
+      <button type="button" class="btn" onclick="askAiPlaceholder()" id="aiSendBtn">Ask</button>
     </div>
     <div class="explanation" id="aiReply"></div>
   </section>
@@ -323,7 +333,7 @@
   const ui = {
     en: {
       heroTitle: "CSCA Helper — Free Practice & Study Hub",
-      heroSub: "Pick a subject below to switch everything—daily quiz, flashcards, practice questions, and past papers—to that subject.",
+      heroSub: "Tap Math to open the dedicated 25-question Math page, or filter the hub feed below.",
       dailySuffix: "Daily Question",
       practiceSuffix: "Practice Questions",
       flashSuffix: "Flashcards (Click to Flip)",
@@ -341,7 +351,7 @@
     },
     zh: {
       heroTitle: "CSCA Helper — 免费备考与练习中心",
-      heroSub: "点击下方科目按钮，每日一题、闪卡、练习题和历年真题将全部切换为该科目。",
+      heroSub: "点击“数学”进入独立的 25 题数学专区，或在下方筛选全部科目内容。",
       dailySuffix: "每日一题",
       practiceSuffix: "练习题",
       flashSuffix: "闪卡（点击翻转）",
@@ -359,152 +369,53 @@
     }
   };
 
-  // --- QUESTION BANK ---
   const questions = [
     {
-      id: 1,
-      subject: "Math",
-      isPast: true,
-      en: {
-        q: "If 2x + 5 = 17, what is the value of x?",
-        options: ["5", "6", "7", "11"],
-        explain: "Subtract 5 from both sides: 2x = 12. Divide by 2: x = 6."
-      },
-      zh: {
-        q: "如果 2x + 5 = 17，x 的值是多少？",
-        options: ["5", "6", "7", "11"],
-        explain: "两边同时减 5 得到 2x = 12，再除以 2 得到 x = 6。"
-      },
-      answer: 1
+      id: 1, subject: "Math", isPast: true, answer: 1,
+      en: { q: "If 2x + 5 = 17, what is the value of x?", options: ["5", "6", "7", "11"], explain: "Subtract 5 from both sides: 2x = 12. Divide by 2: x = 6." },
+      zh: { q: "如果 2x + 5 = 17，x 的值是多少？", options: ["5", "6", "7", "11"], explain: "两边同时减 5 得到 2x = 12，再除以 2 得到 x = 6。" }
     },
     {
-      id: 2,
-      subject: "Math",
-      isPast: false,
-      en: {
-        q: "What is the slope of the line y = 3x - 4?",
-        options: ["-4", "3", "4", "1/3"],
-        explain: "In slope-intercept form y = mx + b, m is the slope, so m = 3."
-      },
-      zh: {
-        q: "直线 y = 3x - 4 的斜率是多少？",
-        options: ["-4", "3", "4", "1/3"],
-        explain: "在斜截式 y = mx + b 中，m 为斜率，因此 m = 3。"
-      },
-      answer: 1
+      id: 2, subject: "Math", isPast: false, answer: 1,
+      en: { q: "What is the slope of the line y = 3x - 4?", options: ["-4", "3", "4", "1/3"], explain: "In slope-intercept form y = mx + b, m is the slope, so m = 3." },
+      zh: { q: "直线 y = 3x - 4 的斜率是多少？", options: ["-4", "3", "4", "1/3"], explain: "在斜截式 y = mx + b 中，m 为斜率，因此 m = 3。" }
     },
     {
-      id: 3,
-      subject: "Physics",
-      isPast: false,
-      en: {
-        q: "A 2 kg object accelerates at 3 m/s². What is the net force acting on it?",
-        options: ["1.5 N", "5 N", "6 N", "9 N"],
-        explain: "Using Newton's Second Law, F = m × a = 2 kg × 3 m/s² = 6 N."
-      },
-      zh: {
-        q: "一个质量为 2 kg 的物体以 3 m/s² 的加速度运动，它受到的合力是多少？",
-        options: ["1.5 N", "5 N", "6 N", "9 N"],
-        explain: "根据牛顿第二定律 F = m × a = 2 kg × 3 m/s² = 6 N。"
-      },
-      answer: 2
+      id: 3, subject: "Physics", isPast: false, answer: 2,
+      en: { q: "A 2 kg object accelerates at 3 m/s². What is the net force acting on it?", options: ["1.5 N", "5 N", "6 N", "9 N"], explain: "Using Newton's Second Law, F = m × a = 2 kg × 3 m/s² = 6 N." },
+      zh: { q: "一个质量为 2 kg 的物体以 3 m/s² 的加速度运动，它受到的合力是多少？", options: ["1.5 N", "5 N", "6 N", "9 N"], explain: "根据牛顿第二定律 F = m × a = 2 kg × 3 m/s² = 6 N。" }
     },
     {
-      id: 4,
-      subject: "Chemistry",
-      isPast: true,
-      en: {
-        q: "What is the pH of a neutral aqueous solution at 25°C?",
-        options: ["0", "5", "7", "14"],
-        explain: "Pure water and neutral solutions at 25°C have equal [H+] and [OH-], giving pH = 7."
-      },
-      zh: {
-        q: "25°C 时中性水溶液的 pH 值是多少？",
-        options: ["0", "5", "7", "14"],
-        explain: "25°C 时中性溶液中 [H+] 与 [OH-] 浓度相等，pH = 7。"
-      },
-      answer: 2
+      id: 4, subject: "Chemistry", isPast: true, answer: 2,
+      en: { q: "What is the pH of a neutral aqueous solution at 25°C?", options: ["0", "5", "7", "14"], explain: "Pure water and neutral solutions at 25°C have equal [H+] and [OH-], giving pH = 7." },
+      zh: { q: "25°C 时中性水溶液的 pH 值是多少？", options: ["0", "5", "7", "14"], explain: "25°C 时中性溶液中 [H+] 与 [OH-] 浓度相等，pH = 7。" }
     },
     {
-      id: 5,
-      subject: "Humanities",
-      isPast: false,
-      en: {
-        q: "Which literary device gives human traits to non-human things?",
-        options: ["Metaphor", "Personification", "Hyperbole", "Alliteration"],
-        explain: "Personification attributes human qualities or actions to objects, animals, or ideas."
-      },
-      zh: {
-        q: "将人的特征或行为赋予非人事务的修辞手法是？",
-        options: ["隐喻", "拟人", "夸张", "头韵"],
-        explain: "拟人（Personification）是指把人类情感、特征或动作赋予物体、动物或抽象概念。"
-      },
-      answer: 1
-    }
+      id: 5, subject: "Humanities", isPast: false, answer: 1,
+      en: { q: "Which literary device gives human traits to non-human things?", options: ["Metaphor", "Personification", "Hyperbole", "Alliteration"], explain: "Personification attributes human qualities or actions to objects, animals, or ideas." },
+      zh: { q: "将人的特征或行为赋予非人事务的修辞手法是？", options: ["隐喻", "拟人", "夸张", "头韵"], explain: "拟人（Personification）是指把人类情感、特征或动作赋予物体、动物或抽象概念。" } }
   ];
 
-  // --- FLASHCARDS (NOW WITH SUBJECT) ---
   const flashcards = [
-    {
-      subject: "Math",
-      en: { front: "Quadratic Formula", back: "x = (-b ± √(b² - 4ac)) / 2a" },
-      zh: { front: "求根公式", back: "x = (-b ± √(b² - 4ac)) / 2a" }
-    },
-    {
-      subject: "Math",
-      en: { front: "Slope-Intercept Form", back: "y = mx + b (m = slope, b = y-intercept)" },
-      zh: { front: "直线斜截式", back: "y = mx + b（m = 斜率，b = y轴截距）" }
-    },
-    {
-      subject: "Physics",
-      en: { front: "Ohm's Law", back: "V = I × R (Voltage = Current × Resistance)" },
-      zh: { front: "欧姆定律", back: "V = I × R（电压 = 电流 × 电阻）" }
-    },
-    {
-      subject: "Chemistry",
-      en: { front: "Avogadro's Number", back: "6.022 × 10²³ particles per mole" },
-      zh: { front: "阿伏伽德罗常数", back: "每摩尔 6.022 × 10²³ 个粒子" }
-    },
-    {
-      subject: "Humanities",
-      en: { front: "Personification", back: "Giving human traits or actions to non-human things" },
-      zh: { front: "拟人手法", back: "把人类的特征、情感或动作赋予非人事务" }
-    }
+    { subject: "Math", en: { front: "Quadratic Formula", back: "x = (-b ± √(b² - 4ac)) / 2a" }, zh: { front: "求根公式", back: "x = (-b ± √(b² - 4ac)) / 2a" } },
+    { subject: "Math", en: { front: "Slope-Intercept Form", back: "y = mx + b (m = slope, b = y-intercept)" }, zh: { front: "直线斜截式", back: "y = mx + b（m = 斜率，b = y轴截距）" } },
+    { subject: "Physics", en: { front: "Ohm's Law", back: "V = I × R (Voltage = Current × Resistance)" }, zh: { front: "欧姆定律", back: "V = I × R（电压 = 电流 × 电阻）" } },
+    { subject: "Chemistry", en: { front: "Avogadro's Number", back: "6.022 × 10²³ particles per mole" }, zh: { front: "阿伏伽德罗常数", back: "每摩尔 6.022 × 10²³ 个粒子" } },
+    { subject: "Humanities", en: { front: "Personification", back: "Giving human traits or actions to non-human things" }, zh: { front: "拟人手法", back: "把人类的特征、情感或动作赋予非人事务" } }
   ];
 
-  // --- CSCA PAST PAPERS (REPLACE "#" WITH REAL PDF/DRIVE LINKS LATER) ---
   const pastPapers = [
-    {
-      subject: "Math",
-      en: { title: "CSCA Math Past Paper — Sample Set 1", meta: "Questions + Answer Key" },
-      zh: { title: "CSCA 数学历年真题 — 样卷 1", meta: "含试题与答案解析" },
-      url: "#"
-    },
-    {
-      subject: "Physics",
-      en: { title: "CSCA Physics Past Paper — Sample Set 1", meta: "Questions + Answer Key" },
-      zh: { title: "CSCA 物理历年真题 — 样卷 1", meta: "含试题与答案解析" },
-      url: "#"
-    },
-    {
-      subject: "Chemistry",
-      en: { title: "CSCA Chemistry Past Paper — Sample Set 1", meta: "Questions + Answer Key" },
-      zh: { title: "CSCA 化学历年真题 — 样卷 1", meta: "含试题与答案解析" },
-      url: "#"
-    },
-    {
-      subject: "Humanities",
-      en: { title: "CSCA Humanities Past Paper — Sample Set 1", meta: "Questions + Answer Key" },
-      zh: { title: "CSCA 人文历年真题 — 样卷 1", meta: "含试题与答案解析" },
-      url: "#"
-    }
+    { subject: "Math", en: { title: "CSCA Math Past Paper — Sample Set 1", meta: "Questions + Answer Key" }, zh: { title: "CSCA 数学历年真题 — 样卷 1", meta: "含试题与答案解析" }, url: "math.html" },
+    { subject: "Physics", en: { title: "CSCA Physics Past Paper — Sample Set 1", meta: "Questions + Answer Key" }, zh: { title: "CSCA 物理历年真题 — 样卷 1", meta: "含试题与答案解析" }, url: "#" },
+    { subject: "Chemistry", en: { title: "CSCA Chemistry Past Paper — Sample Set 1", meta: "Questions + Answer Key" }, zh: { title: "CSCA 化学历年真题 — 样卷 1", meta: "含试题与答案解析" }, url: "#" },
+    { subject: "Humanities", en: { title: "CSCA Humanities Past Paper — Sample Set 1", meta: "Questions + Answer Key" }, zh: { title: "CSCA 人文历年真题 — 样卷 1", meta: "含试题与答案解析" }, url: "#" }
   ];
 
   function renderQuestionCard(q, targetPrefix) {
     const data = q[lang];
     const tag = q.isPast ? ` • ${ui[lang].pastTag}` : "";
     const optsHtml = data.options.map((opt, idx) =>
-      `<button class="opt-btn" onclick="checkAnswer(this, ${idx}, ${q.answer}, '${targetPrefix}-${q.id}')">${opt}</button>`
+      `<button type="button" class="opt-btn" onclick="checkAnswer(this, ${idx}, ${q.answer}, '${targetPrefix}-${q.id}')">${opt}</button>`
     ).join("");
 
     return `
@@ -532,14 +443,18 @@
   }
 
   function getFiltered(arr) {
-    return activeSubject === "all"
-      ? arr
-      : arr.filter(item => item.subject === activeSubject);
+    return activeSubject === "all" ? arr : arr.filter(item => item.subject === activeSubject);
   }
 
   function renderAll() {
     const t = ui[lang];
     const subjLabel = activeSubject === "all" ? "" : `${subjectNames[lang][activeSubject]} `;
+
+    document.getElementById("navHub").textContent = lang === "en" ? "Hub" : "主页";
+    document.getElementById("navMath").textContent = subjectNames[lang].Math;
+    document.getElementById("navPhysics").textContent = subjectNames[lang].Physics;
+    document.getElementById("navChemistry").textContent = subjectNames[lang].Chemistry;
+    document.getElementById("navHumanities").textContent = subjectNames[lang].Humanities;
 
     document.getElementById("heroTitle").textContent = t.heroTitle;
     document.getElementById("heroSub").textContent = t.heroSub;
@@ -554,13 +469,14 @@
     document.getElementById("aiInput").placeholder = t.aiPlaceholder;
     document.getElementById("aiSendBtn").textContent = t.aiSend;
 
-    // Tab labels in current language
-    document.querySelectorAll("#subjectTabs .tab").forEach(btn => {
-      const key = btn.dataset.subj;
-      btn.textContent = key === "all" ? (lang === "en" ? "All" : "全部") : subjectNames[lang][key];
+    document.querySelectorAll("#subjectTabs .tab[data-subj]").forEach(btn => {
+      btn.textContent = lang === "en" ? "All" : "全部";
     });
+    document.getElementById("tabMath").textContent = subjectNames[lang].Math;
+    document.getElementById("tabPhysics").textContent = subjectNames[lang].Physics;
+    document.getElementById("tabChemistry").textContent = subjectNames[lang].Chemistry;
+    document.getElementById("tabHumanities").textContent = subjectNames[lang].Humanities;
 
-    // 1. Daily Question (filtered by subject!)
     const filteredQuestions = getFiltered(questions);
     const today = new Date();
     document.getElementById("dailyDateBadge").textContent = today.toISOString().slice(0, 10);
@@ -569,7 +485,6 @@
       document.getElementById("dailyContainer").innerHTML = renderQuestionCard(filteredQuestions[dailyIndex], "daily");
     }
 
-    // 2. Flashcards (filtered by subject!)
     const filteredCards = getFiltered(flashcards);
     if (filteredCards.length > 0) {
       if (cardIndex >= filteredCards.length) cardIndex = 0;
@@ -579,12 +494,10 @@
       document.getElementById("flashCounter").textContent = `${cardIndex + 1} / ${filteredCards.length}`;
     }
 
-    // 3. Practice Questions (filtered by subject!)
     document.getElementById("questionsList").innerHTML = filteredQuestions
       .map(q => renderQuestionCard(q, "list"))
       .join("");
 
-    // 4. Past Papers (filtered by subject!)
     const filteredPapers = getFiltered(pastPapers);
     document.getElementById("pastCountBadge").textContent = filteredPapers.length;
     document.getElementById("pastPapersList").innerHTML = filteredPapers.length
@@ -594,7 +507,7 @@
               <div style="font-weight:600;">${p[lang].title}</div>
               <div class="paper-meta">${subjectNames[lang][p.subject]} • ${p[lang].meta}</div>
             </div>
-            <a class="paper-link" href="${p.url}" ${p.url !== "#" ? 'target="_blank" rel="noopener"' : ''}>${t.openPaper}</a>
+            <a class="paper-link" href="${p.url}">${t.openPaper}</a>
           </div>
         `).join("")
       : `<p class="empty-msg">${t.noPapers}</p>`;
@@ -609,7 +522,7 @@
     activeSubject = subj;
     cardIndex = 0;
     document.getElementById("flashcard").classList.remove("flipped");
-    document.querySelectorAll("#subjectTabs .tab").forEach(btn => {
+    document.querySelectorAll("#subjectTabs .tab[data-subj]").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.subj === subj);
     });
     renderAll();
@@ -628,8 +541,8 @@
     const reply = document.getElementById("aiReply");
     if (!val) return;
     reply.textContent = lang === "en"
-      ? `Placeholder reply for: "${val}". Once you deploy on Vercel, we can connect a real AI API (like Gemini API) in a serverless function to answer this live!`
-      : `占位回复：“${val}”。部署到 Vercel 后，我们可以在后端函数中接入真实 AI API（如 Gemini API）来实现实时解答！`;
+      ? `Placeholder reply for: "${val}". Connect a serverless API later to make this live!`
+      : `占位回复：“${val}”。后续接入后端 API 即可实时解答！`;
     reply.classList.add("show");
   }
 
