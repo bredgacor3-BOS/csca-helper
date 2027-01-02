@@ -1,216 +1,380 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CSCA Physics Hub</title>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] },
-      svg: { fontCache: "global" }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script defer src="physics-bank.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCA Physics - Syllabus &amp; Practice Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
     :root {
-      --bg: #050811;
-      --card: #0b1220;
-      --card-2: #070d19;
-      --border: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --red: #dc2626;
+      --bg: #070b14; --surface: #0f172a; --surface-2: #162036;
+      --border: #1e293b; --border-strong: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --bad: #ef4444;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 64px;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.85); border-bottom: 1px solid var(--border);
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .nav-links a, .topbar select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 14px;
-      text-decoration: none;
+    .nav-inner {
+      max-width: 1040px; margin: 0 auto; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .nav-links a.active {
-      border-color: var(--red);
-      background: rgba(220, 38, 38, 0.16);
+    .logo { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .nav-links a.active, .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600;
     }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 22px;
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 22px; margin-bottom: 24px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 26px; }
-    .hero p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .opts { display: grid; gap: 9px; margin: 12px 0; }
+    .opt-btn {
+      text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+    }
+    .opt-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .btn {
+      background: #0284c7; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    }
+    .btn.ghost { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
+    .sol-box {
+      display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(7, 11, 20, 0.75); border-left: 3px solid var(--accent); font-size: 0.92rem;
+    }
+    .sol-box.show { display: block; }
+    .flashcard {
+      min-height: 170px; background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 28px 20px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; cursor: pointer; margin-bottom: 14px; gap: 10px;
+    }
+    .flashcard:hover { border-color: var(--accent); }
+    .flash-side { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .flash-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .module-block { margin-bottom: 24px; }
-    .module-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 12px;
-      color: #7dd3fc;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
+    .module-title { font-size: 1.15rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .topic-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-decoration: none;
-      color: var(--text);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-decoration: none; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .topic-card:hover { border-color: var(--accent); }
-    .topic-name { font-size: 16px; font-weight: 700; }
-    .topic-scope { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .topic-cta { font-size: 13px; color: var(--accent); font-weight: 600; }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 26px;
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .topic-card p { color: var(--muted); font-size: 0.88rem; }
+    .topic-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+    .diagram-img {
+      display: block; max-width: 100%; border-radius: 10px;
+      border: 1px solid var(--border-strong); margin: 10px 0 12px;
     }
-    .section-card h2 { margin: 0 0 12px; font-size: 18px; }
-    .flash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .flash-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .flash-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="math.html">Math</a>
-        <a class="active" href="physics.html">Physics</a>
-        <a href="chemistry.html">Chemistry</a>
-        <a href="humanities.html">Humanities</a>
-      </div>
-      <select id="langSelect" aria-label="Language">
-        <option value="en">EN</option>
-        <option value="zh">中文</option>
-      </select>
-    </div>
-
-    <section class="hero">
-      <h1 id="heroTitle">CSCA Physics Bank</h1>
-      <p id="heroSub">5 modules, 16 knowledge points, 25 deterministic questions per topic, inline diagrams, and bilingual answer keys.</p>
-    </section>
-
-    <div id="modulesWrap"></div>
-
-    <section class="section-card">
-      <h2 id="flashTitle">Formula Flashcards</h2>
-      <div id="flashGrid" class="flash-grid"></div>
-    </section>
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">CSCA Helper</a>
+    <nav class="nav-links">
+      <a href="index.html" id="navHub">Hub</a>
+      <a href="math.html" id="navMath">Math</a>
+      <a href="physics.html" class="active" id="navPhysics">Physics</a>
+      <a href="chemistry.html" id="navChemistry">Chemistry</a>
+      <a href="humanities.html" id="navHumanities">Humanities</a>
+    </nav>
+    <button type="button" class="lang-btn" id="langBtn">中文 / EN</button>
   </div>
+</header>
 
-  <script>
-    window.addEventListener("DOMContentLoaded", () => {
-      const bank = window.CSCA_PHYSICS_BANK;
-      const modulesWrap = document.getElementById("modulesWrap");
-      const flashGrid = document.getElementById("flashGrid");
-      const langSelect = document.getElementById("langSelect");
+<main>
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h1 id="pageTitle">CSCA Physics</h1>
+        <p id="pageSub" style="color:var(--muted);font-size:0.94rem;">16 syllabus knowledge points, 25 questions each (400 total), with formula-backed solutions.</p>
+      </div>
+      <span class="badge" id="overallScoreBadge">0 / 16 Mastered</span>
+    </div>
+  </section>
 
-      if (!bank) {
-        modulesWrap.innerHTML = `<div class="hero"><p>physics-bank.js failed to load.</p></div>`;
-        return;
+  <section class="card">
+    <div class="card-head">
+      <h2 id="dailyTitle">Daily Quiz</h2>
+      <span class="badge" id="dailyDate"></span>
+    </div>
+    <div id="dailyBox"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="flashTitle">Formula Flashcards</h2>
+      <span class="badge" id="flashCounter">1 / 6</span>
+    </div>
+    <div class="flashcard" id="flashcard" role="button" tabindex="0">
+      <span class="flash-side" id="flashSideLabel">FRONT</span>
+      <div id="flashFront" style="font-weight:700;font-size:1.25rem;"></div>
+      <div id="flashBack" style="display:none;color:var(--accent);font-size:1.15rem;"></div>
+    </div>
+    <div class="flash-controls">
+      <button type="button" class="btn ghost" id="prevFlash">Prev</button>
+      <button type="button" class="btn ghost" id="flipFlash">Flip</button>
+      <button type="button" class="btn" id="nextFlash">Next</button>
+    </div>
+  </section>
+
+  <div id="modulesContainer"></div>
+</main>
+
+<script src="physics-bank.js"></script>
+<script>
+  let lang = "en";
+  let flashIdx = 0;
+  let flashFlipped = false;
+  let dailyChosen = null;
+  let dailyRevealed = false;
+
+  function renderMathText(el, text) {
+    el.innerHTML = "";
+    const parts = String(text || "").split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
+    parts.forEach(part => {
+      if (!part) return;
+      if (part.startsWith("$$") && part.endsWith("$$") && window.katex) {
+        const span = document.createElement("div");
+        span.style.margin = "6px 0";
+        katex.render(part.slice(2, -2), span, { throwOnError: false });
+        el.appendChild(span);
+      } else if (part.startsWith("$") && part.endsWith("$") && window.katex) {
+        const span = document.createElement("span");
+        katex.render(part.slice(1, -1), span, { throwOnError: false });
+        el.appendChild(span);
+      } else {
+        el.appendChild(document.createTextNode(part));
       }
+    });
+  }
 
-      const params = new URLSearchParams(location.search);
-      let lang = params.get("lang") === "zh" ? "zh" : "en";
-      langSelect.value = lang;
+  function getTopicStats(key) {
+    const bank = CSCA_PHYSICS_BANK.buildQuestions(key);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(`csca_physics_${key}`) || "{}"); } catch {}
+    const answered = Object.keys(saved).length;
+    const correct = bank.filter(q => saved[q.id] === q.answer).length;
+    const pct = bank.length ? Math.round((correct / bank.length) * 100) : 0;
+    return { answered, correct, total: bank.length, pct };
+  }
 
-      function render() {
-        document.getElementById("heroTitle").textContent =
-          lang === "zh" ? "CSCA 物理题库" : "CSCA Physics Bank";
-        document.getElementById("heroSub").textContent =
-          lang === "zh"
-            ? "共 5 大模块、16 个知识点，每题库 25 题，含示意图与双语解析。"
-            : "5 modules, 16 knowledge points, 25 deterministic questions per topic, inline diagrams, and bilingual answer keys.";
-        document.getElementById("flashTitle").textContent =
-          lang === "zh" ? "核心公式闪卡" : "Formula Flashcards";
+  function renderDaily() {
+    const allTopics = CSCA_PHYSICS_BANK.TOPICS;
+    const dayNum = Math.floor(Date.now() / 86400000);
+    const topic = allTopics[dayNum % allTopics.length];
+    const bank = CSCA_PHYSICS_BANK.buildQuestions(topic.key);
+    const q = bank[dayNum % bank.length];
+    const d = q[lang];
 
-        modulesWrap.innerHTML = bank.MODULES.map((mod) => {
-          const topics = bank.TOPICS.filter((t) => t.module === mod.key);
-          const cardsHtml = topics.map((t) => `
-            <a class="topic-card" href="physics-topic.html?topic=${encodeURIComponent(t.key)}&lang=${lang}">
-              <div>
-                <div class="topic-name">${t[lang].name}</div>
-                <div class="topic-scope">${t[lang].scope}</div>
-              </div>
-              <div class="topic-cta">${lang === "zh" ? "开始刷题 (25题) →" : "Practice (25 Qs) →"}</div>
-            </a>
-          `).join("");
+    document.getElementById("dailyDate").textContent = new Date().toISOString().slice(0, 10);
+    const box = document.getElementById("dailyBox");
+    box.innerHTML = "";
 
-          return `
-            <section class="module-block">
-              <h2 class="module-title">${mod[lang]}</h2>
-              <div class="grid">${cardsHtml}</div>
-            </section>
-          `;
-        }).join("");
+    const meta = document.createElement("div");
+    meta.className = "badge";
+    meta.style.marginBottom = "8px";
+    meta.textContent = `${topic[lang].name} - ${q.difficulty.toUpperCase()}`;
+    box.appendChild(meta);
 
-        flashGrid.innerHTML = (bank.FLASHCARDS || []).map((fc) => `
-          <div class="flash-card">
-            <div class="flash-title">${fc[lang].title}</div>
-            <div>$${fc[lang].formula}$</div>
-          </div>
-        `).join("");
+    const qEl = document.createElement("div");
+    qEl.style.fontWeight = "700";
+    qEl.style.marginBottom = "10px";
+    renderMathText(qEl, d.q);
+    box.appendChild(qEl);
 
-        const url = new URL(location.href);
-        url.searchParams.set("lang", lang);
-        history.replaceState(null, "", url);
+    if (q.diagram) {
+      const img = document.createElement("img");
+      img.className = "diagram-img";
+      img.src = q.diagram;
+      img.alt = "Physics diagram";
+      box.appendChild(img);
+    }
 
-        if (window.MathJax?.typesetPromise) {
-          window.MathJax.typesetPromise([document.body]).catch(() => {});
-        }
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    d.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (dailyChosen !== null) {
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === dailyChosen) btn.classList.add("wrong");
       }
+      renderMathText(btn, opt);
+      btn.addEventListener("click", () => {
+        dailyChosen = idx;
+        renderDaily();
+      });
+      opts.appendChild(btn);
+    });
+    box.appendChild(opts);
 
-      langSelect.addEventListener("change", () => {
-        lang = langSelect.value;
-        render();
+    if (dailyChosen !== null) {
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.className = "btn";
+      viewBtn.textContent = dailyRevealed
+        ? (lang === "en" ? "Hide Answer & Formula" : "隐藏答案与公式")
+        : (lang === "en" ? "View Answer & Formula" : "查看答案与公式");
+      viewBtn.addEventListener("click", () => {
+        dailyRevealed = !dailyRevealed;
+        renderDaily();
+      });
+      box.appendChild(viewBtn);
+    }
+
+    const sol = document.createElement("div");
+    sol.className = `sol-box ${dailyRevealed ? "show" : ""}`;
+    renderMathText(sol, `${lang === "en" ? "Answer & Formula: " : "答案与公式："}$$${d.formula}$$ ${d.explain}`);
+    box.appendChild(sol);
+  }
+
+  function renderFlashcard() {
+    const cards = CSCA_PHYSICS_BANK.FLASHCARDS;
+    const item = cards[flashIdx % cards.length][lang];
+    const sideLabel = document.getElementById("flashSideLabel");
+    const front = document.getElementById("flashFront");
+    const back = document.getElementById("flashBack");
+
+    if (flashFlipped) {
+      sideLabel.textContent = lang === "en" ? "FORMULA (CLICK TO FLIP)" : "公式（点击翻回）";
+      front.style.display = "none";
+      back.style.display = "block";
+      renderMathText(back, `$$${item.formula}$$`);
+    } else {
+      sideLabel.textContent = lang === "en" ? "CONCEPT (CLICK TO FLIP)" : "考点（点击翻转）";
+      front.style.display = "block";
+      back.style.display = "none";
+      front.textContent = item.title;
+    }
+    document.getElementById("flashCounter").textContent = `${(flashIdx % cards.length) + 1} / ${cards.length}`;
+  }
+
+  function renderModules() {
+    const container = document.getElementById("modulesContainer");
+    container.innerHTML = "";
+    let mastered = 0;
+
+    CSCA_PHYSICS_BANK.MODULES.forEach(mod => {
+      const block = document.createElement("section");
+      block.className = "module-block";
+
+      const h2 = document.createElement("h2");
+      h2.className = "module-title";
+      h2.textContent = mod[lang];
+      block.appendChild(h2);
+
+      const grid = document.createElement("div");
+      grid.className = "topic-grid";
+
+      CSCA_PHYSICS_BANK.TOPICS.filter(t => t.module === mod.key).forEach(t => {
+        const stats = getTopicStats(t.key);
+        if (stats.pct >= 80 && stats.answered === stats.total) mastered++;
+
+        const a = document.createElement("a");
+        a.className = "topic-card";
+        a.href = `physics-topic.html?topic=${encodeURIComponent(t.key)}`;
+
+        const top = document.createElement("div");
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.style.fontSize = "1.05rem";
+        title.textContent = t[lang].name;
+        const desc = document.createElement("p");
+        desc.textContent = t[lang].scope;
+        top.appendChild(title);
+        top.appendChild(desc);
+
+        const meta = document.createElement("div");
+        meta.className = "topic-meta";
+        meta.textContent = lang === "en"
+          ? `25 Qs | Best: ${stats.pct}% (${stats.correct}/${stats.total})`
+          : `25 题 | 得分：${stats.pct}% (${stats.correct}/${stats.total})`;
+
+        a.appendChild(top);
+        a.appendChild(meta);
+        grid.appendChild(a);
       });
 
-      render();
+      block.appendChild(grid);
+      container.appendChild(block);
     });
-  </script>
+
+    const totalTopics = CSCA_PHYSICS_BANK.TOPICS.length;
+    document.getElementById("overallScoreBadge").textContent = lang === "en"
+      ? `${mastered} / ${totalTopics} Mastered (>=80%)`
+      : `已掌握 ${mastered} / ${totalTopics} 知识点 (>=80%)`;
+  }
+
+  function renderAll() {
+    document.getElementById("pageTitle").textContent = lang === "en" ? "CSCA Physics" : "CSCA 物理";
+    document.getElementById("pageSub").textContent = lang === "en"
+      ? "16 syllabus knowledge points, 25 questions each (400 total), with formula-backed solutions."
+      : "共 16 个考纲知识点，每个 25 题（共 400 题），附真实公式解析。";
+    document.getElementById("dailyTitle").textContent = lang === "en" ? "Daily Quiz" : "每日一题";
+    document.getElementById("flashTitle").textContent = lang === "en" ? "Formula Flashcards" : "公式闪卡";
+    document.getElementById("prevFlash").textContent = lang === "en" ? "Prev" : "上一张";
+    document.getElementById("flipFlash").textContent = lang === "en" ? "Flip" : "翻转";
+    document.getElementById("nextFlash").textContent = lang === "en" ? "Next" : "下一张";
+    renderDaily();
+    renderFlashcard();
+    renderModules();
+  }
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "zh" : "en";
+    renderAll();
+  });
+  document.getElementById("flashcard").addEventListener("click", () => {
+    flashFlipped = !flashFlipped;
+    renderFlashcard();
+  });
+  document.getElementById("flipFlash").addEventListener("click", () => {
+    flashFlipped = !flashFlipped;
+    renderFlashcard();
+  });
+  document.getElementById("prevFlash").addEventListener("click", () => {
+    const len = CSCA_PHYSICS_BANK.FLASHCARDS.length;
+    flashIdx = (flashIdx - 1 + len) % len;
+    flashFlipped = false;
+    renderFlashcard();
+  });
+  document.getElementById("nextFlash").addEventListener("click", () => {
+    flashIdx = (flashIdx + 1) % CSCA_PHYSICS_BANK.FLASHCARDS.length;
+    flashFlipped = false;
+    renderFlashcard();
+  });
+
+  window.addEventListener("load", () => {
+    if (!window.CSCA_PHYSICS_BANK) {
+      document.getElementById("dailyBox").innerHTML =
+        "<p style='color:#fca5a5;'>physics-bank.js failed to load. Check the file path/name and syntax.</p>";
+      return;
+    }
+    renderAll();
+  });
+</script>
 </body>
 </html>
