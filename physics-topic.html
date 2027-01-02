@@ -127,4 +127,229 @@
       padding: 12px 16px;
     }
     .nav-inner {
-      max-width: 84
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: #334155;
+    }
+    .nav button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nav button.primary { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a id="backLink" href="physics.html">&larr; Physics Hub</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="topicSelect" aria-label="Knowledge Point"></select>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="meta">
+        <span id="qNum" class="badge">Q1</span>
+        <span id="diffBadge" class="badge">EASY</span>
+        <span id="topicScope"></span>
+      </div>
+      <div id="stem" class="stem"></div>
+      <img id="diagramImg" class="diagram" alt="Physics diagram" hidden />
+      <div id="opts" class="opts"></div>
+      <div id="keyBox" class="keybox" hidden></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-inner">
+      <button id="prevBtn" type="button">&lt; Previous</button>
+      <div id="scoreText">0 / 0 (0%)</div>
+      <button id="nextBtn" class="primary" type="button">Next &gt;</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const bank = window.CSCA_PHYSICS_BANK;
+      const stemEl = document.getElementById("stem");
+
+      if (!bank || !Array.isArray(bank.TOPICS) || !bank.TOPICS.length) {
+        stemEl.textContent = "physics-bank.js failed to load.";
+        return;
+      }
+
+      const params = new URLSearchParams(location.search);
+      let lang = params.get("lang") === "zh" ? "zh" : "en";
+      let topicKey = params.get("topic") || bank.TOPICS[0].key;
+      if (!bank.TOPICS.some((t) => t.key === topicKey)) {
+        topicKey = bank.TOPICS[0].key;
+      }
+
+      const topicSelect = document.getElementById("topicSelect");
+      const langSelect = document.getElementById("langSelect");
+      const keyBox = document.getElementById("keyBox");
+      const diagramImg = document.getElementById("diagramImg");
+      const backLink = document.getElementById("backLink");
+      const topicScopeEl = document.getElementById("topicScope");
+      const qNumEl = document.getElementById("qNum");
+      const diffBadgeEl = document.getElementById("diffBadge");
+      const optsEl = document.getElementById("opts");
+      const scoreTextEl = document.getElementById("scoreText");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      topicSelect.innerHTML = bank.TOPICS
+        .map((t) => `<option value="${t.key}">${t.en.name} / ${t.zh.name}</option>`)
+        .join("");
+      topicSelect.value = topicKey;
+      langSelect.value = lang;
+
+      let questions = [];
+      let idx = 0;
+      const picks = new Map();
+
+      function syncUrl() {
+        const url = new URL(location.href);
+        url.searchParams.set("topic", topicKey);
+        url.searchParams.set("lang", lang);
+        history.replaceState(null, "", url);
+      }
+
+      function loadTopic(nextKey) {
+        topicKey = nextKey;
+        questions = bank.buildQuestions(topicKey) || [];
+        idx = 0;
+        picks.clear();
+        syncUrl();
+        render();
+      }
+
+      function renderKey(qObj) {
+        const picked = picks.get(qObj.id);
+        if (picked === undefined) {
+          keyBox.hidden = true;
+          keyBox.innerHTML = "";
+          return;
+        }
+        const ak = qObj[lang].answerKey;
+        const stepsHtml = (ak.steps || []).map((s) => `<li>${s}</li>`).join("");
+        const formulaLabel = lang === "zh" ? "公式" : "Formula";
+        const trapLabel = lang === "zh" ? "易错点" : "Trap";
+        const checkLabel = lang === "zh" ? "核对" : "Check";
+
+        keyBox.hidden = false;
+        keyBox.innerHTML = `
+          <div><strong>${ak.summary}</strong></div>
+          <div style="margin-top:6px;">${formulaLabel}: $${ak.formula}$</div>
+          <ol style="margin:8px 0 8px 20px;">${stepsHtml}</ol>
+          <div><strong>${trapLabel}:</strong> ${ak.trap}</div>
+          <div><strong>${checkLabel}:</strong> ${ak.check}</div>
+        `;
+      }
+
+      function render() {
+        const topicMeta = bank.TOPICS.find((t) => t.key === topicKey);
+        topicScopeEl.textContent = topicMeta ? topicMeta[lang].scope : "";
+        backLink.textContent = lang === "zh" ? "← 返回物理主页" : "← Physics Hub";
+        prevBtn.textContent = lang === "zh" ? "< 上一题" : "< Previous";
+        nextBtn.textContent = lang === "zh" ? "下一题 >" : "Next >";
+
+        if (!questions.length) {
+          stemEl.textContent = "No questions available for this topic.";
+          optsEl.innerHTML = "";
+          keyBox.hidden = true;
+          diagramImg.hidden = true;
+          scoreTextEl.textContent = "0 / 0 (0%)";
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+
+        const qObj = questions[idx];
+        const side = qObj[lang];
+        const picked = picks.get(qObj.id);
+        const letters = ["A", "B", "C", "D"];
+
+        qNumEl.textContent = `Q${idx + 1}`;
+        diffBadgeEl.textContent = String(qObj.difficulty || "easy").toUpperCase();
+        stemEl.textContent = side.q;
+
+        if (qObj.diagram) {
+          diagramImg.src = qObj.diagram;
+          diagramImg.hidden = false;
+        } else {
+          diagramImg.removeAttribute("src");
+          diagramImg.hidden = true;
+        }
+
+        optsEl.innerHTML = "";
+        side.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          if (picked !== undefined) {
+            btn.disabled = true;
+            if (i === qObj.answer) btn.classList.add("correct");
+            else if (i === picked) btn.classList.add("wrong");
+          }
+          btn.innerHTML = `<span class="letter">${letters[i]}.</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            picks.set(qObj.id, i);
+            render();
+          });
+          optsEl.appendChild(btn);
+        });
+
+        renderKey(qObj);
+
+        let correctCount = 0;
+        questions.forEach((item) => {
+          if (picks.get(item.id) === item.answer) correctCount++;
+        });
+        const pct = Math.round((correctCount / questions.length) * 100);
+        scoreTextEl.textContent = `${correctCount} / ${questions.length} (${pct}%)`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx >= questions.length - 1;
+
+        if (window.MathJax?.typesetPromise) {
+          window.MathJax.typesetPromise([document.querySelector(".card")]).catch(() => {});
+        }
+      }
+
+      topicSelect.addEventListener("change", () => loadTopic(topicSelect.value));
+      langSelect.addEventListener("change", () => {
+        lang = langSelect.value;
+        syncUrl();
+        render();
+      });
+      prevBtn.addEventListener("click", () => {
+        if (idx > 0) {
+          idx--;
+          render();
+        }
+      });
+      nextBtn.addEventListener("click", () => {
+        if (idx < questions.length - 1) {
+          idx++;
+          render();
+        }
+      });
+
+      loadTopic(topicKey);
+    });
+  </script>
+</body>
+</html>
